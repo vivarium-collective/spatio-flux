@@ -29,8 +29,8 @@ canonical_runs:
   label: reproduce spatioflux_reference_demo figures
   default: true
 visualizations:
-- name: spatioflux_reference_demo.svg
-  address: image:visualizations/spatioflux_reference_demo.svg
+- name: spatioflux_reference_demo.png
+  address: image:visualizations/spatioflux_reference_demo.png
   chart: image
 - name: spatioflux_reference_demo_timeseries.png
   address: image:charts/spatioflux_reference_demo_timeseries.png

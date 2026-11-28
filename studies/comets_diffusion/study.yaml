@@ -30,8 +30,8 @@ canonical_runs:
   label: reproduce comets_diffusion figures
   default: true
 visualizations:
-- name: comets_diffusion.svg
-  address: image:visualizations/comets_diffusion.svg
+- name: comets_diffusion.png
+  address: image:visualizations/comets_diffusion.png
   chart: image
 - name: comets_diffusion_timeseries.png
   address: image:charts/comets_diffusion_timeseries.png

@@ -28,8 +28,8 @@ canonical_runs:
   label: reproduce brownian_particles figures
   default: true
 visualizations:
-- name: brownian_particles.svg
-  address: image:visualizations/brownian_particles.svg
+- name: brownian_particles.png
+  address: image:visualizations/brownian_particles.png
   chart: image
 - name: brownian_particles_snapshots.png
   address: image:charts/brownian_particles_snapshots.png
