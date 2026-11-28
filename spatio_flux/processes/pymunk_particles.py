@@ -6,6 +6,7 @@ import pymunk
 
 from process_bigraph import Composite, gather_emitter_results, Process
 from process_bigraph.emitter import emitter_from_wires
+from viva_munk.processes.multibody import PymunkProcess
 from spatio_flux.plots.multibody_plots import pymunk_simulation_to_gif
 from spatio_flux.library.tools import get_standard_emitter
 
@@ -67,7 +68,24 @@ def local_impulse_point_for_shape(shape):
     return (0.0, 0.0)
 
 
-class PymunkParticleMovement(Process):
+class PymunkParticleMovement(PymunkProcess):
+    """Newtonian/Brownian particle movement on the shared viva-munk pymunk engine.
+
+    Subclasses viva-munk's :class:`PymunkProcess` to reuse its raw pymunk body
+    construction (``build_circle_body`` / ``build_segment_body``) and barrier
+    handling, instead of re-vendoring pymunk directly. spatio-flux keeps its own
+    model layer on top: a single ``particles`` port (``complex_particle``),
+    density→geometry mass conversion, diffusion-scaled jitter, newborn-particle
+    config, and its own chamber-wall geometry. The engine machinery is viva-munk's;
+    the Newtonian-particle model is spatio-flux's.
+    """
+
+    # viva-munk's PymunkProcess.__init__ builds its chamber from an ``env_size``
+    # config and would clobber our setup, so bypass it and run spatio-flux's own
+    # ``initialize`` via the grandparent Process.__init__ (which still inherits
+    # viva-munk's body-construction primitives + add_barrier through the MRO).
+    def __init__(self, config=None, core=None):
+        Process.__init__(self, config, core)
     config_schema = {
         'bounds':         {'_type': 'tuple[float,float]',       '_default': (500.0, 500.0)},
         'n_bins':         {'_type': 'tuple[integer,integer]',   '_default': (1, 1)},
@@ -395,19 +413,18 @@ class PymunkParticleMovement(Process):
     def create_new_object(self, agent_id, attrs):
         shape_type = attrs.get('shape', 'circle')
         mass = float(attrs.get('mass', 1.0))
-        vx, vy = attrs.get('velocity', (0.0, 0.0))
+        vel = attrs.get('velocity', (0.0, 0.0))
         pos = attrs.get('position', (0.0, 0.0))
+        elasticity = float(attrs.get('elasticity', self.config['elasticity']))
+        friction = float(attrs.get('friction', self.config['friction']))
 
+        # Mass→geometry conversion is spatio-flux's model layer; the raw pymunk
+        # body construction is delegated to the inherited viva-munk primitives.
         if shape_type == 'circle':
             density = float(attrs.get('density', self.circle_density))
             radius = circle_radius_from_mass(mass, density)
-
-            inertia = pymunk.moment_for_circle(mass, 0, radius)
-            body = pymunk.Body(mass, inertia)
-            body.position = pos
-            body.velocity = (vx, vy)
-            shape = pymunk.Circle(body, radius)
-
+            body, shape = self.build_circle_body(
+                mass, radius, pos, vel, elasticity=elasticity, friction=friction)
             angle = None
             length = None
 
@@ -416,25 +433,12 @@ class PymunkParticleMovement(Process):
             radius = float(attrs.get('radius', self.segment_radius_default))  # fixed width
             length = capsule_length_from_mass(mass, radius, density)
             angle = float(attrs.get('angle', 0.0))
-
-            start = (-length / 2, 0)
-            end = (length / 2, 0)
-            inertia = pymunk.moment_for_segment(mass, start, end, radius)
-
-            body = pymunk.Body(mass, inertia)
-            body.position = pos
-            body.velocity = (vx, vy)
-            body.angle = angle
-            body.length = length
-            body.width = radius * 2
-
-            shape = pymunk.Segment(body, start, end, radius)
+            body, shape = self.build_segment_body(
+                mass, length, radius, pos, vel, angle,
+                elasticity=elasticity, friction=friction)
 
         else:
             raise ValueError(f"Unknown shape type: {shape_type}")
-
-        shape.elasticity = float(attrs.get('elasticity', self.config['elasticity']))
-        shape.friction = float(attrs.get('friction', self.config['friction']))
 
         self.space.add(body, shape)
         self.agents[agent_id] = {
