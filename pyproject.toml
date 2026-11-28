@@ -8,6 +8,11 @@
 requires = ["hatchling>=1.18"]
 build-backend = "hatchling.build"
 
+# Allow the `viva-cobra @ git+…` direct reference in project.dependencies
+# (hatchling rejects direct references unless this is set). Matches mosaic-compose-sim.
+[tool.hatch.metadata]
+allow-direct-references = true
+
 [project]
 name = "spatio-flux"
 version = "1.5.5"
