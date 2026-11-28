@@ -31,8 +31,8 @@ canonical_runs:
   label: reproduce comets_nt_particles_dfba figures
   default: true
 visualizations:
-- name: comets_nt_particles_dfba.svg
-  address: image:visualizations/comets_nt_particles_dfba.svg
+- name: comets_nt_particles_dfba.png
+  address: image:visualizations/comets_nt_particles_dfba.png
   chart: image
 - name: comets_nt_particles_dfba_timeseries.png
   address: image:charts/comets_nt_particles_dfba_timeseries.png

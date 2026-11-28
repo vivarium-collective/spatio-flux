@@ -33,6 +33,7 @@ dependencies = [
     "ipython",
     "matplotlib",
     "pbg-superpowers>=0.23.0",  # >=0.23 drops the _emitter_node_from_decl import removed in process-bigraph #258
+    "plotly",  # interactive particle/field movies (run_new_study.py viz); was silently skipped when absent
     "pymunk",
     "scipy",
 ]

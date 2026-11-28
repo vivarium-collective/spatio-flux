@@ -30,8 +30,8 @@ canonical_runs:
   label: reproduce br_particles_kinetics figures
   default: true
 visualizations:
-- name: br_particles_kinetics.svg
-  address: image:visualizations/br_particles_kinetics.svg
+- name: br_particles_kinetics.png
+  address: image:visualizations/br_particles_kinetics.png
   chart: image
 - name: br_particles_kinetics_snapshots.png
   address: image:charts/br_particles_kinetics_snapshots.png

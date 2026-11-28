@@ -28,8 +28,8 @@ canonical_runs:
   label: reproduce newtonian_particles figures
   default: true
 visualizations:
-- name: newtonian_particles.svg
-  address: image:visualizations/newtonian_particles.svg
+- name: newtonian_particles.png
+  address: image:visualizations/newtonian_particles.png
   chart: image
 - name: newtonian_particles_particles_traces.png
   address: image:charts/newtonian_particles_particles_traces.png
