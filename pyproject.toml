@@ -34,6 +34,11 @@ dependencies = [
     "matplotlib",
     "pbg-superpowers>=0.23.0",  # >=0.23 drops the _emitter_node_from_decl import removed in process-bigraph #258
     "pymunk",
+    # viva-munk — the shared pymunk rigid-body engine. PymunkParticleMovement
+    # subclasses viva_munk.processes.multibody.PymunkProcess and reuses its body
+    # construction (build_circle_body / build_segment_body) instead of vendoring
+    # the raw pymunk.Body/Circle/Segment calls.
+    "viva-munk @ git+https://github.com/vivarium-collective/viva-munk.git@main",
     "scipy",
 ]
 
@@ -45,6 +50,7 @@ dev = [
 
 [tool.uv.sources]
 viva-cobra = { git = "https://github.com/vivarium-collective/viva-cobra.git", branch = "main" }
+viva-munk = { git = "https://github.com/vivarium-collective/viva-munk.git", branch = "main" }
 
 #bigraph-schema = { path = "../bigraph-schema", editable = true }
 #process-bigraph = { path = "../process-bigraph", editable = true }
