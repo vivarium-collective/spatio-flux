@@ -35,6 +35,14 @@ from cobra.io import load_model
 from process_bigraph import Process
 from spatio_flux.library.tools import build_path
 
+# Reuse the shared FBA/Monod science from the viva-cobra engine instead of
+# vendoring it: `mm_uptake_rates` is the single source of truth for the
+# Michaelis-Menten uptake formula, and `apply_uptake_bounds` for the
+# exchange-bound convention (lower_bound = -uptake). spatio-flux keeps only its
+# spatial layer on top (the box-volume budget cap and the mmol->mM adapter).
+from viva_cobra.processes.michaelis_menten import mm_uptake_rates
+from viva_cobra.processes.fba import apply_uptake_bounds
+
 
 # Suppress benign warnings
 warnings.filterwarnings("ignore", category=UserWarning, module="cobra.util.solver")
@@ -328,30 +336,27 @@ def run_fba_update(model, config, substrates, biomass, interval):
     update_substrates = {}
     delta_biomass = 0.0
     box_volume_L = float(config.get("box_volume_L", 1.0))
+    substrate_rxns = config["substrate_update_reactions"]
 
-    # Set uptake bounds using Michaelis-Menten kinetics, additionally
-    # clipped by the substrate budget available in the box. Without this
-    # clip, FBA optimizes at the MM rate and returns mu accordingly, but
-    # the substrate field can only deliver `c × V_box` mmol — so biomass
-    # grows as if uptake succeeded while substrate gets capped to zero.
-    # Clipping the FBA *bound* makes mu and the substrate delta consistent
-    # with the COMETS convention.
-    for substrate, reaction_id in config["substrate_update_reactions"].items():
-        Km, Vmax = config["kinetic_params"][substrate]
-        substrate_concentration = substrates.get(substrate, 0.0)
-        uptake_rate = -1 * Vmax * substrate_concentration / (Km + substrate_concentration)
+    # Michaelis-Menten uptake rates (mmol/gDW/h, >= 0) — delegated to viva-cobra,
+    # the shared source of truth for the Monod kinetics (v = Vmax·S / (Km + S)).
+    uptakes = mm_uptake_rates(substrates, config["kinetic_params"], list(substrate_rxns))
 
-        # Budget cap: -(amount_mmol) / (biomass × interval) is the most
-        # negative uptake the box can support over this step. When biomass
-        # or interval is zero, fall back to the MM rate.
-        bm_dt = float(biomass) * float(interval)
-        if bm_dt > 0.0:
-            uptake_budget = -(substrate_concentration * box_volume_L) / bm_dt
-            uptake_rate = max(uptake_rate, uptake_budget)
+    # Budget cap (spatio-flux's spatial physics, NOT in the generic engine):
+    # without it, FBA optimizes at the MM rate and returns mu accordingly, but a
+    # box can only deliver `c × V_box` mmol over the step — so biomass would grow
+    # as if uptake succeeded while the substrate field gets capped to zero.
+    # Clip the uptake *magnitude* to `(c × V_box) / (biomass × interval)` so mu
+    # and the substrate delta stay consistent with the COMETS convention. When
+    # biomass or interval is zero, fall back to the raw MM rate.
+    bm_dt = float(biomass) * float(interval)
+    if bm_dt > 0.0:
+        for substrate in list(uptakes):
+            budget = (substrates.get(substrate, 0.0) * box_volume_L) / bm_dt
+            uptakes[substrate] = min(uptakes[substrate], budget)
 
-        if model.reactions.get_by_id(reaction_id).upper_bound < uptake_rate:
-            model.reactions.get_by_id(reaction_id).upper_bound = uptake_rate
-        model.reactions.get_by_id(reaction_id).lower_bound = uptake_rate
+    # Set exchange bounds (lower_bound = -uptake) — delegated to viva-cobra.
+    apply_uptake_bounds(model, uptakes, substrate_rxns)
 
     # Run FBA optimization
     solution = model.optimize()
@@ -360,16 +365,13 @@ def run_fba_update(model, config, substrates, biomass, interval):
         mu = solution.objective_value
         delta_biomass = mu * biomass * interval
 
-        for substrate, rxn_id in config["substrate_update_reactions"].items():
-            # if substrate not in substrates:
-            #     continue
-
+        for substrate, rxn_id in substrate_rxns.items():
             flux_mmol = solution.fluxes[rxn_id] * biomass * interval
             delta = flux_mmol / box_volume_L  # mmol amount → mM concentration
             delta = max(delta, -substrates[substrate])  # prevent negative concentrations
             update_substrates[substrate] = delta
     else:
-        for substrate in config["substrate_update_reactions"]:
+        for substrate in substrate_rxns:
             update_substrates[substrate] = 0.0
 
     return {
