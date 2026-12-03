@@ -5,10 +5,12 @@ installed packages) and nothing from the workspace's own build_core().
     python - <distribution> <workspace.yaml text> < check_core.py
 
 - vivarium_workbench is not in the image: it runs the package, not the dashboard.
+- Each of the distribution's packages imports. One that does not has none of its classes in the core, so the check
+  fails, and says whether the image lacks a Python dependency or a system library.
 - Every Process and Step class the distribution's packages define is in the core under its dotted name, the address
   vivarium-workbench sends compose-api (local:<module>.<class>). Fails otherwise.
 - The modules are walked as discovery walks them (bigraph_schema/package/discover.py): test scaffolding (tests,
-  testing, test_*) is skipped, and a module that fails to import is skipped, its classes with it. That is a warning,
+  testing, test_*) is skipped, and a submodule that fails to import is skipped, its classes with it. That is a warning,
   except for the distribution's command-line entry points (the generated cli module needs the `cli` extra, which the
   image leaves out): they are not process modules.
 - Each Catalog module in workspace.yaml's imports: a warning when the image cannot import it, when one of its Process or
@@ -42,6 +44,25 @@ def normal(name):
 
 def described(error):
     return f"{type(error).__name__}: {error}"
+
+
+def advice(error):
+    """What to change when a module does not import, or nothing (an error the module raises itself)."""
+    if isinstance(error, ImportError) and "cannot open shared object file" in str(error):
+        return ("; the image lacks a system library: install its Debian package in docker/compose.Dockerfile's final "
+                "stage")
+    if isinstance(error, ImportError):
+        return "; add what it imports to pyproject.toml's dependencies"
+    return ""
+
+
+def is_module(name):
+    """Whether ``name`` (a top-level name of the distribution's files) is a module: a file such as LICENSE, placed at
+    the top of site-packages by the build, is listed by packages_distributions() too."""
+    try:
+        return importlib.util.find_spec(name) is not None
+    except (ImportError, ValueError):
+        return False
 
 
 def entry_points(distribution):
@@ -105,7 +126,8 @@ def registered_types(package):
 
 def check_package(distribution, links):
     project = normal(distribution)
-    packages = sorted(p for p, dists in md.packages_distributions().items() if project in map(normal, dists))
+    packages = sorted(p for p, dists in md.packages_distributions().items()
+                      if project in map(normal, dists) and is_module(p))
     if not packages:
         raise SystemExit(f"the image has no package of the distribution {distribution}")
     scripts = entry_points(distribution)
@@ -114,15 +136,20 @@ def check_package(distribution, links):
         f, m = classes(package, links, failed)
         found += f
         missing += m
+    unimportable = []
     for name, error in failed:
         script = next((s for module, s in scripts.items() if module == name or module.startswith(name + ".")), None)
         if script:
             print(f"{name} is not in the image: it is the command line ({script}), not a process module "
                   f"({described(error)})")
-            continue
-        fix = "; add what it imports to pyproject.toml's dependencies" if isinstance(error, ImportError) else ""
-        print(f"::warning::the image cannot import {name} ({described(error)}): its Process and Step classes, if any, "
-              f"cannot run on compose-api{fix}")
+        elif name in packages:
+            unimportable.append(f"{name} ({described(error)}{advice(error)})")
+        else:
+            print(f"::warning::the image cannot import {name} ({described(error)}): its Process and Step classes, if "
+                  f"any, cannot run on compose-api{advice(error)}")
+    if unimportable:
+        raise SystemExit(f"the image cannot import the workspace's package, so none of its classes is in the core: "
+                         f"{'; '.join(unimportable)}")
     if missing:
         raise SystemExit(f"not in the image's process-bigraph core under their dotted names: {missing}")
     print(f"no vivarium_workbench; package {', '.join(packages)}: {len(found)} Process/Step classes, each in the core")

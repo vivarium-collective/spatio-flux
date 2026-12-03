@@ -36,6 +36,9 @@ ARG SOURCE=
 # image's digest, is that commit.
 LABEL org.opencontainers.image.revision="${REVISION}" \
       org.opencontainers.image.source="${SOURCE}"
+# libexpat1: the SBML family of wheels (python-libsbml, -libsedml, -libnuml, -libcombine; cobra, amici and tellurium
+# import them) links libexpat.so.1 without bundling it, and the slim image has none.
+RUN apt-get update && apt-get install -y --no-install-recommends libexpat1 && rm -rf /var/lib/apt/lists/*
 COPY --from=build /opt/venv /opt/venv
 COPY docker/runner.py /opt/runner.py
 ENV PATH=/opt/venv/bin:$PATH \
