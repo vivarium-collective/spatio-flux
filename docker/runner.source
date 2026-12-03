@@ -1,0 +1,5 @@
+repository: biosimulations/compose-api
+tag: 0.7.121
+path: compose_api/environments/runner.py
+sha256: 76d8de75e03904f35377c1ff3a2ea189125c9291b11976e53ee63f85ce845a78
+note: runner.py is a byte-for-byte copy, which compose-image.yml checks before every build. It is an internal module of compose-api, not a versioned API: the stable contract is its command line (runtime contract 2). To re-pin, copy the file at a newer release tag and update tag and sha256 here.
