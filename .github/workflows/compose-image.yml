@@ -1,0 +1,140 @@
+# >>> viva-template-provenance >>>
+# This GitHub Actions workflow is GENERATED from viva-template. Do not edit
+# it by hand: your changes are lost the next time it is regenerated, and a
+# hand-edit is invisible to the drift guard.
+#
+# If viva-template's copy of this workflow changes, this file becomes STALE
+# and workspace CI flags it (scripts/check-workflow-freshness.py). Refresh by
+# re-scaffolding, or by copying the current source from
+#   vivarium-collective/viva-template/template/.github/workflows/<template>
+# template: compose-image.yml
+# sha256: cacc9fd158b4115389d10c213042157a4f8e9e0be4a19b0735bc6c27b0529bfd
+# <<< viva-template-provenance <<<
+
+name: Compose image
+
+# This workspace's image for compose-api (docker/compose.Dockerfile): its package, its runtime dependencies and
+# compose-api's runner. vivarium-workbench's "Commit and build" (proposed, not released yet) dispatches this workflow on
+# a branch, waits for the image of that commit, and then runs the commit on compose-api:
+#
+# - a manual run (workflow_dispatch, any branch) builds the commit, checks the image (docker/check-compose-image.sh),
+#   pushes ghcr.io/<owner>/<repo>-compose:{sha-<commit>,sha-<short>} and attests its build provenance;
+# - a pull request that changes the image recipe builds and checks it, and pushes nothing.
+#
+# OPT-IN, like build-and-push.yml: nothing runs on a plain push, so a workspace that never uses compose-api builds
+# nothing. The image carries org.opencontainers.image.revision = the commit; clients find an image by its sha-<commit>
+# tag, which can be moved, and trust it only when that label, inside the digest, agrees. The attestation (actions/attest:
+# SLSA build provenance, signed through Sigstore, kept by GitHub's attestations API) is what lets compose-api accept the
+# image as a version from someone who is not an administrator, for that person alone, once compose-api has user
+# versions (proposed in biosimulations/compose-api#611, not in a release yet) and the environment declares this
+# repository's user builds.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - docker/**
+      - .github/workflows/compose-image.yml
+
+# A pull request's newer push replaces its older run. A dispatch is grouped by its commit, so dispatches of different
+# commits never queue behind one another: GitHub cancels a run that waits in a group when a newer one joins it.
+concurrency:
+  group: compose-image-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  packages: write      # push to ghcr.io
+  id-token: write      # the OIDC token Sigstore issues the attestation's signing certificate for
+  attestations: write  # keep the attestation in GitHub's attestations API
+
+jobs:
+  build-check-push:
+    runs-on: ubuntu-24.04  # not -latest: apptainer 1.3.6 needs libfuse3-3, which 26.04 does not have
+    timeout-minutes: 90
+    steps:
+      # Catalog modules are git submodules under external/ that pyproject.toml installs from their path, as
+      # build-and-push.yml checks them out.
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Image name and tags
+        id: pin
+        run: |
+          {
+            echo "name=ghcr.io/${GITHUB_REPOSITORY,,}-compose"
+            echo "tag=sha-${GITHUB_SHA::7}"
+            echo "commit_tag=sha-${GITHUB_SHA}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: The vendored runner is compose-api's release file
+        run: |
+          field() { sed -n "s/^$1: //p" docker/runner.source; }
+          curl -fsSL "https://raw.githubusercontent.com/$(field repository)/$(field tag)/$(field path)" -o "$RUNNER_TEMP/runner.py"
+          echo "$(field sha256)  $RUNNER_TEMP/runner.py" | sha256sum -c -
+          cmp "$RUNNER_TEMP/runner.py" docker/runner.py
+
+      - name: Build (linux/amd64)
+        run: |
+          docker build --platform linux/amd64 -f docker/compose.Dockerfile \
+            --build-arg REVISION="$GITHUB_SHA" \
+            --build-arg SOURCE="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
+            -t "${{ steps.pin.outputs.name }}:${{ steps.pin.outputs.tag }}" \
+            -t "${{ steps.pin.outputs.name }}:${{ steps.pin.outputs.commit_tag }}" .
+
+      - uses: eWaterCycle/setup-apptainer@v2
+        with:
+          apptainer-version: 1.3.6
+
+      - name: Check the image as compose-api uses it
+        run: bash docker/check-compose-image.sh "${{ steps.pin.outputs.name }}:${{ steps.pin.outputs.commit_tag }}" "$GITHUB_SHA"
+
+      - name: Log in to GHCR
+        if: github.event_name == 'workflow_dispatch'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push and record the digest
+        id: push
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          IMG="${{ steps.pin.outputs.name }}"
+          docker push "$IMG:${{ steps.pin.outputs.tag }}"
+          docker push "$IMG:${{ steps.pin.outputs.commit_tag }}"
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMG:${{ steps.pin.outputs.commit_tag }}")
+          {
+            echo "### ${IMG#ghcr.io/}"
+            echo "Commit \`$GITHUB_SHA\` (\`$GITHUB_REF_NAME\`). Register by digest: \`$digest\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=image digest::$digest"
+          echo "digest=${digest#*@}" >> "$GITHUB_OUTPUT"  # sha256:<hex>, the attestation's subject
+
+      # The image's name without a tag and its digest: the subject compose-api checks the provenance against.
+      - name: Attest the image's build provenance
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/attest@v4
+        with:
+          subject-name: ${{ steps.pin.outputs.name }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+
+      # compose-api reads and pulls the image without signing in, so it must be public. GitHub makes a new package
+      # private; this says so, after the push and the attestation, rather than leaving a run to fail there.
+      - name: compose-api can read the image anonymously
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -uo pipefail
+          repo="${{ steps.pin.outputs.name }}"; repo="${repo#ghcr.io/}"
+          token=$(curl -fsS "https://ghcr.io/token?scope=repository:${repo}:pull" \
+            | python3 -c 'import json, sys; print(json.load(sys.stdin)["token"])') || token=
+          if [ -n "$token" ] && curl -fsS -o /dev/null -H "Authorization: Bearer $token" \
+              -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json" \
+              "https://ghcr.io/v2/${repo}/manifests/${{ steps.pin.outputs.commit_tag }}"; then
+            echo "ghcr.io/${repo}:${{ steps.pin.outputs.commit_tag }} is readable anonymously"
+          else
+            echo "::error title=the image is private::compose-api pulls images without signing in, and ghcr.io/${repo} needs a sign-in. Make the package public once: its page on GitHub, Package settings, Change visibility (NEXT_STEPS.md, Running on compose-api)."
+            exit 1
+          fi
