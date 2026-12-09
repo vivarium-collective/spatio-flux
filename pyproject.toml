@@ -40,6 +40,16 @@ dependencies = [
     # construction (build_circle_body / build_segment_body) instead of vendoring
     # the raw pymunk.Body/Circle/Segment calls.
     "viva-munk @ git+https://github.com/vivarium-collective/viva-munk.git@main",
+    # viva-emitters[xarray] — the xarray/zarr extra is a RUNTIME requirement, not
+    # optional: the per-study zarr run-store (runners/run_store.py), the
+    # observable_monotone / observable_band grading hooks (evaluators.open_run),
+    # the plotly run viz, and viva_emitters.XArrayEmitter all `import xarray`.
+    # viva-emitters only ships xarray+zarr under its [xarray] extra, and it is
+    # otherwise pulled in transitively (viva-munk / viva-superpowers) WITHOUT the
+    # extra — so the deps were silently absent from the lock, write_run_zarr
+    # raised ModuleNotFoundError, no zarr was written, and the quantitative
+    # growth tests (n_particles / particle_mass) failed to read any observable.
+    "viva-emitters[xarray]",
     "scipy",
 ]
 
