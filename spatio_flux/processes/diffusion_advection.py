@@ -1,27 +1,48 @@
+"""2D diffusion–advection transport, solved by the shared FiPy finite-volume engine.
+
+This process delegates its numerics to :mod:`viva_fipy` (the genuine FiPy
+finite-volume engine) rather than vendoring a hand-rolled explicit
+finite-difference stencil. For each molecular field it assembles the standard
+
+    ∂c/∂t = D ∇²c − u·∇c
+
+as ``TransientTerm() == DiffusionTerm(D) − PowerLawConvectionTerm(u)`` on a FiPy
+``Grid2D`` (or a periodic grid where a periodic boundary is requested), applying
+the per-species / per-side boundary conditions, and solves it with the engine's
+direct LU solver via :func:`viva_fipy.solve_sweep`. Because the FiPy solve is
+implicit it is unconditionally stable, so the former CFL sub-stepping is gone;
+``max_dt`` still bounds the sub-step size for temporal accuracy.
+
+Array convention (unchanged, and now consistent with the port shape):
+  - each field has numpy shape (ny, nx) == (rows, cols)
+  - x corresponds to columns (axis=1); FiPy facesLeft / facesRight
+  - y corresponds to rows    (axis=0); FiPy facesBottom / facesTop
+"""
 import numpy as np
-from scipy.ndimage import convolve
 from process_bigraph import Process
 
-LAPLACIAN_2D = np.array([[0,  1, 0],
-                         [1, -4, 1],
-                         [0,  1, 0]], dtype=float)
+from viva_fipy import fipy_classes, grid2d, lu_solver, solve_sweep
 
 
 class DiffusionAdvection(Process):
     """
-    Explicit finite-difference diffusion–advection in 2D (ny, nx grid).
+    Finite-volume diffusion–advection in 2D (ny, nx grid), delegated to viva-fipy.
 
-    Array convention:
-      - state has shape (ny, nx) == (rows, cols)
-      - x corresponds to columns (axis=1)
-      - y corresponds to rows    (axis=0)
+    Multiple molecular fields are supported; each field gets its own diffusion
+    coefficient, constant advection velocity (vx, vy), and boundary-condition
+    spec. Boundary conditions are applied per species and per side (left / right
+    / bottom / top) as one of: ``neumann`` / ``outflow`` (zero-flux, the FiPy
+    natural BC), ``dirichlet`` (constrained face value), or ``periodic`` (a
+    periodic mesh for that axis).
 
-    Boundary conditions are implemented via 1-cell ghost layers,
-    so diffusion and advection both respect them.
+    The input/output port contract is a ``map`` of species-name → (ny, nx) field,
+    and ``update`` returns the per-field delta (new − old), exactly as before.
     """
 
     config_schema = {
-        # IMPORTANT: n_bins is (ny, nx) to match numpy array shape (rows, cols)
+        # n_bins is (nx, ny): x_bins (columns) then y_bins (rows). The field
+        # arrays carried on the ports are numpy-shaped (ny, nx) to match
+        # (rows, cols); see field_shape below.
         'n_bins': 'tuple[integer{1},integer{1}]',
         'bounds': 'tuple[float{1.0},float{1.0}]',  # (xmax, ymax)
 
@@ -57,7 +78,7 @@ class DiffusionAdvection(Process):
     # Initialization
     # -------------------------
     def initialize(self, config):
-        # grid geometry (config is (nx, ny))
+        # grid geometry (config n_bins is (nx, ny))
         nx, ny = self.config['n_bins']
         xmax, ymax = self.config['bounds']
         self.nx = int(nx)  # columns (x)
@@ -70,7 +91,7 @@ class DiffusionAdvection(Process):
         if xmax <= 0.0 or ymax <= 0.0:
             raise ValueError(f"bounds must be positive, got (xmax, ymax)=({xmax}, {ymax})")
 
-        # cell sizes
+        # cell sizes (FiPy handles dx != dy, so non-square cells are allowed)
         self.dx = xmax / self.nx
         self.dy = ymax / self.ny
 
@@ -79,19 +100,13 @@ class DiffusionAdvection(Process):
         self.D_species = dict(self.config.get('diffusion_coeffs', {}))
         self.v_species = dict(self.config.get('advection_coeffs', {}))
 
-        # stability / stepping
+        # stepping
         self.max_dt = float(self.config['max_dt'])
         self.cfl_adv = float(self.config['cfl_adv'])
         self.clip_negative = bool(self.config['clip_negative'])
 
-        # laplacian scaling (stencil assumes square cells)
-        if not np.isclose(self.dx, self.dy):
-            raise ValueError(
-                "Current DiffusionAdvection assumes square cells (dx == dy). "
-                f"Got dx = {self.dx:.6g}, dy = {self.dy:.6g}."
-            )
-
-        self.dx2 = self.dx * self.dx
+        # numpy field shape is (ny, nx) == (rows, cols). The ports advertise this
+        # same shape (fixes the transposed-port bug on non-square grids).
         self.field_shape = (self.ny, self.nx)
 
         # --- boundary condition specs ---
@@ -104,13 +119,24 @@ class DiffusionAdvection(Process):
         for sp, spec in self.bc_species.items():
             self._validate_periodic_pairing(spec)
 
+        # lazily-built per-species FiPy solves (mesh + variable + equation)
+        self._solver = lu_solver()
+        self._fipy = {}
+
+    def _port_shape(self):
+        # (ny, nx) == (rows, cols), matching the numpy field arrays. Computed
+        # from config (not self.field_shape) so the ports are valid even before
+        # initialize() runs. n_bins is (nx, ny).
+        nx, ny = self.config['n_bins']
+        return (int(ny), int(nx))
+
     def inputs(self):
         return {
             'fields': {
                 '_type': 'map',
                 '_value': {
                     '_type': 'positive_array',
-                    '_shape': self.config['n_bins'],
+                    '_shape': self._port_shape(),  # (ny, nx), matching the data
                     '_data': 'float',
                 },
             }
@@ -122,7 +148,7 @@ class DiffusionAdvection(Process):
                 '_type': 'map',
                 '_value': {
                     '_type': 'positive_array',
-                    '_shape': self.config['n_bins'],
+                    '_shape': self._port_shape(),  # (ny, nx), matching the data
                     '_data': 'float',
                 },
             }
@@ -135,106 +161,86 @@ class DiffusionAdvection(Process):
         fields_in = state['fields']
         updated = {}
 
-        dt_stable = self._compute_stable_dt(fields_in)
-        n_steps = max(1, int(np.ceil(interval / dt_stable)))
+        n_steps = max(1, int(np.ceil(float(interval) / self.max_dt))) if self.max_dt > 0 else 1
         dt = float(interval) / n_steps
 
         for species, field in fields_in.items():
-            D = float(self.D_species.get(species, self.D_default))
-            vx, vy = self.v_species.get(species, (0.0, 0.0))
-            vx = float(vx)
-            vy = float(vy)
+            arr = np.asarray(field, dtype=float)
+            if arr.shape != self.field_shape:
+                raise ValueError(
+                    f"Field '{species}' has shape {arr.shape}, expected {self.field_shape}")
 
-            bc = self._bc_for_species(species)
+            solve = self._fipy_for_species(species)
+            cur = solve(arr, dt, n_steps)
 
-            cur = np.asarray(field, dtype=float).copy()
-            for _ in range(n_steps):
-                cur = self._step_diffuse_advect(cur, dt, D, vx, vy, bc)
+            if self.clip_negative:
+                cur = np.maximum(cur, 0.0)
 
-            updated[species] = cur - field  # delta
+            updated[species] = cur - arr  # delta
 
         return {'fields': updated}
 
     # -------------------------
-    # Stability dt
+    # Per-species FiPy solve (lazily built, cached)
     # -------------------------
-    def _compute_stable_dt(self, fields):
-        D_values = [float(self.D_species.get(s, self.D_default)) for s in fields.keys()]
-        D_max = max(D_values) if D_values else self.D_default
+    def _fipy_for_species(self, species):
+        if species in self._fipy:
+            return self._fipy[species]
 
-        if D_max > 0.0:
-            # for square grid: dt <= dx^2/(4D) (2D explicit diffusion)
-            dt_diff = (self.dx2) / (4.0 * D_max)
-        else:
-            dt_diff = np.inf
+        F = fipy_classes()
+        D = float(self.D_species.get(species, self.D_default))
+        vx, vy = self.v_species.get(species, (0.0, 0.0))
+        vx = float(vx)
+        vy = float(vy)
+        bc = self._bc_for_species(species)
 
-        vx_max = 0.0
-        vy_max = 0.0
-        for s in fields.keys():
-            vx, vy = self.v_species.get(s, (0.0, 0.0))
-            vx_max = max(vx_max, abs(float(vx)))
-            vy_max = max(vy_max, abs(float(vy)))
+        px = bc['left']['type'].lower() == 'periodic'
+        py = bc['bottom']['type'].lower() == 'periodic'
+        mesh = self._build_mesh(px, py)
 
-        dt_vx = self.cfl_adv * self.dx / vx_max if vx_max > 0.0 else np.inf
-        dt_vy = self.cfl_adv * self.dy / vy_max if vy_max > 0.0 else np.inf
+        c = F["CellVariable"](name=species, mesh=mesh, value=0.0, hasOld=True)
 
-        dt_stable = min(dt_diff, dt_vx, dt_vy, self.max_dt)
-        if not np.isfinite(dt_stable) or dt_stable <= 0.0:
-            dt_stable = self.max_dt
-        return float(dt_stable)
+        # Dirichlet constraints on non-periodic sides; neumann/outflow are the
+        # FiPy natural (zero-flux) BC and need no constraint.
+        side_faces = {
+            'left': mesh.facesLeft, 'right': mesh.facesRight,
+            'bottom': mesh.facesBottom, 'top': mesh.facesTop,
+        }
+        for side, faces in side_faces.items():
+            t = bc[side]['type'].lower()
+            if t == 'dirichlet':
+                c.constrain(float(bc[side].get('value', 0.0)), faces)
 
-    # -------------------------
-    # Single substep
-    # -------------------------
-    def _step_diffuse_advect(self, C, dt, D, vx, vy, bc):
-        # apply BC via ghost layer
-        G = self._pad_with_bc(C, bc)
+        u = F["FaceVariable"](mesh=mesh, rank=1, value=((vx,), (vy,)))
+        eq = (F["TransientTerm"]()
+              == F["DiffusionTerm"](coeff=D)
+              - F["PowerLawConvectionTerm"](coeff=u))
 
-        # center and neighbors from ghost-padded array
-        Cc  = G[1:-1, 1:-1]
-        Cxm = G[1:-1, 0:-2]
-        Cxp = G[1:-1, 2:  ]
-        Cym = G[0:-2, 1:-1]
-        Cyp = G[2:  , 1:-1]
+        ny, nx = self.ny, self.nx
 
-        diff_term = 0.0
-        if D != 0.0:
-            lap = (Cxp + Cxm + Cyp + Cym - 4.0 * Cc) / self.dx2
-            diff_term = D * lap
+        def solve(arr, dt, n_steps):
+            c.setValue(arr.ravel())  # (ny, nx) C-order == FiPy cell order (x fastest)
+            for _ in range(n_steps):
+                solve_sweep(eq, c, dt, solver=self._solver)
+            return np.asarray(c.value, dtype=float).reshape((ny, nx))
 
-        adv_term = 0.0
-        if vx != 0.0 or vy != 0.0:
-            adv_term = self._upwind_advection_from_neighbors(Cc, Cxm, Cxp, Cym, Cyp, vx, vy)
+        self._fipy[species] = solve
+        return solve
 
-        newC = C + dt * (diff_term - adv_term)
-
-        if self.clip_negative:
-            np.maximum(newC, 0.0, out=newC)
-
-        return newC
-
-    # -------------------------
-    # Upwind advection using neighbors already BC-consistent
-    # -------------------------
-    def _upwind_advection_from_neighbors(self, Cc, Cxm, Cxp, Cym, Cyp, vx, vy):
-        if vx > 0:
-            dCdx = (Cc - Cxm) / self.dx
-        elif vx < 0:
-            dCdx = (Cxp - Cc) / self.dx
-        else:
-            dCdx = 0.0
-
-        if vy > 0:
-            dCdy = (Cc - Cym) / self.dy
-        elif vy < 0:
-            dCdy = (Cyp - Cc) / self.dy
-        else:
-            dCdy = 0.0
-
-        return vx * dCdx + vy * dCdy
+    def _build_mesh(self, periodic_x, periodic_y):
+        if periodic_x and periodic_y:
+            from fipy import PeriodicGrid2D
+            return PeriodicGrid2D(dx=self.dx, dy=self.dy, nx=self.nx, ny=self.ny)
+        if periodic_x:
+            from fipy import PeriodicGrid2DLeftRight
+            return PeriodicGrid2DLeftRight(dx=self.dx, dy=self.dy, nx=self.nx, ny=self.ny)
+        if periodic_y:
+            from fipy import PeriodicGrid2DTopBottom
+            return PeriodicGrid2DTopBottom(dx=self.dx, dy=self.dy, nx=self.nx, ny=self.ny)
+        return grid2d(self.nx, self.ny, self.dx, self.dy)
 
     # -------------------------
-    # Boundary conditions (ghost cells)
+    # Boundary conditions (specs)
     # -------------------------
     def _bc_for_species(self, species):
         spec = self.bc_species.get(species, {})
@@ -286,91 +292,12 @@ class DiffusionAdvection(Process):
         if (by == 'periodic') ^ (ty == 'periodic'):
             raise ValueError("Periodic BC in y must be set on BOTH bottom and top.")
 
-    def _pad_with_bc(self, C, bc):
-        """
-        Create ghost-padded array G with shape (ny+2, nx+2).
-        Fill ghosts according to BCs.
-        """
-        C = np.asarray(C, dtype=float)
-        ny, nx = C.shape
-        if (ny, nx) != (self.ny, self.nx):
-            raise ValueError(f"Field has shape {C.shape}, expected {(self.ny, self.nx)}")
-
-        G = np.empty((ny + 2, nx + 2), dtype=float)
-        G[1:-1, 1:-1] = C
-
-        # corners will be filled after sides; initialize corners from interior for safety
-        G[0, 0] = C[0, 0]
-        G[0, -1] = C[0, -1]
-        G[-1, 0] = C[-1, 0]
-        G[-1, -1] = C[-1, -1]
-
-        # ----- X direction (left/right) -----
-        left_type = bc['left']['type'].lower()
-        right_type = bc['right']['type'].lower()
-
-        if left_type == 'periodic' and right_type == 'periodic':
-            G[1:-1, 0]  = C[:, -1]   # left ghost from right interior
-            G[1:-1, -1] = C[:, 0]    # right ghost from left interior
-        else:
-            # left ghost
-            if left_type in ('neumann', 'outflow'):
-                G[1:-1, 0] = C[:, 0]
-            elif left_type == 'dirichlet':
-                val = float(bc['left'].get('value', 0.0))
-                # ghost chosen so that boundary cell center is pinned well; we also pin explicitly later
-                G[1:-1, 0] = 2.0 * val - C[:, 0]
-            else:
-                raise ValueError(f"Unknown left BC type: {left_type}")
-
-            # right ghost
-            if right_type in ('neumann', 'outflow'):
-                G[1:-1, -1] = C[:, -1]
-            elif right_type == 'dirichlet':
-                val = float(bc['right'].get('value', 0.0))
-                G[1:-1, -1] = 2.0 * val - C[:, -1]
-            else:
-                raise ValueError(f"Unknown right BC type: {right_type}")
-
-        # ----- Y direction (bottom/top) -----
-        bottom_type = bc['bottom']['type'].lower()
-        top_type = bc['top']['type'].lower()
-
-        if bottom_type == 'periodic' and top_type == 'periodic':
-            G[0, 1:-1]  = C[-1, :]   # bottom ghost from top interior
-            G[-1, 1:-1] = C[0, :]    # top ghost from bottom interior
-        else:
-            if bottom_type in ('neumann', 'outflow'):
-                G[0, 1:-1] = C[0, :]
-            elif bottom_type == 'dirichlet':
-                val = float(bc['bottom'].get('value', 0.0))
-                G[0, 1:-1] = 2.0 * val - C[0, :]
-            else:
-                raise ValueError(f"Unknown bottom BC type: {bottom_type}")
-
-            if top_type in ('neumann', 'outflow'):
-                G[-1, 1:-1] = C[-1, :]
-            elif top_type == 'dirichlet':
-                val = float(bc['top'].get('value', 0.0))
-                G[-1, 1:-1] = 2.0 * val - C[-1, :]
-            else:
-                raise ValueError(f"Unknown top BC type: {top_type}")
-
-        # fill corners consistently (simple average of adjacent ghosts)
-        G[0, 0]     = 0.5 * (G[0, 1] + G[1, 0])
-        G[0, -1]    = 0.5 * (G[0, -2] + G[1, -1])
-        G[-1, 0]    = 0.5 * (G[-2, 0] + G[-1, 1])
-        G[-1, -1]   = 0.5 * (G[-2, -1] + G[-1, -2])
-
-        return G
-
-
 
 # --- Process contract ---
 DiffusionAdvection.description = (
     "Diffusion-advection transport: evolves each molecular field on the lattice by "
-    "finite-difference diffusion (CFL-limited sub-stepping) plus advection at the "
-    "configured coefficients."
+    "finite-volume diffusion plus advection (via the shared viva-fipy FiPy engine) "
+    "at the configured coefficients and boundary conditions."
 )
 # Structured contract (summary + governing equation); see dfba.py for the convention.
 DiffusionAdvection.contract = {

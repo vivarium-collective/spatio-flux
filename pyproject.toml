@@ -18,7 +18,7 @@ name = "spatio-flux"
 version = "1.5.5"
 description = "A demonstration of process composition rebuilding and extending COMETS by composing functional components"
 readme = "README.md"
-requires-python = ">=3.11,<3.13"
+requires-python = ">=3.12,<3.13"  # viva-fipy (the FiPy engine) requires >=3.12
 dependencies = [
     "bigraph-schema>=1.4.3",
     "process-bigraph[ray,server-rest,ec2-ssm]>=1.8.5",  # >=1.8.0 provides composite_generator core_extensions
@@ -40,6 +40,12 @@ dependencies = [
     # construction (build_circle_body / build_segment_body) instead of vendoring
     # the raw pymunk.Body/Circle/Segment calls.
     "viva-munk @ git+https://github.com/vivarium-collective/viva-munk.git@main",
+    # viva-fipy — the shared FiPy finite-volume engine. DiffusionAdvection
+    # delegates its 2D diffusion-advection solve to it (viva_fipy.grid2d /
+    # lu_solver / solve_sweep + fipy_classes, assembling per-field equations
+    # with the configured boundary conditions) instead of vendoring a
+    # hand-rolled explicit finite-difference stencil.
+    "viva-fipy @ git+https://github.com/vivarium-collective/viva-fipy.git@main",
     # viva-emitters[xarray] — the xarray/zarr extra is a RUNTIME requirement, not
     # optional: the per-study zarr run-store (runners/run_store.py), the
     # observable_monotone / observable_band grading hooks (evaluators.open_run),
@@ -62,6 +68,7 @@ dev = [
 [tool.uv.sources]
 viva-cobra = { git = "https://github.com/vivarium-collective/viva-cobra.git", branch = "main" }
 viva-munk = { git = "https://github.com/vivarium-collective/viva-munk.git", branch = "main" }
+viva-fipy = { git = "https://github.com/vivarium-collective/viva-fipy.git", branch = "main" }
 
 #bigraph-schema = { path = "../bigraph-schema", editable = true }
 #process-bigraph = { path = "../process-bigraph", editable = true }

@@ -123,8 +123,23 @@ def diffusion_process(core=None, *, n_bins=list(DEFAULT_BINS),
     biomass_field = np.zeros((n_bins_t[1], n_bins_t[0]))
     biomass_field[4:5, :] = 10
     return {
-        "fields": {"dissolved biomass": biomass_field,
-                   "glucose": glc_field},
+        # Declare the field-store schema explicitly (shape (ny, nx) ==
+        # (n_bins[1], n_bins[0])) instead of leaving it to map inference over a
+        # raw dict. This mirrors get_fields_with_schema (every other spatial
+        # study) and keeps the store a `positive_array`, so the resolved
+        # composite schema is consistent with the diffusion process's ports
+        # rather than inferring a spurious plain-array shape on the non-square
+        # DEFAULT_BINS grid (the drift surfaced in issue #85).
+        "fields": {
+            "_type": "map",
+            "_value": {
+                "_type": "positive_array",
+                "_shape": (n_bins_t[1], n_bins_t[0]),
+                "_data": "float",
+            },
+            "dissolved biomass": biomass_field,
+            "glucose": glc_field,
+        },
         "diffusion": get_diffusion_advection_process(
             bounds=bounds_t, n_bins=n_bins_t, mol_ids=mol_ids,
             diffusion_coeffs=diffusion_coeffs,
