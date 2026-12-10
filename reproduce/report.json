@@ -1,6 +1,6 @@
 {
   "workspace": "spatio-flux",
-  "date": "2026-12-10T17:00:15.258022+00:00",
+  "date": "2026-12-10T17:32:31.704789+00:00",
   "env": {
     "workspace_commit": "61c268447bea5839381d560443fe0012e179895a",
     "dirty": false,
@@ -20,20 +20,20 @@
       },
       "vivarium-workbench": {
         "version": "0.6.20",
-        "git_sha": "badd557db7d63a80ea98e42fdb8d6abd1c9eb79a"
+        "git_sha": "347cc10417bfd47965f9eeac55d3bb60ce1efa1b"
       },
       "viva-emitters": {
-        "version": "0.4.3",
+        "version": "0.4.8",
         "git_sha": null
       },
       "viva-superpowers": {
-        "version": "0.24.0",
-        "git_sha": null
+        "version": "0.34.0",
+        "git_sha": "d1fd580dc7b73030fca63c9f70cf9956fcb015a0"
       }
     },
     "lockfile_hash": "a9bbf6b8457259c0",
     "python": "3.12.9",
-    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "cache_fingerprint": null
   },
   "summary": {
@@ -82,7 +82,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "ecoli_core_dfba",
@@ -96,7 +96,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "ecoli_dfba",
@@ -110,7 +110,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "yeast_dfba",
@@ -124,7 +124,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "diffusion_process",
@@ -138,7 +138,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "brownian_particles",
@@ -152,7 +152,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "newtonian_particles",
@@ -166,7 +166,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "community_dfba",
@@ -180,7 +180,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "dfba_kinetics_community",
@@ -194,7 +194,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "spatial_many_dfba",
@@ -208,7 +208,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "spatial_dfba_process",
@@ -222,7 +222,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "comets_diffusion",
@@ -236,7 +236,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "br_particles_kinetics",
@@ -250,7 +250,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "br_particles_dfba",
@@ -264,7 +264,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "comets_br_particles_kinetics",
@@ -278,7 +278,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "comets_br_particles_dfba",
@@ -292,7 +292,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "comets_nt_particles_dfba",
@@ -306,7 +306,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "spatioflux_reference_demo",
@@ -320,7 +320,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "reference_demo_x2y2",
@@ -334,7 +334,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "nutrient_starvation_control",
@@ -348,7 +348,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "spatial_cross_feeding_bridge",
@@ -362,7 +362,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     },
     {
       "slug": "biofilm_settling_metabolism",
@@ -376,7 +376,7 @@
       "counts": {},
       "run_id": null,
       "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed"
+      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
     }
   ],
   "badge": {
