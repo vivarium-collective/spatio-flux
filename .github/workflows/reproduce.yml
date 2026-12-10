@@ -24,4 +24,5 @@ jobs:
     uses: vivarium-collective/vivarium-workbench/.github/workflows/reproduce.yml@main
     with:
       investigation: spatio-flux-test-suite
+      system_packages: graphviz   # the canonical runners render composite diagrams via `dot`
       publish_badge: true
