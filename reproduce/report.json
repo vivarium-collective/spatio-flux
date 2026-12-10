@@ -1,10 +1,10 @@
 {
   "workspace": "spatio-flux",
-  "date": "2026-12-10T18:55:47.259469+00:00",
+  "date": "2026-12-10T18:59:25.558123+00:00",
   "env": {
-    "workspace_commit": "88f73743d24d788c21357c576d76c6fc47b8f536",
-    "dirty": false,
-    "branch": "probe/reproduce-single",
+    "workspace_commit": "bfad07214f87bd304a595a2aca4012f2bbd9ae66",
+    "dirty": true,
+    "branch": "probe/repro-single2",
     "sim_packages": {
       "process-bigraph": {
         "version": "1.11.3",
@@ -38,14 +38,12 @@
   },
   "summary": {
     "total": 1,
-    "reproduced": 0,
+    "reproduced": 1,
     "regressed": [],
-    "errored": [
-      "monod_kinetics"
-    ],
+    "errored": [],
     "changed": [],
     "no_baseline": [],
-    "ok": false,
+    "ok": true,
     "strict": false
   },
   "results": [
@@ -53,21 +51,26 @@
       "slug": "monod_kinetics",
       "recorded_verdict": "passing",
       "recorded_source": "run",
-      "fresh_verdict": "",
-      "fresh_source": "none",
-      "reconcile": "error",
-      "reproduced": false,
-      "passed": false,
-      "counts": {},
-      "run_id": null,
-      "run_age_seconds": null,
-      "detail": "rerun failed (rc=502): canonical run failed | returncode=1 | endering.py\", line 122, in render\n    rendered = self._render(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/_tools.py\", line 185, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/rendering.py\", line 326, in render\n    execute.run_check(cmd,\n  File \"/home/runner/work/spatio-flux/spatio-flux/.venv/lib/python3.12/site-packages/graphviz/backend/execute.py\", line 81, in run_check\n    raise ExecutableNotFound(cmd) from e\ngraphviz.backend.execute.ExecutableNotFound: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH"
+      "fresh_verdict": "passing",
+      "fresh_source": "run",
+      "reconcile": "reproduced",
+      "reproduced": true,
+      "passed": true,
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "SKIP": 0,
+        "PARTIAL": 0
+      },
+      "run_id": "monod_kinetics-reproduce",
+      "run_age_seconds": 7011321.073392391,
+      "detail": "reproduces recorded 'passing'"
     }
   ],
   "badge": {
     "schemaVersion": 1,
     "label": "reproduces",
-    "message": "0/1 today",
-    "color": "red"
+    "message": "1/1 today",
+    "color": "brightgreen"
   }
 }
