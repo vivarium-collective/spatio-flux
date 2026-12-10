@@ -23,6 +23,9 @@ jobs:
   reproduce:
     uses: vivarium-collective/vivarium-workbench/.github/workflows/reproduce.yml@main
     with:
-      investigation: spatio-flux-test-suite
+      # Fast, light core (field + particle primitives, no FBA/COMETS) so the
+      # gate runs in minutes on every push. The full heavy suite exceeds the
+      # reusable workflow's job cap; run it manually/weekly when scaled.
+      studies: monod_kinetics brownian_particles newtonian_particles diffusion_process
       system_packages: graphviz   # the canonical runners render composite diagrams via `dot`
       publish_badge: true
