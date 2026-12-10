@@ -5,6 +5,7 @@
 [![▶ paper figures](https://img.shields.io/badge/▶%20paper-figures-8f5b3a?style=for-the-badge)](https://vivarium-collective.github.io/spatio-flux/figures/index.html)
 [![paper](https://img.shields.io/badge/paper-arXiv%3A2512.23754-3a5b3a?style=flat-square)](https://arxiv.org/abs/2512.23754)
 [![ecosystem](https://img.shields.io/badge/part%20of-vivarium--collective-1c4a78?style=flat-square)](https://github.com/vivarium-collective)
+[![reproduces](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fvivarium-collective%2Fspatio-flux%2Fgh-pages%2Freproduce%2Fbadge.json)](https://github.com/vivarium-collective/spatio-flux/actions/workflows/reproduce.yml)
 
 A reference application for **compositional multiscale biological modeling** built on the
 [Process-Bigraph](https://github.com/vivarium-collective/process-bigraph) framework.
