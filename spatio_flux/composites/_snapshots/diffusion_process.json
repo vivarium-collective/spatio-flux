@@ -41,6 +41,15 @@
     }
   },
   "fields": {
+    "_type": "map",
+    "_value": {
+      "_data": "float",
+      "_shape": [
+        20,
+        10
+      ],
+      "_type": "positive_array"
+    },
     "dissolved biomass": {
       "__numpy__": true,
       "dtype": "float64",
