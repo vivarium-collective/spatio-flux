@@ -1,10 +1,10 @@
 {
   "workspace": "spatio-flux",
-  "date": "2026-12-10T18:59:25.558123+00:00",
+  "date": "2026-12-10T19:05:25.468605+00:00",
   "env": {
-    "workspace_commit": "bfad07214f87bd304a595a2aca4012f2bbd9ae66",
+    "workspace_commit": "a6f33fab81522a94a9a480894a2a3fac7ebe9ad0",
     "dirty": true,
-    "branch": "probe/repro-single2",
+    "branch": "fix/reproduce-core-subset",
     "sim_packages": {
       "process-bigraph": {
         "version": "1.11.3",
@@ -37,8 +37,8 @@
     "cache_fingerprint": null
   },
   "summary": {
-    "total": 1,
-    "reproduced": 1,
+    "total": 4,
+    "reproduced": 4,
     "regressed": [],
     "errored": [],
     "changed": [],
@@ -63,14 +63,71 @@
         "PARTIAL": 0
       },
       "run_id": "monod_kinetics-reproduce",
-      "run_age_seconds": 7011321.073392391,
+      "run_age_seconds": 7011566.117518902,
+      "detail": "reproduces recorded 'passing'"
+    },
+    {
+      "slug": "brownian_particles",
+      "recorded_verdict": "passing",
+      "recorded_source": "run",
+      "fresh_verdict": "passing",
+      "fresh_source": "run",
+      "reconcile": "reproduced",
+      "reproduced": true,
+      "passed": true,
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "SKIP": 0,
+        "PARTIAL": 0
+      },
+      "run_id": "brownian_particles-reproduce",
+      "run_age_seconds": 7011651.2110955715,
+      "detail": "reproduces recorded 'passing'"
+    },
+    {
+      "slug": "newtonian_particles",
+      "recorded_verdict": "passing",
+      "recorded_source": "run",
+      "fresh_verdict": "passing",
+      "fresh_source": "run",
+      "reconcile": "reproduced",
+      "reproduced": true,
+      "passed": true,
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "SKIP": 0,
+        "PARTIAL": 0
+      },
+      "run_id": "newtonian_particles-reproduce",
+      "run_age_seconds": 7011662.565353632,
+      "detail": "reproduces recorded 'passing'"
+    },
+    {
+      "slug": "diffusion_process",
+      "recorded_verdict": "passing",
+      "recorded_source": "run",
+      "fresh_verdict": "passing",
+      "fresh_source": "run",
+      "reconcile": "reproduced",
+      "reproduced": true,
+      "passed": true,
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "SKIP": 0,
+        "PARTIAL": 0
+      },
+      "run_id": "diffusion_process-reproduce",
+      "run_age_seconds": 7011681.336239815,
       "detail": "reproduces recorded 'passing'"
     }
   ],
   "badge": {
     "schemaVersion": 1,
     "label": "reproduces",
-    "message": "1/1 today",
+    "message": "4/4 today",
     "color": "brightgreen"
   }
 }
