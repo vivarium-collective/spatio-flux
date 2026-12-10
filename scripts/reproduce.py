@@ -11,7 +11,6 @@ Usage (from workspace root):
 """
 import argparse
 import os
-import subprocess
 import sys
 
 import yaml
@@ -31,37 +30,19 @@ def study_slugs(ws_root="."):
         return yaml.safe_load(f)["studies"]
 
 
-def _run_study(slug):
-    """Run every canonical_runs entry for a study via its declared script+args.
-
-    Old test-suite studies declare run_study.py (FLUSH_SPEC flush); the newer
-    discovery-engine studies declare run_new_study.py and may have several
-    entries (one per baseline). Falls back to run_study.py when no
-    canonical_runs are declared."""
-    spec = yaml.safe_load(open(os.path.join("studies", slug, "study.yaml")))
-    crs = spec.get("canonical_runs") or []
-    cmds = [[sys.executable, cr.get("script", "spatio_flux/runners/run_study.py"),
-             *[str(a) for a in (cr.get("args") or [slug])]] for cr in crs]
-    if not cmds:
-        cmds = [[sys.executable, "spatio_flux/runners/run_study.py", slug]]
-    rc = 0
-    for cmd in cmds:
-        r = subprocess.run(cmd, env={**os.environ, "PYTHONPATH": REPO})
-        rc = rc or r.returncode
-    return rc
-
-
 def main(only=None, out="report/index.html"):
     slugs = [only] if only else study_slugs()
-    failed = []
-    for slug in slugs:
-        print(f"\n=== {slug} ===")
-        if _run_study(slug) != 0:
-            failed.append(slug)
+    # Rerun + grade every study through the shared reproducibility spine (the same
+    # canonical-run execution this used to subprocess by hand, now with grading,
+    # a run-derived verdict, and an env/version stamp), then build the report from
+    # the fresh charts. One code path, shared with `vwb reproduce` and the gate.
+    from vivarium_workbench.lib import reproduce as spine
+    report = spine.reproduce_workspace(".", slugs=slugs)
     from scripts.build_report import main as build_report
     build_report(out)
+    failed = report["summary"]["regressed"] + report["summary"]["errored"]
     if failed:
-        print(f"\n⚠️  {len(failed)} studies failed: {failed}")
+        print(f"\n⚠️  {len(failed)} studies failed to reproduce: {failed}")
         return 1
     print(f"\n✅ reproduced {len(slugs)} studies → {out}")
     return 0

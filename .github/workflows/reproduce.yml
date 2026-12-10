@@ -1,0 +1,27 @@
+name: Reproduce
+
+# Reruns the spatio-flux-test-suite studies, regrades them, and checks each
+# reproduces the verdict recorded in its study.yaml — then publishes a
+# "reproduces today" badge to gh-pages. Thin caller over the shared spine
+# (vivarium-workbench `vwb reproduce`); the gate + badge logic lives there, not
+# in this repo. Runs on main pushes that touch the studies, on demand, and weekly
+# (to catch upstream simulator/framework drift between commits).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'studies/**'
+      - 'investigations/**'
+      - 'spatio_flux/**'
+      - 'scripts/**'
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'  # Mondays 06:00 UTC
+
+jobs:
+  reproduce:
+    uses: vivarium-collective/vivarium-workbench/.github/workflows/reproduce.yml@main
+    with:
+      investigation: spatio-flux-test-suite
+      publish_badge: true
