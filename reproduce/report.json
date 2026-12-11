@@ -1,8 +1,8 @@
 {
   "workspace": "spatio-flux",
-  "date": "2026-12-11T15:21:13.134543+00:00",
+  "date": "2026-12-11T16:27:34.528741+00:00",
   "env": {
-    "workspace_commit": "3ea61c2db8a33ff9e536711cae2181b077c2c36e",
+    "workspace_commit": "45f0660f3d7aec1843a5c903571ae3ca9b23d138",
     "dirty": true,
     "branch": "main",
     "sim_packages": {
@@ -63,7 +63,7 @@
         "PARTIAL": 0
       },
       "run_id": "monod_kinetics-reproduce",
-      "run_age_seconds": 7084417.394730568,
+      "run_age_seconds": 7088395.055106878,
       "detail": "reproduces recorded 'passing'"
     },
     {
@@ -82,7 +82,7 @@
         "PARTIAL": 0
       },
       "run_id": "brownian_particles-reproduce",
-      "run_age_seconds": 7084584.960695505,
+      "run_age_seconds": 7088565.72595191,
       "detail": "reproduces recorded 'passing'"
     },
     {
@@ -101,7 +101,7 @@
         "PARTIAL": 0
       },
       "run_id": "newtonian_particles-reproduce",
-      "run_age_seconds": 7084602.560592413,
+      "run_age_seconds": 7088583.692688227,
       "detail": "reproduces recorded 'passing'"
     },
     {
@@ -120,7 +120,7 @@
         "PARTIAL": 0
       },
       "run_id": "diffusion_process-reproduce",
-      "run_age_seconds": 7084628.653470516,
+      "run_age_seconds": 7088610.032067299,
       "detail": "reproduces recorded 'passing'"
     }
   ],
