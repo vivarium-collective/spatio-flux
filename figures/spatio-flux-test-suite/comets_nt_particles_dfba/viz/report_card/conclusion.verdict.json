@@ -1,0 +1,19 @@
+{
+  "insight": "spatio_flux reproduces the comets_nt_particles_dfba test-suite artifacts and the composite's structural schema matches its committed reference.",
+  "overall": "mismatch",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "FAIL"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PASS"
+    }
+  }
+}

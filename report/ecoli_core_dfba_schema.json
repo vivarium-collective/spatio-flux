@@ -4,13 +4,13 @@
     "_type": "process",
     "address": "local:DynamicFBA",
     "config": "node",
-    "_inputs": "substrates:map[concentration]|biomass:mass",
+    "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
     "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
     "inputs": "wires",
     "outputs": "wires",
     "interval": 1.0
   },
-  "fields": "glucose:concentration|acetate:concentration|biomass:mass",
+  "fields": "glucose:float|acetate:float|biomass:float",
   "emitter": {
     "_type": "step",
     "address": "local:RAMEmitter",

@@ -1,0 +1,80 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": 3,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "pins: 0/0; acceptance: 0/0; unclassified: 3",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 3
+  },
+  "n_fail": 0,
+  "n_pass": 3,
+  "n_total": 3,
+  "overall": "within_tol",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "4/4 artifacts present; community_dfba_schema.json matches reference (structural, tol=0.0)",
+      "en": "All 4 expected artifacts are produced in charts/, and the composite's structural schema (community_dfba_schema.json) matches the committed reference in studies/<slug>/reference/. State/figures embed RNG or non-deterministic renders, so they are existence-checked.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": "4 artifacts",
+      "meter": null,
+      "name": "COMMUNITY_DFBA-REPRODUCES-REPORT",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "increasing; steps [0,0.02728]; net +0.3611; start 0.1 end 0.4611; tol 0.01",
+      "en": "ecoli core increases monotonically over the run.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 0.46108664738469746,
+      "meter": null,
+      "name": "COMMUNITY-DFBA-ECOLI-CORE-GROWS",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "decreasing; steps [-0.619,0.01206]; net -10; start 10 end 0; tol 0.01",
+      "en": "glucose decreases monotonically as it is consumed.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 0.0,
+      "meter": null,
+      "name": "COMMUNITY-DFBA-GLUCOSE-DEPLETES",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    }
+  ]
+}

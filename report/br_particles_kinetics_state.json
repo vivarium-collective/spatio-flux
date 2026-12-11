@@ -1,6 +1,6 @@
 {
   "particles": {
-    "4uBZu8t7": {
+    "xtrRT8eD": {
       "monod_kinetics": {
         "address": {
           "protocol": "local",
@@ -31,7 +31,7 @@
             }
           }
         },
-        "_inputs": "biomass:mass|substrates:map[concentration]",
+        "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
         "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
         "inputs": {
           "substrates": [
@@ -88,12 +88,12 @@
           "amendments": []
         }
       },
-      "id": "4uBZu8t7",
+      "id": "xtrRT8eD",
       "position": [
-        39.49553620476087,
-        44.067584342435595
+        34.81717444077297,
+        18.887591964624047
       ],
-      "mass": 0.908106054081098,
+      "mass": 0.18042407388207515,
       "local": {},
       "exchange": {},
       "sub_masses": {}
@@ -103,124 +103,124 @@
   "fields": {
     "glucose": [
       [
-        7.313768031091677,
-        5.357733718626504,
-        9.379524691303125,
-        6.597184304439236,
-        8.12609371717815,
-        6.446301885387211,
-        7.4550539647386955,
-        5.724896879463758,
-        7.282530709252365,
-        6.998363593149209
+        7.744067519636624,
+        8.575946831862097,
+        8.01381688035822,
+        7.724415914984484,
+        7.118273996694524,
+        8.22947056533328,
+        7.187936056313463,
+        9.458865003910399,
+        9.818313802505147,
+        6.917207594128889
       ],
       [
-        5.4451350362512105,
-        5.460761478757539,
-        7.603231004425073,
-        5.982924051994475,
-        5.685035670901949,
-        7.378426742463187,
-        6.738093226469318,
-        9.934679447505577,
-        6.162805853783577,
-        7.156864541287279
+        8.958625190413322,
+        7.644474598764522,
+        7.840222805469661,
+        9.627983191463304,
+        5.355180290989435,
+        5.435646498507704,
+        5.101091987201628,
+        9.16309922773969,
+        8.890783754749252,
+        9.350060741234095
       ],
       [
-        5.138463982502141,
-        8.989267034657168,
-        9.585637514833708,
-        9.18591559806271,
-        8.55466527221816,
-        5.642472536759252,
-        6.477965632863006,
-        5.265969884871139,
-        6.8204658162984355,
-        9.687112332701329
+        9.89309171116382,
+        8.995792821083619,
+        7.30739681126466,
+        8.902645881432278,
+        5.591372129344666,
+        8.19960510663762,
+        5.716766437045232,
+        9.723344585247919,
+        7.6092416087503585,
+        7.073309699952618
       ],
       [
-        7.701516468511335,
-        8.249534110229476,
-        6.838420407164977,
-        9.286692012392063,
-        9.013937910955413,
-        5.33093943001618,
-        7.001706898883521,
-        6.547244291703368,
-        8.556794299313147,
-        9.310402109302665
+        6.3227780605231345,
+        8.871168447171083,
+        7.280751661082743,
+        7.842169744343242,
+        5.093949002181776,
+        8.088177485379386,
+        8.060478613612107,
+        8.084669984373784,
+        9.718740392573121,
+        8.409101495517417
       ],
       [
-        8.796329828270455,
-        7.160761540919008,
-        6.878975735673494,
-        6.77053395131869,
-        9.86370431604071,
-        7.682727902574072,
-        5.880926336237955,
-        6.959758526554409,
-        9.111249991163774,
-        9.82717673661662
+        6.79753950286893,
+        7.185159768996707,
+        8.488155979636325,
+        5.301127358146349,
+        8.333833577228338,
+        8.353189348090797,
+        6.051912805369204,
+        5.644631488274267,
+        6.57714175462092,
+        6.818553854713113
       ],
       [
-        7.339078868684096,
-        6.918254984530691,
-        5.2089773663559855,
-        9.403660815372811,
-        6.0602433606575765,
-        9.7149920874924,
-        5.299232891062557,
-        9.709438947042408,
-        9.030651126589582,
-        7.110741872271143
+        7.850983852089398,
+        7.193007567311602,
+        9.941869190296131,
+        5.51022405374014,
+        6.044383780474174,
+        5.806547589424981,
+        8.265541627326993,
+        6.2664580126989105,
+        7.331553864281531,
+        6.222127960008014
       ],
       [
-        7.344992134105832,
-        7.129334909122208,
-        5.283268671221661,
-        7.515443561849754,
-        6.23300623476457,
-        6.289612113272453,
-        9.698490936255718,
-        6.985157607003112,
-        6.2047674817405305,
-        7.0617437530818705
+        5.794847918227599,
+        5.551875705821526,
+        8.281647947326366,
+        5.690914756743069,
+        5.982911808400267,
+        6.84362585330482,
+        9.104966149239676,
+        5.485506378965306,
+        9.189724537494019,
+        5.480492039469816
       ],
       [
-        5.1851301545930415,
-        9.064771449827385,
-        8.20218947575442,
-        7.188276808464881,
-        6.848661387251287,
-        8.173400597824205,
-        9.875472414638237,
-        6.27349876501941,
-        8.565929683827466,
-        6.601930562034559
+        9.882297325066979,
+        7.343256008238508,
+        9.883805440951686,
+        8.02422759872523,
+        8.69631789699151,
+        5.195938961271604,
+        6.414034812882048,
+        5.600982806065844,
+        6.480700987610724,
+        5.59363859477122
       ],
       [
-        8.668192392298117,
-        8.221818612331745,
-        8.87473208500999,
-        5.175807233683008,
-        5.5025938604767966,
-        8.282708866342547,
-        8.983383075179761,
-        8.759207768710098,
-        5.8827422334040635,
-        6.023498004354742
+        6.58991589696988,
+        7.07131497257335,
+        5.3207374817439215,
+        8.4623605968501,
+        7.8330072710328755,
+        6.326947454697227,
+        7.616240267333499,
+        5.469702553792208,
+        7.879732477780896,
+        9.64648098788107
       ],
       [
-        8.84476591640471,
-        5.605377281567386,
-        5.652078024106119,
-        7.636412655656115,
-        5.378167493356663,
-        8.555783682914495,
-        9.052409000698093,
-        9.680581831731626,
-        6.771989925432035,
-        7.479862323645863
+        6.592844762256618,
+        8.337051899818409,
+        5.658989312021961,
+        8.581636020592828,
+        6.447030464736006,
+        5.915956810035584,
+        7.932564674050416,
+        5.100537730937468,
+        9.144700146086816,
+        5.023477380962735
       ]
     ],
     "acetate": [
@@ -366,8 +366,8 @@
         0.0
       ]
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
     "inputs": {
       "particles": [
         "particles"
@@ -431,8 +431,8 @@
         1.0
       ]
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]|process_interval:float",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]|process_interval:float",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
     "inputs": {
       "particles": [
         "particles"
@@ -493,8 +493,8 @@
       ],
       "depth": 1.0
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]|fields:map[array[10|10,float]]",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]|fields:map[array[10|10,float]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]|fields:map[array[10|10,float]]",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]|fields:map[array[10|10,float]]",
     "inputs": {
       "particles": [
         "particles"
@@ -571,10 +571,10 @@
       "division_mass_threshold": 5.0,
       "division_jitter": 0.001,
       "sub_mass_split": "equal",
-      "max_particles": 0
+      "max_particles": 40
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
     "inputs": {
       "particles": [
         "particles"
@@ -620,21 +620,21 @@
       "data": "RAMEmitter"
     },
     "config": {
-      "emit": "global_time:node|particles:node|fields:node",
+      "emit": "global_time:node|fields:node|particles:node",
       "subsample": 1,
       "max_len": null
     },
-    "_inputs": "global_time:node|particles:node|fields:node",
+    "_inputs": "global_time:node|fields:node|particles:node",
     "_outputs": "results:node",
     "inputs": {
       "global_time": [
         "global_time"
       ],
-      "particles": [
-        "particles"
-      ],
       "fields": [
         "fields"
+      ],
+      "particles": [
+        "particles"
       ]
     },
     "outputs": {
@@ -658,8 +658,8 @@
       "face": {
         "inputs": {
           "global_time": "node",
-          "particles": "node",
-          "fields": "node"
+          "fields": "node",
+          "particles": "node"
         },
         "outputs": {
           "results": "node"

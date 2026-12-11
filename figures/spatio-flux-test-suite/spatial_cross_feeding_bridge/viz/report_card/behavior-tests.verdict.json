@@ -1,0 +1,80 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": 3,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "pins: 0/0; acceptance: 0/0; unclassified: 3",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 3
+  },
+  "n_fail": 0,
+  "n_pass": 3,
+  "n_total": 3,
+  "overall": "within_tol",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "corr(biomass_B,acetate)=0.342 vs corr(biomass_B,glucose)=0 (margin 0.05)",
+      "en": "strain B biomass overlaps the acetate field more than the glucose field (it grows on the diffused acetate, not glucose).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 0.342341342366359,
+      "meter": null,
+      "name": "N1-B-TRACKS-ACETATE-BRIDGE",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "increasing; steps [-1.421e-14,2.892]; net +42.77; start 5 end 47.77; tol 0.05",
+      "en": "strain A grows on glucose (producing the acetate bridge).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 47.768382227323286,
+      "meter": null,
+      "name": "N1-A-SECRETES-AND-GROWS",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "amplitude 5.329e-15 vs tol 0.05 (start 5 end 5)",
+      "en": "with strain A absent, no acetate forms and strain B does not grow (the control that the bridge is real).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "N1-CONTROL-B-FLAT-WITHOUT-A",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    }
+  ]
+}

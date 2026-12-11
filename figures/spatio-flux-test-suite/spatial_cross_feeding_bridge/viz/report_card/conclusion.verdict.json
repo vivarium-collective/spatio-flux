@@ -1,0 +1,19 @@
+{
+  "insight": "Strain B grows only when strain A is present to secrete acetate: with A, B's biomass overlaps the diffused acetate field and increases modestly (~1.6%); with A absent, no acetate forms and B stays flat. The A-absent control is the decisive evidence that the small increment is A's acetate bridge, not residual glucose or incidental growth. The magnitude is small (acetate is a poor carbon source) \u2014 the claim is about the spatial dependency, not the yield.",
+  "overall": "within_tol",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PASS"
+    }
+  }
+}

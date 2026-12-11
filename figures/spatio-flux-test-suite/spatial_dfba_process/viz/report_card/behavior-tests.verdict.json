@@ -1,0 +1,80 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": 3,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "pins: 0/0; acceptance: 0/0; unclassified: 3",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 3
+  },
+  "n_fail": 0,
+  "n_pass": 3,
+  "n_total": 3,
+  "overall": "within_tol",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "6/6 artifacts present; spatial_dfba_process_schema.json matches reference (structural, tol=0.0)",
+      "en": "All 6 expected artifacts are produced in charts/, and the composite's structural schema (spatial_dfba_process_schema.json) matches the committed reference in studies/<slug>/reference/. State/figures embed RNG or non-deterministic renders, so they are existence-checked.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": "6 artifacts",
+      "meter": null,
+      "name": "SPATIAL_DFBA_PROCESS-REPRODUCES-REPORT",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "increasing; steps [0.003231,0.5117]; net +12.96; start 3 end 15.96; tol 0.01",
+      "en": "dissolved biomass increases monotonically over the run.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 15.95767888597168,
+      "meter": null,
+      "name": "SPATIAL-DFBA-PROCESS-DISSOLVED-BIOMASS-GROWS",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "decreasing; steps [-7.961,-0.4327]; net -217.4; start 300 end 82.63; tol 0.01",
+      "en": "glucose decreases monotonically as it is consumed.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 82.63427370346116,
+      "meter": null,
+      "name": "SPATIAL-DFBA-PROCESS-GLUCOSE-DEPLETES",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    }
+  ]
+}

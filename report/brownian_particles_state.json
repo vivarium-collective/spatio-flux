@@ -1,13 +1,13 @@
 {
   "global_time": 0.0,
   "particles": {
-    "iH0cpKWz": {
-      "id": "iH0cpKWz",
+    "rAp_jC-q": {
+      "id": "rAp_jC-q",
       "position": [
-        11.645109042078893,
-        44.007287861073365
+        35.759468318620975,
+        30.138168803582193
       ],
-      "mass": 0.7341364127156438,
+      "mass": 0.5453382998138999,
       "local": {},
       "exchange": {},
       "sub_masses": {}
@@ -33,8 +33,8 @@
         0.0
       ]
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
     "inputs": {
       "particles": [
         "particles"
@@ -98,8 +98,8 @@
         1.0
       ]
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]|process_interval:float",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]|process_interval:float",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
     "inputs": {
       "particles": [
         "particles"

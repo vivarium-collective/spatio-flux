@@ -24,7 +24,7 @@
       "bounds": {
         "EX_o2_e": {
           "lower": -2.0,
-          "upper": null
+          "upper": 1000.0
         },
         "ATPM": {
           "lower": 1.0,
@@ -34,7 +34,7 @@
       "solver": null,
       "box_volume_L": 1.0
     },
-    "_inputs": "substrates:map[concentration]|biomass:mass",
+    "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
     "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
     "inputs": {
       "substrates": {
@@ -127,7 +127,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {

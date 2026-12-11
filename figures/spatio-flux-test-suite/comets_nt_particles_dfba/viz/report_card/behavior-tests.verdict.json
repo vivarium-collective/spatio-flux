@@ -1,0 +1,80 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": 3,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "pins: 0/0; acceptance: 0/0; unclassified: 3",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 3
+  },
+  "n_fail": 1,
+  "n_pass": 2,
+  "n_total": 3,
+  "overall": "mismatch",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "schema drift vs reference: /diffusion/_inputs: 'fields:map[array[20|20,float]]' != 'fields:map[positive_array]'; /diffusion/_outputs: 'fields:map[array[20|20,float]]' != 'fields:map[positive_array]'; /enforce_boundaries/_inputs: ports 'particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]|shape:enum[circle,segment]|velocity:tuple[set_float,set_float]|inertia:set_float|friction:set_float|elasticity:set_float|radius:set_float|strain:string]|process_interval:float' != 'particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]|shape:enum[circle,segment]|velocity:tuple[set_float,set_float]|inertia:set_float|friction:set_float|elasticity:set_float|radius:set_float]|process_interval:float' (+414 more)",
+      "en": "All 8 expected artifacts are produced in charts/, and the composite's structural schema (comets_nt_particles_dfba_schema.json) matches the committed reference in studies/<slug>/reference/. State/figures embed RNG or non-deterministic renders, so they are existence-checked.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": "8 artifacts",
+      "meter": null,
+      "name": "COMETS_NT_PARTICLES_DFBA-REPRODUCES-REPORT",
+      "result": "FAIL",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "increasing; steps [0.3922,1.28]; net +45.94; start 20.09 end 66.03; tol 0.01",
+      "en": "dissolved biomass increases monotonically over the run.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 66.02616862323625,
+      "meter": null,
+      "name": "COMETS-NT-PARTICLES-DFBA-DISSOLVED-BIOMASS-GROWS",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "increasing; steps [0.0009578,0.02318]; net +0.4509; start 0.06346 end 0.5144; tol 0.01",
+      "en": "particle_mass increases monotonically over the run.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 0.5143705608881022,
+      "meter": null,
+      "name": "COMETS-NT-PARTICLES-DFBA-PARTICLE_MASS-GROWS",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    }
+  ]
+}

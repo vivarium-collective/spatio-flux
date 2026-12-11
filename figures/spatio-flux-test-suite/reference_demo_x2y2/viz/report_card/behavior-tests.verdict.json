@@ -1,0 +1,80 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": 3,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "pins: 0/0; acceptance: 0/0; unclassified: 3",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 3
+  },
+  "n_fail": 0,
+  "n_pass": 3,
+  "n_total": 3,
+  "overall": "within_tol",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "8/8 artifacts present; reference_demo_x2y2_schema.json matches reference (structural, tol=0.0)",
+      "en": "All 8 expected artifacts are produced in charts/, and the composite's structural schema (reference_demo_x2y2_schema.json) matches the committed reference in studies/<slug>/reference/. State/figures embed RNG or non-deterministic renders, so they are existence-checked.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": "8 artifacts",
+      "meter": null,
+      "name": "REFERENCE_DEMO_X2Y2-REPRODUCES-REPORT",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "increasing; steps [-0.4547,0.5883]; net +17.21; start 60.09 end 77.3; tol 0.01",
+      "en": "dissolved biomass increases monotonically over the run.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 77.29698190641471,
+      "meter": null,
+      "name": "REFERENCE-DEMO-X2Y2-DISSOLVED-BIOMASS-GROWS",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "increasing; steps [0.008798,0.1755]; net +4.63; start 0.04368 end 4.674; tol 0.01",
+      "en": "particle_mass increases monotonically over the run.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 4.673509465690179,
+      "meter": null,
+      "name": "REFERENCE-DEMO-X2Y2-PARTICLE_MASS-GROWS",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    }
+  ]
+}

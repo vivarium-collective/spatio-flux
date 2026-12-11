@@ -1,6 +1,6 @@
 {
   "particles": {
-    "zY9knHDI": {
+    "aAUU6N6z": {
       "monod_kinetics": {
         "address": {
           "protocol": "local",
@@ -31,7 +31,7 @@
             }
           }
         },
-        "_inputs": "biomass:mass|substrates:map[concentration]",
+        "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
         "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
         "inputs": {
           "substrates": [
@@ -88,12 +88,12 @@
           "amendments": []
         }
       },
-      "id": "zY9knHDI",
+      "id": "aAUU6N6z",
       "position": [
-        25.870579589670527,
-        13.08532233182928
+        38.70236663493194,
+        16.657257601432097
       ],
-      "mass": 3.45042050426498,
+      "mass": 1.729912509891971,
       "local": {},
       "exchange": {},
       "sub_masses": {}
@@ -499,7 +499,7 @@
           "bounds": {
             "EX_o2_e": {
               "lower": -2.0,
-              "upper": null
+              "upper": 1000.0
             },
             "ATPM": {
               "lower": 1.0,
@@ -864,8 +864,8 @@
       "cfl_adv": 0.5,
       "clip_negative": true
     },
-    "_inputs": "fields:map[positive_array]",
-    "_outputs": "fields:map[positive_array]",
+    "_inputs": "fields:map[array[10|10,float]]",
+    "_outputs": "fields:map[array[10|10,float]]",
     "inputs": {
       "fields": [
         "fields"
@@ -878,27 +878,27 @@
     },
     "interval": 1.0,
     "_contract": {
-      "summary": "Advection\u2013diffusion transport of the fields",
+      "summary": "Explicit finite-difference diffusion + advection of 2D scalar fields, with a one-cell ghost layer for boundary conditions.",
       "description": "",
-      "inputs": {},
-      "outputs": {},
-      "config": {},
-      "math": [
-        "\\partial_t\\phi = D\\,\\nabla^2\\phi \\;-\\; \\mathbf{u}\\cdot\\nabla\\phi"
-      ],
-      "symbols": {
-        "\u03c6": "field",
-        "D": "diffusion coefficient",
-        "u": "advection velocity"
+      "inputs": {
+        "fields": "2D concentration grids (\u00b5M) on an n_bins grid over `bounds` (\u00b5m)."
       },
-      "assumptions": [],
+      "outputs": {
+        "fields": "Advanced fields (\u00b5M) after one CFL-limited step (diffusion \u00b5m\u00b2/s, advection \u00b5m/s)."
+      },
+      "config": {},
+      "math": [],
+      "symbols": {},
+      "assumptions": [
+        "Sub-steps to satisfy the CFL condition (max_dt s, cfl_adv); negatives optionally clipped."
+      ],
       "references": [],
       "face": {
         "inputs": {
           "fields": {
             "_type": "map",
             "_value": {
-              "_type": "positive_array",
+              "_type": "array",
               "_shape": [
                 10,
                 10
@@ -911,7 +911,7 @@
           "fields": {
             "_type": "map",
             "_value": {
-              "_type": "positive_array",
+              "_type": "array",
               "_shape": [
                 10,
                 10
@@ -944,8 +944,8 @@
         0.2
       ]
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
     "inputs": {
       "particles": [
         "particles"
@@ -1009,8 +1009,8 @@
         1.0
       ]
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]|process_interval:float",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]|process_interval:float",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
     "inputs": {
       "particles": [
         "particles"
@@ -1071,8 +1071,8 @@
       ],
       "depth": 1.0
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]|fields:map[array[10|10,float]]",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]|fields:map[array[10|10,float]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]|fields:map[array[10|10,float]]",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]|fields:map[array[10|10,float]]",
     "inputs": {
       "particles": [
         "particles"
@@ -1151,8 +1151,8 @@
       "sub_mass_split": "equal",
       "max_particles": 0
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
     "inputs": {
       "particles": [
         "particles"

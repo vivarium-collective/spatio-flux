@@ -1,0 +1,63 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": 2,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "pins: 0/0; acceptance: 0/0; unclassified: 2",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 2
+  },
+  "n_fail": 0,
+  "n_pass": 2,
+  "n_total": 2,
+  "overall": "within_tol",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "mean depth 27.8 -> 13.7 (settled by 14.1, min 2.0)",
+      "en": "mean particle depth decreases over the run \u2014 gravity-driven settling (robust).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 14.120504576068237,
+      "meter": null,
+      "name": "N4-CELLS-SETTLE",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "increasing; steps [0.03412,0.1498]; net +2.324; start 0.5632 end 2.888; tol 0.05",
+      "en": "total particle mass grows as cells feed and divide.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 2.8876066446166337,
+      "meter": null,
+      "name": "N4-POPULATION-GROWS",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    }
+  ]
+}

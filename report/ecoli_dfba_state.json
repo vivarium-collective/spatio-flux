@@ -25,7 +25,7 @@
       "solver": null,
       "box_volume_L": 1.0
     },
-    "_inputs": "substrates:map[concentration]|biomass:mass",
+    "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
     "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
     "inputs": {
       "substrates": {

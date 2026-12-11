@@ -1,0 +1,19 @@
+{
+  "insight": "Rigid-body cells settle under gravity (mean depth drops) and feed, and the population grows and divides \u2014 a physics-coupled settling biofilm that the field-only metabolism studies cannot show. Whether growth is additionally structured by depth is an open question: the mass-vs-depth correlation is weak (~0.4) and not reproducible at this cell count.",
+  "overall": "within_tol",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PASS"
+    }
+  }
+}

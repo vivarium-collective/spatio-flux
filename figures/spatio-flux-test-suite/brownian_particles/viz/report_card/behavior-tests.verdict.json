@@ -1,0 +1,80 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": 3,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "pins: 0/0; acceptance: 0/0; unclassified: 3",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 3
+  },
+  "n_fail": 0,
+  "n_pass": 3,
+  "n_total": 3,
+  "overall": "within_tol",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "7/7 artifacts present; brownian_particles_schema.json matches reference (structural, tol=0.0)",
+      "en": "All 7 expected artifacts are produced in charts/, and the composite's structural schema (brownian_particles_schema.json) matches the committed reference in studies/<slug>/reference/. State/figures embed RNG or non-deterministic renders, so they are existence-checked.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": "7 artifacts",
+      "meter": null,
+      "name": "BROWNIAN_PARTICLES-REPRODUCES-REPORT",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "MSD slope 2.037 (band [0.0, 100.0]); R\u00b2 0.9386 (min 0.0)",
+      "en": "mean-squared displacement has a positive slope over the run (net diffusive spreading); linearity is not strictly required (few-particle runs are noisy).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 2.036665165967269,
+      "meter": null,
+      "name": "BROWNIAN-PARTICLES-DIFFUSIVE-MSD",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "increasing; steps [0,1]; net +8; start 1 end 9; tol 0.01",
+      "en": "n_particles increases monotonically over the run.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 9.0,
+      "meter": null,
+      "name": "BROWNIAN-PARTICLES-N_PARTICLES-GROWS",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    }
+  ]
+}

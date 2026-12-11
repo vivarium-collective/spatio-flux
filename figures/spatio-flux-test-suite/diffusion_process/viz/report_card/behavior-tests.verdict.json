@@ -1,0 +1,80 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": 3,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "pins: 0/0; acceptance: 0/0; unclassified: 3",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 3
+  },
+  "n_fail": 0,
+  "n_pass": 3,
+  "n_total": 3,
+  "overall": "within_tol",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "4/4 artifacts present; diffusion_process_schema.json matches reference (structural, tol=0.0)",
+      "en": "All 4 expected artifacts are produced in charts/, and the composite's structural schema (diffusion_process_schema.json) matches the committed reference in studies/<slug>/reference/. State/figures embed RNG or non-deterministic renders, so they are existence-checked.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": "4 artifacts",
+      "meter": null,
+      "name": "DIFFUSION_PROCESS-REPRODUCES-REPORT",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "max deviation 5.684e-14 vs tol 0.02102 (base 210.2)",
+      "en": "total glucose is conserved (closed boundaries).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 5.6843418860808e-14,
+      "meter": null,
+      "name": "DIFFUSION-PROCESS-GLUCOSE-CONSERVED",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "max deviation 0.0003796 vs tol 0.01 (base 100)",
+      "en": "total dissolved biomass is conserved (closed boundaries).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 0.00037964119741218383,
+      "meter": null,
+      "name": "DIFFUSION-PROCESS-DISSOLVED-BIOMASS-CONSERVED",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    }
+  ]
+}

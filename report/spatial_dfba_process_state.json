@@ -385,7 +385,7 @@
           "bounds": {
             "EX_o2_e": {
               "lower": -2.0,
-              "upper": null
+              "upper": 1000.0
             },
             "ATPM": {
               "lower": 1.0,

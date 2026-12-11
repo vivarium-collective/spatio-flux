@@ -1,0 +1,19 @@
+{
+  "insight": "With no carbon source the cell does not grow \u2014 biomass is flat within noise. This adversarial control passes by REJECTING growth, establishing that the biomass increases throughout the investigation are carbon-driven biology, not a solver artifact.",
+  "overall": "drift",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PASS"
+    }
+  }
+}

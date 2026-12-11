@@ -3,20 +3,20 @@
   "fields": {
     "glucose": [
       [
-        12.978809846609787,
-        11.824922970684229
+        10.976270078546495,
+        14.30378732744839
       ],
       [
-        13.817763915450632,
-        2.907920882824917
+        12.055267521432878,
+        10.897663659937937
       ],
       [
-        18.65807610329843,
-        6.304547925206265
+        8.473095986778095,
+        12.917882261333123
       ],
       [
-        3.457233517539049,
-        16.795306926939656
+        8.75174422525385,
+        17.835460015641594
       ]
     ],
     "acetate": [
@@ -39,20 +39,20 @@
     ],
     "dissolved biomass": [
       [
-        0.02362055561306813,
-        0.09253561179336929
+        0.002021839744032572,
+        0.0832619845547938
       ],
       [
-        0.06540417298070113,
-        0.02747872947346899
+        0.07781567509498505,
+        0.08700121482468193
       ],
       [
-        0.042857343340700474,
-        0.07987745350203157
+        0.0978618342232764,
+        0.07991585642167237
       ],
       [
-        0.09905745164592827,
-        0.051599705419923994
+        0.04614793622529319,
+        0.07805291762864555
       ]
     ]
   },
@@ -81,7 +81,7 @@
         "bounds": {
           "EX_o2_e": {
             "lower": -2.0,
-            "upper": null
+            "upper": 1000.0
           },
           "ATPM": {
             "lower": 1.0,
@@ -91,7 +91,7 @@
         "solver": null,
         "box_volume_L": 1.0
       },
-      "_inputs": "substrates:map[concentration]|biomass:mass",
+      "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
       "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
       "inputs": {
         "substrates": {
@@ -210,7 +210,7 @@
         "bounds": {
           "EX_o2_e": {
             "lower": -2.0,
-            "upper": null
+            "upper": 1000.0
           },
           "ATPM": {
             "lower": 1.0,
@@ -220,7 +220,7 @@
         "solver": null,
         "box_volume_L": 1.0
       },
-      "_inputs": "substrates:map[concentration]|biomass:mass",
+      "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
       "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
       "inputs": {
         "substrates": {
@@ -339,7 +339,7 @@
         "bounds": {
           "EX_o2_e": {
             "lower": -2.0,
-            "upper": null
+            "upper": 1000.0
           },
           "ATPM": {
             "lower": 1.0,
@@ -349,7 +349,7 @@
         "solver": null,
         "box_volume_L": 1.0
       },
-      "_inputs": "substrates:map[concentration]|biomass:mass",
+      "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
       "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
       "inputs": {
         "substrates": {
@@ -468,7 +468,7 @@
         "bounds": {
           "EX_o2_e": {
             "lower": -2.0,
-            "upper": null
+            "upper": 1000.0
           },
           "ATPM": {
             "lower": 1.0,
@@ -478,7 +478,7 @@
         "solver": null,
         "box_volume_L": 1.0
       },
-      "_inputs": "substrates:map[concentration]|biomass:mass",
+      "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
       "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
       "inputs": {
         "substrates": {
@@ -597,7 +597,7 @@
         "bounds": {
           "EX_o2_e": {
             "lower": -2.0,
-            "upper": null
+            "upper": 1000.0
           },
           "ATPM": {
             "lower": 1.0,
@@ -607,7 +607,7 @@
         "solver": null,
         "box_volume_L": 1.0
       },
-      "_inputs": "substrates:map[concentration]|biomass:mass",
+      "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
       "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
       "inputs": {
         "substrates": {
@@ -726,7 +726,7 @@
         "bounds": {
           "EX_o2_e": {
             "lower": -2.0,
-            "upper": null
+            "upper": 1000.0
           },
           "ATPM": {
             "lower": 1.0,
@@ -736,7 +736,7 @@
         "solver": null,
         "box_volume_L": 1.0
       },
-      "_inputs": "substrates:map[concentration]|biomass:mass",
+      "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
       "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
       "inputs": {
         "substrates": {
@@ -855,7 +855,7 @@
         "bounds": {
           "EX_o2_e": {
             "lower": -2.0,
-            "upper": null
+            "upper": 1000.0
           },
           "ATPM": {
             "lower": 1.0,
@@ -865,7 +865,7 @@
         "solver": null,
         "box_volume_L": 1.0
       },
-      "_inputs": "substrates:map[concentration]|biomass:mass",
+      "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
       "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
       "inputs": {
         "substrates": {
@@ -984,7 +984,7 @@
         "bounds": {
           "EX_o2_e": {
             "lower": -2.0,
-            "upper": null
+            "upper": 1000.0
           },
           "ATPM": {
             "lower": 1.0,
@@ -994,7 +994,7 @@
         "solver": null,
         "box_volume_L": 1.0
       },
-      "_inputs": "substrates:map[concentration]|biomass:mass",
+      "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
       "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
       "inputs": {
         "substrates": {

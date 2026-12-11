@@ -1,0 +1,46 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": 1,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "pins: 0/0; acceptance: 0/0; unclassified: 1",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 1
+  },
+  "n_fail": 0,
+  "n_pass": 1,
+  "n_total": 1,
+  "overall": "within_tol",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "amplitude 0 vs tol 0.02 (start 0.1 end 0.1)",
+      "en": "with zero glucose, biomass stays flat (no growth) within tolerance.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": 0.0,
+      "meter": null,
+      "name": "NUTRIENT-STARVATION-NO-GROWTH",
+      "result": "PASS",
+      "severity": null,
+      "units": "",
+      "verdict": null
+    }
+  ]
+}

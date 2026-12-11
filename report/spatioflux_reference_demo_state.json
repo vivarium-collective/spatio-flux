@@ -1,6 +1,6 @@
 {
   "particles": {
-    "p_3f5ece": {
+    "p_bf33c2": {
       "ecoli_1 dFBA": {
         "address": "{'protocol': 'local', 'data': 'DynamicFBA'}",
         "config": {
@@ -22,7 +22,7 @@
           "bounds": {
             "EX_o2_e": {
               "lower": -2.0,
-              "upper": null
+              "upper": 1000.0
             },
             "ATPM": {
               "lower": 3.0,
@@ -32,7 +32,7 @@
           "solver": null,
           "box_volume_L": 1.0
         },
-        "_inputs": "substrates:map[concentration]|biomass:mass",
+        "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
         "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
         "inputs": {
           "substrates": [
@@ -116,7 +116,7 @@
           "bounds": {
             "EX_o2_e": {
               "lower": -2.0,
-              "upper": null
+              "upper": 1000.0
             },
             "ATPM": {
               "lower": 1.0,
@@ -126,7 +126,7 @@
           "solver": null,
           "box_volume_L": 1.0
         },
-        "_inputs": "substrates:map[concentration]|biomass:mass",
+        "_inputs": "substrates:map[float[mM]]|biomass:float[gDW]",
         "_outputs": "substrates:map[concentration_delta]|biomass:mass_delta",
         "inputs": {
           "substrates": [
@@ -192,8 +192,8 @@
       "aggregate_mass": {
         "address": "{'protocol': 'local', 'data': 'ParticleTotalMass'}",
         "config": {},
-        "_inputs": "sub_masses:map[mass]",
-        "_outputs": "total_mass:overwrite[mass]",
+        "_inputs": "sub_masses:map[float]",
+        "_outputs": "total_mass:overwrite[float]",
         "inputs": {
           "sub_masses": [
             "sub_masses"
@@ -235,19 +235,19 @@
         "ecoli_1": 0.1,
         "ecoli_2": 0.1
       },
-      "radius": 1.9920506905423756,
+      "radius": 1.8598332488317684,
       "velocity": [
-        0.0,
-        -0.0
+        -0.0,
+        0.0
       ],
       "elasticity": 0.0,
       "inertia": 0.0,
       "friction": 0.0,
       "shape": "circle",
-      "mass": 0.1870001275140617,
+      "mass": 0.16300057885083707,
       "position": [
-        19.509321448222533,
-        21.98334717976249
+        34.94252862573237,
+        18.94645046911748
       ],
       "id": "",
       "local": {},
@@ -278,7 +278,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -386,7 +386,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -494,7 +494,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -602,7 +602,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -710,7 +710,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -818,7 +818,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -926,7 +926,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -1034,7 +1034,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -1142,7 +1142,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -1250,7 +1250,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -1358,7 +1358,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -1466,7 +1466,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -1574,7 +1574,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -1682,7 +1682,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -1790,7 +1790,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -1898,7 +1898,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -2006,7 +2006,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -2114,7 +2114,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -2222,7 +2222,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -2330,7 +2330,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -2438,7 +2438,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -2546,7 +2546,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -2654,7 +2654,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -2762,7 +2762,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -2870,7 +2870,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -2978,7 +2978,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -3086,7 +3086,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -3194,7 +3194,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -3302,7 +3302,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -3410,7 +3410,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -3518,7 +3518,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -3626,7 +3626,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -3734,7 +3734,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -3842,7 +3842,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -3950,7 +3950,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -4058,7 +4058,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -4166,7 +4166,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -4274,7 +4274,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -4382,7 +4382,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -4490,7 +4490,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -4598,7 +4598,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -4706,7 +4706,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -4814,7 +4814,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -4922,7 +4922,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -5030,7 +5030,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -5138,7 +5138,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -5246,7 +5246,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -5354,7 +5354,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -5462,7 +5462,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -5570,7 +5570,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -5678,7 +5678,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -5786,7 +5786,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -5894,7 +5894,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -6002,7 +6002,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -6110,7 +6110,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -6218,7 +6218,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -6326,7 +6326,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -6434,7 +6434,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -6542,7 +6542,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -6650,7 +6650,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -6758,7 +6758,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -6866,7 +6866,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -6974,7 +6974,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -7082,7 +7082,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -7190,7 +7190,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -7298,7 +7298,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -7406,7 +7406,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -7514,7 +7514,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -7622,7 +7622,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -7730,7 +7730,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -7838,7 +7838,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -7946,7 +7946,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -8054,7 +8054,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -8162,7 +8162,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -8270,7 +8270,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -8378,7 +8378,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -8486,7 +8486,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -8594,7 +8594,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -8702,7 +8702,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -8810,7 +8810,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -8918,7 +8918,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -9026,7 +9026,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -9134,7 +9134,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -9242,7 +9242,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -9350,7 +9350,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -9458,7 +9458,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -9566,7 +9566,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -9674,7 +9674,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -9782,7 +9782,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -9890,7 +9890,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -9998,7 +9998,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -10106,7 +10106,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -10214,7 +10214,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -10322,7 +10322,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -10430,7 +10430,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -10538,7 +10538,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -10646,7 +10646,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -10754,7 +10754,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -10862,7 +10862,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -10970,7 +10970,7 @@
         }
       }
     },
-    "_inputs": "biomass:mass|substrates:map[concentration]",
+    "_inputs": "biomass:float[gDW]|substrates:map[float[mM]]",
     "_outputs": "biomass:mass_delta|substrates:map[concentration_delta]",
     "inputs": {
       "substrates": {
@@ -11302,124 +11302,124 @@
     ],
     "dissolved biomass": [
       [
-        0.14341222544481763,
-        0.18071196062478997,
-        0.18054704874532454,
-        0.16382645201976087,
-        0.17640175266852626,
-        0.12835591864272183,
-        0.1231302749597658,
-        0.15551054306393583,
-        0.164733255757882,
-        0.19720381573540396
+        0.13117958819941028,
+        0.16963434888154594,
+        0.1377751839292481,
+        0.11796036775596348,
+        0.10246787283913313,
+        0.10672496314632486,
+        0.16793927734985675,
+        0.14536968445560455,
+        0.15365792111087223,
+        0.18966712930403423
       ],
       [
-        0.17201871070919478,
-        0.10699195581579013,
-        0.1829905640689607,
-        0.1569500974631087,
-        0.15439332442402648,
-        0.18114492780946878,
-        0.13761947553290438,
-        0.10160206806947286,
-        0.10783537829195629,
-        0.1316287751778577
+        0.19903389473967045,
+        0.1216896984398474,
+        0.16630782031001007,
+        0.12633223767371507,
+        0.10206509994657287,
+        0.17583786538361415,
+        0.13200171508224678,
+        0.1383463894171898,
+        0.1588317113553606,
+        0.18310484552361905
       ],
       [
-        0.16601153327387402,
-        0.15962474385261524,
-        0.18288374420160902,
-        0.11722503550288214,
-        0.13936852419913262,
-        0.18341509145315965,
-        0.1571111489108436,
-        0.16632216761885854,
-        0.1987084840184844,
-        0.1379383685182743
+        0.16289818435911488,
+        0.18726506554473954,
+        0.1273542034815636,
+        0.17980468339125638,
+        0.11856359443059522,
+        0.19527916569719447,
+        0.16874882763878152,
+        0.12155076771135585,
+        0.19473705904889244,
+        0.1730855806770158
       ],
       [
-        0.12518262835972632,
-        0.12476235252263722,
-        0.1122978883444675,
-        0.19636461116806628,
-        0.16823411633974036,
-        0.1922622542254377,
-        0.12586725497847567,
-        0.1520508492573491,
-        0.19341645089049442,
-        0.1462484985212786
+        0.1253941642595026,
+        0.1213311977367482,
+        0.15182007139306633,
+        0.10256627180545316,
+        0.12074700754411094,
+        0.14246854687515065,
+        0.13741699803342255,
+        0.14635754243648108,
+        0.1277628706294732,
+        0.15867843464581688
       ],
       [
-        0.1355787231071029,
-        0.15412494322124268,
-        0.13424147396344038,
-        0.13950948122361162,
-        0.10967905053235316,
-        0.10078752355306035,
-        0.12995514016741547,
-        0.13831039947806237,
-        0.14504958439567706,
-        0.19654289169594247
+        0.18638556059232314,
+        0.11175318559620331,
+        0.15173791071541143,
+        0.11320681063451533,
+        0.17168596811925937,
+        0.13960597028072938,
+        0.15654213118585092,
+        0.11832798362140787,
+        0.11448477593433773,
+        0.14880562806489547
       ],
       [
-        0.19628647995259296,
-        0.16854833355566323,
-        0.13698924943687843,
-        0.13199824145334918,
-        0.11866524592898775,
-        0.14836928831116106,
-        0.11088430968169775,
-        0.10864142877957285,
-        0.10785590519794427,
-        0.1856525059522997
+        0.13556127378499558,
+        0.19404319452528132,
+        0.17653252538069653,
+        0.17486636198505473,
+        0.19037197397459335,
+        0.10834224354420185,
+        0.15521924699224066,
+        0.1584476068955769,
+        0.1961936378547229,
+        0.1292147526792549
       ],
       [
-        0.12114228838867046,
-        0.17356344742824248,
-        0.15378028881647696,
-        0.1598146219628603,
-        0.1364127406811228,
-        0.1329960319346905,
-        0.11288699007709425,
-        0.10724937461980866,
-        0.10895108082982408,
-        0.16223015862702014
+        0.12408287799154469,
+        0.11002939422654978,
+        0.10164296295914743,
+        0.19295293167921906,
+        0.166991654659091,
+        0.1785152912023138,
+        0.12817301057539493,
+        0.15864101661863267,
+        0.10639552661209811,
+        0.1485627595934623
       ],
       [
-        0.15778482113517245,
-        0.1795867855162795,
-        0.13261081712327027,
-        0.11177465710258457,
-        0.10272461442859165,
-        0.13866638368285117,
-        0.11154388323864428,
-        0.1544608883548016,
-        0.15734312986105536,
-        0.12966658545663087
+        0.19774951397444468,
+        0.1876505245316591,
+        0.13381589518368459,
+        0.19615701545414987,
+        0.12317016264712045,
+        0.19493188224156816,
+        0.19413777047064987,
+        0.17992025873523917,
+        0.16304479368667912,
+        0.1874287966624947
       ],
       [
-        0.12714342525745506,
-        0.12652277424875383,
-        0.12891926433314543,
-        0.18944552559064454,
-        0.18522533915894185,
-        0.11969049225279053,
-        0.19887280467421534,
-        0.16417419457193022,
-        0.15709763750752545,
-        0.14728155315498265
+        0.12930202845077968,
+        0.18489435553129183,
+        0.1617876691917524,
+        0.10132368577588996,
+        0.13472335179322198,
+        0.11481408609481651,
+        0.19818293898182532,
+        0.1478370307039988,
+        0.1497391365498663,
+        0.16394725163987237
       ],
       [
-        0.13403817600545842,
-        0.11031715241291268,
-        0.18122203503189838,
-        0.16742491554180794,
-        0.15073937404072182,
-        0.13947938167993254,
-        0.1876454523189811,
-        0.10616042214420851,
-        0.19187447314903483,
-        0.12650472148968017
+        0.13685846061296175,
+        0.1136900271685599,
+        0.18221177331942456,
+        0.1189847911902758,
+        0.15113189825464562,
+        0.12243170289747393,
+        0.10978444844940341,
+        0.18621915174216835,
+        0.19729194890231305,
+        0.19608346580630004
       ]
     ]
   },
@@ -11466,8 +11466,8 @@
       "cfl_adv": 0.5,
       "clip_negative": true
     },
-    "_inputs": "fields:map[positive_array]",
-    "_outputs": "fields:map[positive_array]",
+    "_inputs": "fields:map[array[10|10,float]]",
+    "_outputs": "fields:map[array[10|10,float]]",
     "inputs": {
       "fields": [
         "fields"
@@ -11480,27 +11480,27 @@
     },
     "interval": 1.0,
     "_contract": {
-      "summary": "Advection\u2013diffusion transport of the fields",
+      "summary": "Explicit finite-difference diffusion + advection of 2D scalar fields, with a one-cell ghost layer for boundary conditions.",
       "description": "",
-      "inputs": {},
-      "outputs": {},
-      "config": {},
-      "math": [
-        "\\partial_t\\phi = D\\,\\nabla^2\\phi \\;-\\; \\mathbf{u}\\cdot\\nabla\\phi"
-      ],
-      "symbols": {
-        "\u03c6": "field",
-        "D": "diffusion coefficient",
-        "u": "advection velocity"
+      "inputs": {
+        "fields": "2D concentration grids (\u00b5M) on an n_bins grid over `bounds` (\u00b5m)."
       },
-      "assumptions": [],
+      "outputs": {
+        "fields": "Advanced fields (\u00b5M) after one CFL-limited step (diffusion \u00b5m\u00b2/s, advection \u00b5m/s)."
+      },
+      "config": {},
+      "math": [],
+      "symbols": {},
+      "assumptions": [
+        "Sub-steps to satisfy the CFL condition (max_dt s, cfl_adv); negatives optionally clipped."
+      ],
       "references": [],
       "face": {
         "inputs": {
           "fields": {
             "_type": "map",
             "_value": {
-              "_type": "positive_array",
+              "_type": "array",
               "_shape": [
                 10,
                 10
@@ -11513,7 +11513,7 @@
           "fields": {
             "_type": "map",
             "_value": {
-              "_type": "positive_array",
+              "_type": "array",
               "_shape": [
                 10,
                 10
@@ -11542,8 +11542,8 @@
       ],
       "depth": 0.04
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]|fields:map[array[10|10,float]]",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]|fields:map[array[10|10,float]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]|fields:map[array[10|10,float]]",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]|fields:map[array[10|10,float]]",
     "inputs": {
       "particles": [
         "particles"
@@ -11622,8 +11622,8 @@
       "sub_mass_split": "equal",
       "max_particles": 0
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
     "inputs": {
       "particles": [
         "particles"
@@ -11687,8 +11687,8 @@
         1.0
       ]
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]|process_interval:float",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]|process_interval:float",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
     "inputs": {
       "particles": [
         "particles"
@@ -11777,8 +11777,8 @@
         0.0
       ]
     },
-    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
-    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]]",
+    "_inputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
+    "_outputs": "particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]]",
     "inputs": {
       "particles": [
         "particles"
@@ -11830,21 +11830,21 @@
       "data": "RAMEmitter"
     },
     "config": {
-      "emit": "global_time:node|fields:node|particles:node",
+      "emit": "global_time:node|particles:node|fields:node",
       "subsample": 1,
       "max_len": null
     },
-    "_inputs": "global_time:node|fields:node|particles:node",
+    "_inputs": "global_time:node|particles:node|fields:node",
     "_outputs": "results:node",
     "inputs": {
       "global_time": [
         "global_time"
       ],
-      "fields": [
-        "fields"
-      ],
       "particles": [
         "particles"
+      ],
+      "fields": [
+        "fields"
       ]
     },
     "outputs": {
@@ -11868,8 +11868,8 @@
       "face": {
         "inputs": {
           "global_time": "node",
-          "fields": "node",
-          "particles": "node"
+          "particles": "node",
+          "fields": "node"
         },
         "outputs": {
           "results": "node"
