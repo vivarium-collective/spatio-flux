@@ -51,6 +51,14 @@ runs:
         source: resolved
     params_captured_at: '2026-08-09'
     params_source: dashboard-runner
+  outcomes:
+    FIG-08-FIGURES-RENDER:
+      result: PASS
+      measured_value: 2 figures
+      detail: 2/2 figures present in visualizations/
+      operator: figures_present/all_exist
+      evaluated_by: code
+      auto_evaluated: true
 simulation_set:
 - name: reference-baseline
   kind: single

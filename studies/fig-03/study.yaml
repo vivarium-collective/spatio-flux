@@ -66,6 +66,14 @@ runs:
         source: resolved
     params_captured_at: '2026-08-09'
     params_source: dashboard-runner
+  outcomes:
+    FIG-03-FIGURES-RENDER:
+      result: PASS
+      measured_value: 3 figures
+      detail: 3/3 figures present in visualizations/
+      operator: figures_present/all_exist
+      evaluated_by: code
+      auto_evaluated: true
 simulation_set:
 - name: 3a-store-baseline
   kind: single
