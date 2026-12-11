@@ -5,6 +5,12 @@ __pycache__/
 out/
 **/out/
 
+# editor / OS / build junk (these got accidentally `git add`ed before)
+.idea/
+.vscode/
+.DS_Store
+build/
+
 profile/
 .devenv*
 devenv.lock

@@ -1,8 +1,8 @@
 # Spatio-Flux
 
-[![▶ live test report](https://img.shields.io/badge/▶%20live%20report-test%20suite-1b9e77?style=for-the-badge)](https://vivarium-collective.github.io/spatio-flux/report/index.html)
-[![▶ read-only workbench](https://img.shields.io/badge/▶%20read--only-workbench-3a5b8f?style=for-the-badge)](https://vivaworkbench.org/app/?data=https%3A%2F%2Fvivarium-collective.github.io%2Fspatio-flux%2Fworkbench)
-[![▶ paper figures](https://img.shields.io/badge/▶%20paper-figures-8f5b3a?style=for-the-badge)](https://vivarium-collective.github.io/spatio-flux/figures/index.html)
+[![▶ live test report](https://img.shields.io/badge/▶%20live%20report-test%20suite-1b9e77?style=for-the-badge)](https://spatio-flux.vivaworkbench.org/report/)
+[![▶ read-only workbench](https://img.shields.io/badge/▶%20read--only-workbench-3a5b8f?style=for-the-badge)](https://spatio-flux.vivaworkbench.org/)
+[![▶ paper figures](https://img.shields.io/badge/▶%20paper-figures-8f5b3a?style=for-the-badge)](https://spatio-flux.vivaworkbench.org/figures/)
 [![paper](https://img.shields.io/badge/paper-arXiv%3A2512.23754-3a5b3a?style=flat-square)](https://arxiv.org/abs/2512.23754)
 [![ecosystem](https://img.shields.io/badge/part%20of-vivarium--collective-1c4a78?style=flat-square)](https://github.com/vivarium-collective)
 [![reproduces](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fvivarium-collective%2Fspatio-flux%2Fgh-pages%2Freproduce%2Fbadge.json)](https://github.com/vivarium-collective/spatio-flux/actions/workflows/reproduce.yml)
@@ -16,10 +16,10 @@ interfaces and shared orchestration, not tightly coupled solvers.
 It's the worked example in *Process Bigraphs and the Architecture of Compositional
 Systems Biology* (Agmon & Spangler, [arXiv:2512.23754](https://arxiv.org/abs/2512.23754)).
 
-> ▶ **[Browse the live test suite report →](https://vivarium-collective.github.io/spatio-flux/report/index.html)**
+> ▶ **[Browse the live test suite report →](https://spatio-flux.vivaworkbench.org/report/)**
 > 19 composite scenarios, each with structure diagrams, time series, and plots.
 >
-> ▶ **[Open the read-only workbench →](https://vivaworkbench.org/app/?data=https%3A%2F%2Fvivarium-collective.github.io%2Fspatio-flux%2Fworkbench)**
+> ▶ **[Open the read-only workbench →](https://spatio-flux.vivaworkbench.org/)**
 > The same 19 scenarios as a browsable **investigation** of studies — the
 > composition DAG (standalone processes → pairs → triples → reference demos),
 > each study's runs, reproduced visualizations, and the process/loom explorer —
