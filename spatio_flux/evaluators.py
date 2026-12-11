@@ -156,6 +156,37 @@ def _artifacts_present_hook(test: dict, reader: Any, ws_root: Any) -> dict:
     }
 
 
+def _figures_present_hook(test: dict, reader: Any, ws_root: Any) -> dict:
+    """``figures_present``: the study's declared figures exist under
+    ``studies/<slug>/visualizations/``.
+
+    The paper-figure studies (fig-01..08) RENDER committed bigraph-loom diagrams
+    into ``visualizations/`` rather than producing runtime charts in ``charts/``,
+    so the ``artifacts_present`` kind (which reads ``charts/`` and infers the slug
+    from an artifact's filename prefix) doesn't fit. This kind takes an explicit
+    ``measure.slug`` and ``measure.expected`` (figure filenames) and existence-
+    checks them in ``visualizations/`` — a code-evaluated acceptance band ("the
+    figure renders") for a study whose claim IS "figure N renders correctly".
+    """
+    measure = test.get("measure") or {}
+    expected = [str(f) for f in (measure.get("expected") or [])]
+    slug = measure.get("slug")
+    if not slug or ws_root is None:
+        return {"evaluated_by": "agent",
+                "reason": "figures_present: measure.slug / ws_root missing"}
+    viz_dir = os.path.join(str(ws_root), "studies", slug, "visualizations")
+    missing = [f for f in expected if not os.path.isfile(os.path.join(viz_dir, f))]
+    n = len(expected)
+    if not expected:
+        return _out("FAIL", "no figures declared (measure.expected empty)",
+                    "figures_present/all_exist", 0)
+    if missing:
+        return _out("FAIL", f"missing {len(missing)}/{n} figure(s): {', '.join(missing)}",
+                    "figures_present/all_exist", f"{n - len(missing)}/{n} figures")
+    return _out("PASS", f"{n}/{n} figures present in visualizations/",
+                "figures_present/all_exist", f"{n} figures")
+
+
 # ---------------------------------------------------------------------------
 # Quantitative, code-evaluated measure kinds (read the run's zarr directly).
 #
@@ -504,6 +535,7 @@ def _spread_grows_hook(test, reader, ws_root):
 def register_evaluators(registry: dict) -> None:
     """Hook consumed by ``viva_superpowers.study_evaluator.load_workspace_evaluators``."""
     registry["artifacts_present"] = _artifacts_present_hook
+    registry["figures_present"] = _figures_present_hook
     registry["front_advances"] = _front_advances_hook
     registry["centroid_shift"] = _centroid_shift_hook
     registry["spread_grows"] = _spread_grows_hook

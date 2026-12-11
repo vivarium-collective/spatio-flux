@@ -12,6 +12,20 @@ purpose:
   expected_outcome: Both bigraph-loom SVGs generate and appear under Visualizations.
 expected_behavior:
 - bigraph-loom images generated correctly
+behavior_tests:
+- name: FIG-05-FIGURES-RENDER
+  classification: regression
+  description: All declared bigraph-loom SVGs for this figure are rendered and committed under visualizations/ (code-checked existence; the study's claim is that the figure renders).
+  measure:
+    kind: figures_present
+    slug: fig-05
+    expected:
+    - fig05a-process-graph.svg
+    - fig05b-composite-process.svg
+    - figure_5.svg
+  pass_if:
+    op: all_exist
+    tolerance: 0.0
 visualizations:
 - name: 5a — process graph
   address: image:visualizations/fig05a-process-graph.svg
