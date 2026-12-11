@@ -30,7 +30,12 @@ visualizations:
   chart: image
 interventions: []
 runs: []
-simulation_set: []
+simulation_set:
+- name: fig-06-baseline
+  kind: single
+  base_model: spatio_flux.composites.fig06-orchestration
+  is_baseline: true
+  status: ready
 conditions:
   baseline:
     name: fig-6-orchestration
@@ -45,3 +50,10 @@ findings:
   statement: 'Illustrative methods/figure study: the bigraph-loom SVG(s) are committed under visualizations/ and render the paper figure. It documents model structure for the manuscript, not a quantitative biological result.'
   evidence:
     note: committed bigraph-loom SVG(s) under visualizations/
+pipeline_gate:
+  gate_evaluator:
+    result: not_started
+    blocked_by:
+    - FIG-06-FIGURES-RENDER
+    evaluated_by: code
+    diverges_from_authored: false
