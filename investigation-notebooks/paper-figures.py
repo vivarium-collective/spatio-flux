@@ -420,6 +420,14 @@ _save_viz('fig-01', '1c_study_workflow', _render_one('image:visualizations/fig01
 # Figure 1 (composite)
 _save_viz('fig-01', 'Figure_1_composite', _render_one('image:visualizations/figure_1.svg', {}, RUNS_DB, STUDY_YAML))
 
+# ### Acceptance criteria
+#
+# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
+#
+# | test | measures | passes if |
+# | --- | --- | --- |
+# | FIG-01-FIGURES-RENDER _(regression)_ | kind=figures_present slug=fig-01 expected=['fig01a-draft-processes.svg', 'fig01b-multiscale-composite.svg', 'fig01c-study-workflow.svg', 'figure_1.svg'] | op all_exist tolerance 0.0 |
+
 # ## Study: Fig 2 — Milner bigraph (a) + process bigraph (b) (`fig-02`)
 #
 # **Question.** What does Fig 2 — Milner bigraph (a) + process bigraph (b) depict, and does its bigraph-loom image generate?
@@ -536,6 +544,14 @@ _save_viz('fig-02', 'Figure_2b_process_bigraph', _render_one('image:visualizatio
 # Figure 2 (hypergraph + process bigraph)
 _save_viz('fig-02', 'Figure_2_hypergraph_process_bigraph', _render_one('image:visualizations/figure_2.svg', {}, RUNS_DB, STUDY_YAML))
 
+# ### Acceptance criteria
+#
+# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
+#
+# | test | measures | passes if |
+# | --- | --- | --- |
+# | FIG-02-FIGURES-RENDER _(regression)_ | kind=figures_present slug=fig-02 expected=['fig02a-hyperedges.svg', 'fig02b-processes.svg', 'figure_2.svg'] | op all_exist tolerance 0.0 |
+
 # ## Study: Fig 3 — store diagram + place graph (`fig-03`)
 #
 # **Question.** What does Fig 3 — store diagram + place graph depict, and does its bigraph-loom image generate?
@@ -611,6 +627,14 @@ _save_viz('fig-03', '3b_place_graph', _render_one('image:visualizations/fig03b-p
 
 # Figure 3 (composite)
 _save_viz('fig-03', 'Figure_3_composite', _render_one('image:visualizations/figure_3.svg', {}, RUNS_DB, STUDY_YAML))
+
+# ### Acceptance criteria
+#
+# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
+#
+# | test | measures | passes if |
+# | --- | --- | --- |
+# | FIG-03-FIGURES-RENDER _(regression)_ | kind=figures_present slug=fig-03 expected=['fig03a-store.svg', 'fig03b-place-graph.svg', 'figure_3.svg'] | op all_exist tolerance 0.0 |
 
 # ## Study: Fig 4 — process diagram (`fig-04`)
 #
@@ -694,6 +718,14 @@ _save_viz('fig-04', '4_process_schematic', _render_one('image:visualizations/fig
 
 # Figure 4 (composite)
 _save_viz('fig-04', 'Figure_4_composite', _render_one('image:visualizations/figure_4.svg', {}, RUNS_DB, STUDY_YAML))
+
+# ### Acceptance criteria
+#
+# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
+#
+# | test | measures | passes if |
+# | --- | --- | --- |
+# | FIG-04-FIGURES-RENDER _(regression)_ | kind=figures_present slug=fig-04 expected=['fig04-process.svg', 'figure_4.svg'] | op all_exist tolerance 0.0 |
 
 # ## Study: Fig 5 — process graph & composite process (`fig-05`)
 #
@@ -796,6 +828,14 @@ _save_viz('fig-05', '5b_composite_process', _render_one('image:visualizations/fi
 # Figure 5 (composite)
 _save_viz('fig-05', 'Figure_5_composite', _render_one('image:visualizations/figure_5.svg', {}, RUNS_DB, STUDY_YAML))
 
+# ### Acceptance criteria
+#
+# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
+#
+# | test | measures | passes if |
+# | --- | --- | --- |
+# | FIG-05-FIGURES-RENDER _(regression)_ | kind=figures_present slug=fig-05 expected=['fig05a-process-graph.svg', 'fig05b-composite-process.svg', 'figure_5.svg'] | op all_exist tolerance 0.0 |
+
 # ## Study: Fig 6 — orchestration patterns (`fig-06`)
 #
 # **Question.** What orchestration patterns does Fig 6 depict?
@@ -888,6 +928,14 @@ else:
 
 # Figure 6 (orchestration patterns)
 _save_viz('fig-06', 'Figure_6_orchestration_patterns', _render_one('image:visualizations/figure_6.svg', {}, RUNS_DB, STUDY_YAML))
+
+# ### Acceptance criteria
+#
+# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
+#
+# | test | measures | passes if |
+# | --- | --- | --- |
+# | FIG-06-FIGURES-RENDER _(regression)_ | kind=figures_present slug=fig-06 expected=['figure_6.svg'] | op all_exist tolerance 0.0 |
 
 # ## Study: Fig 7 — spatio-flux example composites (`fig-07`)
 #
@@ -1058,6 +1106,14 @@ _save_viz('fig-07', '7h-brownian-traces.png', _render_one('image:visualizations/
 
 # Figure 7 (composite)
 _save_viz('fig-07', 'Figure_7_composite', _render_one('image:visualizations/figure_7.svg', {}, RUNS_DB, STUDY_YAML))
+
+# ### Acceptance criteria
+#
+# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
+#
+# | test | measures | passes if |
+# | --- | --- | --- |
+# | FIG-07-FIGURES-RENDER _(regression)_ | kind=figures_present slug=fig-07 expected=['fig07-1-community-dfba.svg', 'fig07-2-comets.svg', 'fig07-3-brownian-particles.svg', 'figure_7.svg'] | op all_exist tolerance 0.0 |
 
 # ## Study: Fig 8 — spatio-flux reference model (`fig-08`)
 #
@@ -1352,3 +1408,11 @@ _save_viz('fig-08', '8b-reference-snapshots.png', _render_one('image:visualizati
 
 # Figure 8 (composite)
 _save_viz('fig-08', 'Figure_8_composite', _render_one('image:visualizations/figure_8.svg', {}, RUNS_DB, STUDY_YAML))
+
+# ### Acceptance criteria
+#
+# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
+#
+# | test | measures | passes if |
+# | --- | --- | --- |
+# | FIG-08-FIGURES-RENDER _(regression)_ | kind=figures_present slug=fig-08 expected=['fig08-reference-model.svg', 'figure_8.svg'] | op all_exist tolerance 0.0 |
