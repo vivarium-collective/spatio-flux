@@ -399,7 +399,7 @@
       "address": "local:ParticleDivision",
       "config": {
         "division_mass_threshold": 5.0,
-        "max_particles": 0,
+        "max_particles": 40,
         "submass_split_mode": "equal"
       },
       "inputs": {

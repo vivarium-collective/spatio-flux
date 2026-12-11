@@ -96,6 +96,14 @@ def _apply(config, ctx):
 def main(slug, runtime=None):
     if slug not in FLUSH_SPEC:
         raise SystemExit(f"unknown study slug: {slug}")
+    # Deterministic runs so stochastic studies reproduce (mirrors run_new_study).
+    # Without a fixed seed, particle division/birth is RNG-driven, so a rerun can
+    # draw a trajectory that divides without bound — the br_particles_* studies
+    # then ran to the 1800s subprocess timeout on some seeds and completed in
+    # seconds on others. Seeding pins every canonical rerun to one trajectory:
+    # both the test-suite reproduction and its runtime become deterministic.
+    import numpy as _np
+    _np.random.seed(0)
     ref, params = _load_baseline(slug)
     runtime = int(runtime) if runtime else 60
 
