@@ -1,8 +1,8 @@
 {
   "workspace": "spatio-flux",
-  "date": "2026-12-11T14:23:03.002665+00:00",
+  "date": "2026-12-11T15:21:13.134543+00:00",
   "env": {
-    "workspace_commit": "f74b8502ade2f5fd4cf775bf750a25db334c3ee4",
+    "workspace_commit": "3ea61c2db8a33ff9e536711cae2181b077c2c36e",
     "dirty": true,
     "branch": "main",
     "sim_packages": {
@@ -33,7 +33,7 @@
     },
     "lockfile_hash": "a9bbf6b8457259c0",
     "python": "3.12.9",
-    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "cache_fingerprint": null
   },
   "summary": {
@@ -63,7 +63,7 @@
         "PARTIAL": 0
       },
       "run_id": "monod_kinetics-reproduce",
-      "run_age_seconds": 7080999.771724224,
+      "run_age_seconds": 7084417.394730568,
       "detail": "reproduces recorded 'passing'"
     },
     {
@@ -82,7 +82,7 @@
         "PARTIAL": 0
       },
       "run_id": "brownian_particles-reproduce",
-      "run_age_seconds": 7081110.827960491,
+      "run_age_seconds": 7084584.960695505,
       "detail": "reproduces recorded 'passing'"
     },
     {
@@ -101,7 +101,7 @@
         "PARTIAL": 0
       },
       "run_id": "newtonian_particles-reproduce",
-      "run_age_seconds": 7081121.750574112,
+      "run_age_seconds": 7084602.560592413,
       "detail": "reproduces recorded 'passing'"
     },
     {
@@ -120,7 +120,7 @@
         "PARTIAL": 0
       },
       "run_id": "diffusion_process-reproduce",
-      "run_age_seconds": 7081138.87867403,
+      "run_age_seconds": 7084628.653470516,
       "detail": "reproduces recorded 'passing'"
     }
   ],
