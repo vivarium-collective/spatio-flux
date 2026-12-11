@@ -38,11 +38,21 @@ visualizations:
   chart: image
 interventions: []
 runs: []
-simulation_set: []
+simulation_set:
+- name: fig-05-baseline
+  kind: single
+  base_model: spatio_flux.composites.fig05a-process-graph
+  is_baseline: true
+  status: ready
+- name: 5b-composite-process
+  kind: single
+  base_model: spatio_flux.composites.fig05b-composite-process
+  status: ready
 pipeline_gate:
   gate_evaluator:
     result: not_started
-    blocked_by: []
+    blocked_by:
+    - FIG-05-FIGURES-RENDER
     evaluated_by: code
     diverges_from_authored: false
 conditions:

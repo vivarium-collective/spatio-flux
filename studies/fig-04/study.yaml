@@ -34,11 +34,17 @@ visualizations:
   chart: image
 interventions: []
 runs: []
-simulation_set: []
+simulation_set:
+- name: fig-04-baseline
+  kind: single
+  base_model: spatio_flux.composites.fig04-process
+  is_baseline: true
+  status: ready
 pipeline_gate:
   gate_evaluator:
     result: not_started
-    blocked_by: []
+    blocked_by:
+    - FIG-04-FIGURES-RENDER
     evaluated_by: code
     diverges_from_authored: false
 conditions:
