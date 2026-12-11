@@ -6,9 +6,9 @@ digraph bigraph {
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
 	"('particles', 'p_fe7e3a')" [label=<p_fe7e3a>]
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
-	"('particles', 'p_fe7e3a', 'local')" [label=<local>]
-	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
 	"('particles', 'p_fe7e3a', 'sub_masses', 'ecoli_1')" [label=<ecoli_1>]
+	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
+	"('particles', 'p_fe7e3a', 'local')" [label=<local>]
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
 	"('particles', 'p_fe7e3a', 'exchange')" [label=<exchange>]
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
@@ -44,11 +44,11 @@ digraph bigraph {
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
 	"('particles', 'p_fe7e3a', 'exchange')" [label=<exchange>]
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
+	"('fields', 'dissolved biomass')" [label=<dissolved<BR/>biomass>]
+	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
 	"('fields', 'glucose')" [label=<glucose>]
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
 	"('fields', 'acetate')" [label=<acetate>]
-	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
-	"('fields', 'dissolved biomass')" [label=<dissolved<BR/>biomass>]
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
 	"('fields',)" [label=<fields>]
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
@@ -74,9 +74,9 @@ digraph bigraph {
 	edge [style=filled]
 	"('particles',)" -> "('particles', 'p_fe7e3a')" [arrowhead=none constraint=true penwidth=2]
 	edge [style=filled]
-	"('particles', 'p_fe7e3a')" -> "('particles', 'p_fe7e3a', 'local')" [arrowhead=none constraint=true penwidth=2]
-	edge [style=filled]
 	"('particles', 'p_fe7e3a', 'sub_masses')" -> "('particles', 'p_fe7e3a', 'sub_masses', 'ecoli_1')" [arrowhead=none constraint=true penwidth=2]
+	edge [style=filled]
+	"('particles', 'p_fe7e3a')" -> "('particles', 'p_fe7e3a', 'local')" [arrowhead=none constraint=true penwidth=2]
 	edge [style=filled]
 	"('particles', 'p_fe7e3a')" -> "('particles', 'p_fe7e3a', 'exchange')" [arrowhead=none constraint=true penwidth=2]
 	edge [style=filled]
@@ -106,11 +106,11 @@ digraph bigraph {
 	edge [style=filled]
 	"('particles', 'p_fe7e3a')" -> "('particles', 'p_fe7e3a', 'position')" [arrowhead=none constraint=true penwidth=2]
 	edge [style=filled]
+	"('fields',)" -> "('fields', 'dissolved biomass')" [arrowhead=none constraint=true penwidth=2]
+	edge [style=filled]
 	"('fields',)" -> "('fields', 'glucose')" [arrowhead=none constraint=true penwidth=2]
 	edge [style=filled]
 	"('fields',)" -> "('fields', 'acetate')" [arrowhead=none constraint=true penwidth=2]
-	edge [style=filled]
-	"('fields',)" -> "('fields', 'dissolved biomass')" [arrowhead=none constraint=true penwidth=2]
 	edge [style=filled]
 	"('newtonian_particles',)" -> "('newtonian_particles', 'interval')" [arrowhead=none constraint=true penwidth=2]
 	edge [arrowhead=normal arrowsize=1.0 dir=forward penwidth=1 style=dashed]
@@ -151,7 +151,7 @@ digraph bigraph {
 	}
 	edge [arrowhead=normal arrowsize=1.0 dir=both penwidth=1 style=dashed]
 	subgraph "('monod_kinetics[0,0]',)" {
-		"('fields', 'acetate')" -> "('monod_kinetics[0,0]',)" [label=<substrates/acetate> constraint=true fontsize="10pt" labelloc=t]
+		"('fields', 'glucose')" -> "('monod_kinetics[0,0]',)" [label=<substrates/glucose> constraint=true fontsize="10pt" labelloc=t]
 	}
 	edge [arrowhead=normal arrowsize=1.0 dir=both penwidth=1 style=dashed]
 	subgraph "('monod_kinetics[0,0]',)" {
@@ -159,7 +159,7 @@ digraph bigraph {
 	}
 	edge [arrowhead=normal arrowsize=1.0 dir=both penwidth=1 style=dashed]
 	subgraph "('monod_kinetics[0,0]',)" {
-		"('fields', 'glucose')" -> "('monod_kinetics[0,0]',)" [label=<substrates/glucose> constraint=true fontsize="10pt" labelloc=t]
+		"('fields', 'acetate')" -> "('monod_kinetics[0,0]',)" [label=<substrates/acetate> constraint=true fontsize="10pt" labelloc=t]
 	}
 	edge [arrowhead=normal arrowsize=1.0 dir=both penwidth=1 style=dashed]
 	subgraph "('diffusion',)" {
@@ -167,11 +167,11 @@ digraph bigraph {
 	}
 	edge [arrowhead=normal arrowsize=1.0 dir=both penwidth=1 style=dashed]
 	subgraph "('particle_exchange',)" {
-		"('fields',)" -> "('particle_exchange',)" [label=<fields> constraint=true fontsize="10pt" labelloc=t]
+		"('particles',)" -> "('particle_exchange',)" [label=<particles> constraint=true fontsize="10pt" labelloc=t]
 	}
 	edge [arrowhead=normal arrowsize=1.0 dir=both penwidth=1 style=dashed]
 	subgraph "('particle_exchange',)" {
-		"('particles',)" -> "('particle_exchange',)" [label=<particles> constraint=true fontsize="10pt" labelloc=t]
+		"('fields',)" -> "('particle_exchange',)" [label=<fields> constraint=true fontsize="10pt" labelloc=t]
 	}
 	edge [arrowhead=normal arrowsize=1.0 dir=both penwidth=1 style=dashed]
 	subgraph "('particle_division',)" {

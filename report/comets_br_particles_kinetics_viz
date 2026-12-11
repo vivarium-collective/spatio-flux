@@ -6,9 +6,9 @@ digraph bigraph {
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
 	"('particles', 'aAUU6N6z')" [label=<aAUU6N6z>]
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
-	"('particles', 'aAUU6N6z', 'local')" [label=<local>]
-	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
 	"('particles', 'aAUU6N6z', 'mass')" [label=<mass>]
+	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
+	"('particles', 'aAUU6N6z', 'local')" [label=<local>]
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
 	"('particles', 'aAUU6N6z', 'exchange')" [label=<exchange>]
 	node [constraint=false fontsize="12pt" margin=0.005000000000000001 penwidth=2 shape=circle]
@@ -44,9 +44,9 @@ digraph bigraph {
 	edge [style=filled]
 	"('particles',)" -> "('particles', 'aAUU6N6z')" [arrowhead=none constraint=true penwidth=2]
 	edge [style=filled]
-	"('particles', 'aAUU6N6z')" -> "('particles', 'aAUU6N6z', 'local')" [arrowhead=none constraint=true penwidth=2]
-	edge [style=filled]
 	"('particles', 'aAUU6N6z')" -> "('particles', 'aAUU6N6z', 'mass')" [arrowhead=none constraint=true penwidth=2]
+	edge [style=filled]
+	"('particles', 'aAUU6N6z')" -> "('particles', 'aAUU6N6z', 'local')" [arrowhead=none constraint=true penwidth=2]
 	edge [style=filled]
 	"('particles', 'aAUU6N6z')" -> "('particles', 'aAUU6N6z', 'exchange')" [arrowhead=none constraint=true penwidth=2]
 	edge [style=filled]
@@ -81,11 +81,11 @@ digraph bigraph {
 	}
 	edge [arrowhead=normal arrowsize=1.0 dir=both penwidth=1 style=dashed]
 	subgraph "('spatial_dFBA',)" {
-		"('fields', 'glucose')" -> "('spatial_dFBA',)" [label=<fields/glucose> constraint=true fontsize="10pt" labelloc=t]
+		"('fields', 'dissolved biomass')" -> "('spatial_dFBA',)" [label=<biomass> constraint=true fontsize="10pt" labelloc=t]
 	}
 	edge [arrowhead=normal arrowsize=1.0 dir=both penwidth=1 style=dashed]
 	subgraph "('spatial_dFBA',)" {
-		"('fields', 'dissolved biomass')" -> "('spatial_dFBA',)" [label=<biomass> constraint=true fontsize="10pt" labelloc=t]
+		"('fields', 'glucose')" -> "('spatial_dFBA',)" [label=<fields/glucose> constraint=true fontsize="10pt" labelloc=t]
 	}
 	edge [arrowhead=normal arrowsize=1.0 dir=both penwidth=1 style=dashed]
 	subgraph "('spatial_dFBA',)" {
