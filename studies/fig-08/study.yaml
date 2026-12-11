@@ -12,6 +12,19 @@ purpose:
   expected_outcome: The figure's bigraph-loom SVG(s) generate and appear under Visualizations.
 expected_behavior:
 - bigraph-loom image generated correctly
+behavior_tests:
+- name: FIG-08-FIGURES-RENDER
+  classification: regression
+  description: All declared bigraph-loom SVGs for this figure are rendered and committed under visualizations/ (code-checked existence; the study's claim is that the figure renders).
+  measure:
+    kind: figures_present
+    slug: fig-08
+    expected:
+    - fig08-reference-model.svg
+    - figure_8.svg
+  pass_if:
+    op: all_exist
+    tolerance: 0.0
 visualizations:
 - name: 8a-reference-model.svg
   address: image:visualizations/fig08-reference-model.svg

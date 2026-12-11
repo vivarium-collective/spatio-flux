@@ -12,6 +12,18 @@ purpose:
   expected_outcome: The orchestration-patterns figure appears under Visualizations and in the figures download.
 expected_behavior:
 - orchestration-patterns figure present
+behavior_tests:
+- name: FIG-06-FIGURES-RENDER
+  classification: regression
+  description: All declared bigraph-loom SVGs for this figure are rendered and committed under visualizations/ (code-checked existence; the study's claim is that the figure renders).
+  measure:
+    kind: figures_present
+    slug: fig-06
+    expected:
+    - figure_6.svg
+  pass_if:
+    op: all_exist
+    tolerance: 0.0
 visualizations:
 - name: Figure 6 (orchestration patterns)
   address: image:visualizations/figure_6.svg
