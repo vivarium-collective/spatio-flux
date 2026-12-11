@@ -2,12 +2,21 @@ name: Publish report + read-only workbench
 
 # Post-merge DEPLOY (not a PR gate — a failure here never blocks a merge).
 # Reproduces the spatio-flux-test-suite investigation (runs all 19 studies via
-# the post-run analysis flush) and publishes two static views to gh-pages:
-#   report/     — the faithful test-suite report (build_report.py), served at
-#                 vivarium-collective.github.io/spatio-flux/report/
-#   workbench/  — the read-only interactive workbench snapshot
-#                 (vivarium-workbench-publish), served at
-#                 vivarium-collective.github.io/spatio-flux/workbench/
+# the post-run analysis flush) and publishes to gh-pages, served on the
+# vivaworkbench.org per-workspace subdomain:
+#   /           — the read-only interactive workbench snapshot at the gh-pages
+#                 ROOT (vivarium-workbench-publish), served at
+#                 https://spatio-flux.vivaworkbench.org/
+#   report/     — the faithful test-suite report (build_report.py), at
+#                 https://spatio-flux.vivaworkbench.org/report/
+#   figures/    — the paper-figures gallery, at …/figures/
+#
+# Serving on the subdomain needs the org wildcard DNS
+# (*.vivaworkbench.org → vivarium-collective.github.io, already in place) AND a
+# CNAME file at the gh-pages root naming the host — written in the Publish step,
+# which is what makes GitHub Pages provision the TLS cert for the custom domain.
+# The workbench bundle therefore builds with an EMPTY base path (served at root),
+# not the old /spatio-flux/workbench subpath.
 #
 # The publish env upgrades to the modern stack (pbg-superpowers>=0.16 provides
 # the viva_superpowers module the workbench reads; bigraph-schema>=1.4.3;
@@ -95,8 +104,10 @@ jobs:
           # filename, so the inliner can't find the file and the interactive
           # figure is dropped as snapshot_unavailable. Pass "$PWD" so the
           # Plotly panels materialize into the static snapshot.
+          # Served at the gh-pages ROOT on the custom domain, so NO --base-path
+          # (an empty base path = root). The bundle's api/ + study shells then
+          # resolve at https://spatio-flux.vivaworkbench.org/… directly.
           vivarium-workbench-publish --workspace "$PWD" --out workbench-site \
-            --base-path /spatio-flux/workbench \
             --interactive-url ""
 
       - name: Build the paper-figures page
@@ -107,7 +118,7 @@ jobs:
           source .venv/bin/activate
           python scripts/build_figures_site.py . figures-site
 
-      - name: Publish report/, workbench/ and figures/ to gh-pages
+      - name: Publish workbench (root) + report/ + figures/ to gh-pages
         run: |
           set -euo pipefail
           test -f report/index.html || { echo "::error::no report/index.html"; exit 1; }
@@ -118,19 +129,28 @@ jobs:
           git fetch origin gh-pages || true
           git worktree add /tmp/ghp gh-pages 2>/dev/null || {
             git checkout --orphan gh-pages-tmp && git worktree add /tmp/ghp gh-pages-tmp; }
-          rm -rf /tmp/ghp/report /tmp/ghp/workbench /tmp/ghp/figures
-          mkdir -p /tmp/ghp/report /tmp/ghp/workbench /tmp/ghp/figures
+          # Custom domain = one Pages site at the gh-pages ROOT. Lay the workbench
+          # bundle at the root (its index.html/api/assets/studies), refresh the
+          # report/ + figures/ subpaths, and drop the now-redundant /workbench
+          # subdir (the bundle used to live there under the old subpath layout).
+          # Other pre-existing top-level content is left untouched.
+          rm -rf /tmp/ghp/workbench /tmp/ghp/report /tmp/ghp/figures
+          cp -R workbench-site/. /tmp/ghp/
+          mkdir -p /tmp/ghp/report /tmp/ghp/figures
           cp -R report/. /tmp/ghp/report/
-          cp -R workbench-site/. /tmp/ghp/workbench/
           cp -R figures-site/. /tmp/ghp/figures/
+          # CNAME claims the custom domain so GitHub Pages serves it + provisions
+          # the TLS cert. Without this, *.vivaworkbench.org resolves to Pages but
+          # no repo owns the host, so HTTPS fails ("TypeError: Load failed").
+          printf '%s\n' "spatio-flux.vivaworkbench.org" > /tmp/ghp/CNAME
           # Disable Jekyll so underscore-prefixed api files (e.g. api/inputs/_global.json)
           # are served instead of silently dropped — otherwise the Resources tab 404s.
           touch /tmp/ghp/.nojekyll
           cd /tmp/ghp
-          git add report workbench figures .nojekyll
+          git add -A
           if git diff --cached --quiet; then
             echo "no changes to publish"
           else
-            git commit -m "gh-pages: republish report + read-only workbench (${GITHUB_SHA::7})"
+            git commit -m "gh-pages: republish workbench (root) + report + figures on spatio-flux.vivaworkbench.org (${GITHUB_SHA::7})"
             git push origin HEAD:gh-pages
           fi
