@@ -392,7 +392,7 @@ else:
 #
 # _Results are shown by the figures below, produced by the run above._
 
-# **fig01a-draft-processes.svg**
+# **fig01a-draft-processes.png**
 
 def _save_viz(study, slug, html):
     d = REPO / 'reports/notebooks/figures' / study
@@ -402,18 +402,18 @@ def _save_viz(study, slug, html):
     print('  wrote', out)
 
 
-# fig01a-draft-processes.svg
-_save_viz('fig-01', 'fig01a-draft-processes.svg', _render_one('image:visualizations/fig01a-draft-processes.svg', {}, RUNS_DB, STUDY_YAML))
+# fig01a-draft-processes.png
+_save_viz('fig-01', 'fig01a-draft-processes.png', _render_one('image:visualizations/fig01a-draft-processes.png', {}, RUNS_DB, STUDY_YAML))
 
-# **fig01b-multiscale-composite.svg**
+# **fig01b-multiscale-composite.png**
 
-# fig01b-multiscale-composite.svg
-_save_viz('fig-01', 'fig01b-multiscale-composite.svg', _render_one('image:visualizations/fig01b-multiscale-composite.svg', {}, RUNS_DB, STUDY_YAML))
+# fig01b-multiscale-composite.png
+_save_viz('fig-01', 'fig01b-multiscale-composite.png', _render_one('image:visualizations/fig01b-multiscale-composite.png', {}, RUNS_DB, STUDY_YAML))
 
 # **1c — study workflow**
 
 # 1c — study workflow
-_save_viz('fig-01', '1c_study_workflow', _render_one('image:visualizations/fig01c-study-workflow.svg', {}, RUNS_DB, STUDY_YAML))
+_save_viz('fig-01', '1c_study_workflow', _render_one('image:visualizations/fig01c-study-workflow.png', {}, RUNS_DB, STUDY_YAML))
 
 # **Figure 1 (composite)**
 
@@ -522,12 +522,12 @@ else:
 # **2a — Milner hyperedges**
 
 # 2a — Milner hyperedges
-_save_viz('fig-02', '2a_Milner_hyperedges', _render_one('image:visualizations/fig02a-hyperedges.svg', {}, RUNS_DB, STUDY_YAML))
+_save_viz('fig-02', '2a_Milner_hyperedges', _render_one('image:visualizations/fig02a-hyperedges.png', {}, RUNS_DB, STUDY_YAML))
 
 # **2b — process bigraph**
 
 # 2b — process bigraph
-_save_viz('fig-02', '2b_process_bigraph', _render_one('image:visualizations/fig02b-processes.svg', {}, RUNS_DB, STUDY_YAML))
+_save_viz('fig-02', '2b_process_bigraph', _render_one('image:visualizations/fig02b-processes.png', {}, RUNS_DB, STUDY_YAML))
 
 # **Figure 2a (hypergraph)**
 
@@ -616,12 +616,12 @@ else:
 # **3a — store (full detail)**
 
 # 3a — store (full detail)
-_save_viz('fig-03', '3a_store_full_detail', _render_one('image:visualizations/fig03a-store.svg', {}, RUNS_DB, STUDY_YAML))
+_save_viz('fig-03', '3a_store_full_detail', _render_one('image:visualizations/fig03a-store.png', {}, RUNS_DB, STUDY_YAML))
 
 # **3b — place graph**
 
 # 3b — place graph
-_save_viz('fig-03', '3b_place_graph', _render_one('image:visualizations/fig03b-place-graph.svg', {}, RUNS_DB, STUDY_YAML))
+_save_viz('fig-03', '3b_place_graph', _render_one('image:visualizations/fig03b-place-graph.png', {}, RUNS_DB, STUDY_YAML))
 
 # **Figure 3 (composite)**
 
@@ -712,7 +712,7 @@ else:
 # **4 — process schematic**
 
 # 4 — process schematic
-_save_viz('fig-04', '4_process_schematic', _render_one('image:visualizations/fig04-process.svg', {}, RUNS_DB, STUDY_YAML))
+_save_viz('fig-04', '4_process_schematic', _render_one('image:visualizations/fig04-process.png', {}, RUNS_DB, STUDY_YAML))
 
 # **Figure 4 (composite)**
 
@@ -816,12 +816,12 @@ else:
 # **5a — process graph**
 
 # 5a — process graph
-_save_viz('fig-05', '5a_process_graph', _render_one('image:visualizations/fig05a-process-graph.svg', {}, RUNS_DB, STUDY_YAML))
+_save_viz('fig-05', '5a_process_graph', _render_one('image:visualizations/fig05a-process-graph.png', {}, RUNS_DB, STUDY_YAML))
 
 # **5b — composite process**
 
 # 5b — composite process
-_save_viz('fig-05', '5b_composite_process', _render_one('image:visualizations/fig05b-composite-process.svg', {}, RUNS_DB, STUDY_YAML))
+_save_viz('fig-05', '5b_composite_process', _render_one('image:visualizations/fig05b-composite-process.png', {}, RUNS_DB, STUDY_YAML))
 
 # **Figure 5 (composite)**
 
@@ -1062,10 +1062,10 @@ else:
 #
 # _Results are shown by the figures below, produced by the run above._
 
-# **7a-community-dfba.svg**
+# **7a-community-dfba.png**
 
-# 7a-community-dfba.svg
-_save_viz('fig-07', '7a-community-dfba.svg', _render_one('image:visualizations/fig07-1-community-dfba.svg', {}, RUNS_DB, STUDY_YAML))
+# 7a-community-dfba.png
+_save_viz('fig-07', '7a-community-dfba.png', _render_one('image:visualizations/fig07-1-community-dfba.png', {}, RUNS_DB, STUDY_YAML))
 
 # **7b-monod-kinetics.png**
 
@@ -1082,20 +1082,20 @@ _save_viz('fig-07', '7c-dfba.png', _render_one('image:visualizations/fig07c-dfba
 # 7d-hybrid-community.png
 _save_viz('fig-07', '7d-hybrid-community.png', _render_one('image:visualizations/fig07d-hybrid-community.png', {}, RUNS_DB, STUDY_YAML))
 
-# **7e-comets.svg**
+# **7e-comets.png**
 
-# 7e-comets.svg
-_save_viz('fig-07', '7e-comets.svg', _render_one('image:visualizations/fig07-2-comets.svg', {}, RUNS_DB, STUDY_YAML))
+# 7e-comets.png
+_save_viz('fig-07', '7e-comets.png', _render_one('image:visualizations/fig07-2-comets.png', {}, RUNS_DB, STUDY_YAML))
 
 # **7f-comets-snapshots.png**
 
 # 7f-comets-snapshots.png
 _save_viz('fig-07', '7f-comets-snapshots.png', _render_one('image:visualizations/fig07f-comets-snapshots.png', {}, RUNS_DB, STUDY_YAML))
 
-# **7g-brownian-particles.svg**
+# **7g-brownian-particles.png**
 
-# 7g-brownian-particles.svg
-_save_viz('fig-07', '7g-brownian-particles.svg', _render_one('image:visualizations/fig07-3-brownian-particles.svg', {}, RUNS_DB, STUDY_YAML))
+# 7g-brownian-particles.png
+_save_viz('fig-07', '7g-brownian-particles.png', _render_one('image:visualizations/fig07-3-brownian-particles.png', {}, RUNS_DB, STUDY_YAML))
 
 # **7h-brownian-traces.png**
 
@@ -1394,10 +1394,10 @@ else:
 #
 # _Results are shown by the figures below, produced by the run above._
 
-# **8a-reference-model.svg**
+# **8a-reference-model.png**
 
-# 8a-reference-model.svg
-_save_viz('fig-08', '8a-reference-model.svg', _render_one('image:visualizations/fig08-reference-model.svg', {}, RUNS_DB, STUDY_YAML))
+# 8a-reference-model.png
+_save_viz('fig-08', '8a-reference-model.png', _render_one('image:visualizations/fig08-reference-model.png', {}, RUNS_DB, STUDY_YAML))
 
 # **8b-reference-snapshots.png**
 

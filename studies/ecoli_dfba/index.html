@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="ecoli_dfba" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -81,7 +85,7 @@ window._toggleStudyQuestion = function (ev) {
   </button>
   <button class="study-pillar" data-kind="visualize" onclick="_setStudyTab('visualize')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M21 15l-5-5L5 21"/></svg>
-    <span class="pillar-label">Visualizations</span>
+    <span class="pillar-label">Figures</span>
   </button>
   <button class="study-pillar" data-kind="compose" onclick="_setStudyTab('compose')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="17" cy="19" r="2"/><line x1="10.1" y1="10.7" x2="6.4" y2="7.2"/><line x1="14" y1="11.2" x2="17.2" y2="8.4"/><line x1="12.9" y1="13.9" x2="16.1" y2="17.3"/></svg>
@@ -93,7 +97,7 @@ window._toggleStudyQuestion = function (ev) {
   </button>
   <button class="study-pillar" data-kind="audit" onclick="_setStudyTab('audit')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>
-    <span class="pillar-label">Audit</span>
+    <span class="pillar-label">Tests</span>
   </button>
   <button class="study-pillar" data-kind="conclusions" onclick="_setStudyTab('conclusions')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6"/><path d="M6 12h6a4 4 0 0 0 4-4V11"/></svg>
@@ -998,6 +1002,20 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
           <input name="description" placeholder="what the intervention does" class="msub-input">
           <span class="msub-hint">a short, human-readable summary</span>
         </label>
+        
+        <label class="msub-field">
+          <span class="msub-lbl">Runs via variant</span>
+          <select name="variant" class="msub-input">
+            <option value="">— none (documented only) —</option>
+            
+          </select>
+          <span class="msub-hint">a variant makes it runnable</span>
+        </label>
+        <label class="msub-field msub-field-wide">
+          <span class="msub-lbl">Parameter overrides</span>
+          <input name="overrides" placeholder='{"dnaA": 0}' class="msub-input mono">
+          <span class="msub-hint">JSON object of parameter → value (optional record of the perturbation)</span>
+        </label>
       </div>
       <div class="msub-addcard-foot">
         <button type="submit" class="action-btn primary">+ Add intervention</button>
@@ -1046,6 +1064,11 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 
 <div id="sim-run-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px 0">
   <button type="button" id="study-run-current-spec" class="action-btn" title="Run this study's CURRENT baseline spec (POST /api/study-run-baseline) as a brand-new run">▶ Run current spec</button>
+  
+  
+  <label for="study-run-steps" style="font-size:0.8em;color:#475569;display:inline-flex;align-items:center;gap:4px" title="How many steps to run. Blank = the study/workspace default.">
+    steps <input type="number" id="study-run-steps" min="1" step="1" placeholder="default" style="width:5.5em;font-size:0.9em;padding:2px 4px">
+  </label>
   <button type="button" id="study-reproduce" class="btn-mini" title="Replay this study's most recent run's RECORDED manifest verbatim (POST /api/study-reproduce) — ignores any study.yaml edits made since">↻ Reproduce</button>
   
 </div>
@@ -1192,6 +1215,8 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
         
         <span class="muted" style="font-size:0.78em">requires: <code>reproduce</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="ECOLI_DFBA-REPRODUCES-REPORT" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">All 4 expected artifacts are produced in charts/, and the composite&#39;s structural schema (ecoli_dfba_schema.json) matches the committed reference in studies/&lt;slug&gt;/reference/. State/figures embed RNG or non-deterministic renders, so they are existence-checked.</div>
       
@@ -1224,6 +1249,46 @@ pass_if: {"op": "all_exist_and_match", "tolerance": 0.0}</pre>
       
       
       
+      <details class="study-bt-grading" data-test-name="ECOLI_DFBA-REPRODUCES-REPORT" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="ECOLI_DFBA-REPRODUCES-REPORT"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
+      </details>
+      
+      
+      
+      
     </li>
     
     
@@ -1249,6 +1314,8 @@ pass_if: {"op": "all_exist_and_match", "tolerance": 0.0}</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>reproduce</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="ECOLI-DFBA-BIOMASS-GROWS" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">biomass increases monotonically over the run.</div>
       
@@ -1281,6 +1348,46 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
       
       
       
+      <details class="study-bt-grading" data-test-name="ECOLI-DFBA-BIOMASS-GROWS" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="ECOLI-DFBA-BIOMASS-GROWS"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
+      </details>
+      
+      
+      
+      
     </li>
     
     
@@ -1306,6 +1413,8 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>reproduce</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="ECOLI-DFBA-GLUCOSE-DEPLETES" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">glucose decreases monotonically as it is consumed.</div>
       
@@ -1338,10 +1447,72 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
       
       
       
+      <details class="study-bt-grading" data-test-name="ECOLI-DFBA-GLUCOSE-DEPLETES" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="ECOLI-DFBA-GLUCOSE-DEPLETES"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
+      </details>
+      
+      
+      
+      
     </li>
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -1440,7 +1611,7 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
     
     <p class="muted small verdict-frozen-indicator" style="margin:0 0 8px 0"
        title="Content digest (sha256, sorted-key canonical JSON) of the frozen verdict payload — a locked record, not a live recompute.">
-      <span class="frozen-glyph">🔒</span> frozen 2026-12-11 16:23 UTC ·
+      <span class="frozen-glyph">🔒</span> frozen 2026-12-13 23:18 UTC ·
       <code style="font-family:ui-monospace,monospace">69c0799218</code>
     </p>
     
@@ -1675,7 +1846,7 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", inputsDownloadBase: "https://github.com/vivarium-collective/spatio-flux/raw/main", provenance: {"repo_slug": "vivarium-collective/spatio-flux", "repo_url": "https://github.com/vivarium-collective/spatio-flux", "commit": "45f0660f3d7aec1843a5c903571ae3ca9b23d138", "commit_url": "https://github.com/vivarium-collective/spatio-flux/commit/45f0660f3d7aec1843a5c903571ae3ca9b23d138", "branch": "main", "lockfile": "uv.lock@a9bbf6b84572", "generated_at": "2026-12-11 16:28 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", inputsDownloadBase: "https://github.com/vivarium-collective/spatio-flux/raw/main", provenance: {"repo_slug": "vivarium-collective/spatio-flux", "repo_url": "https://github.com/vivarium-collective/spatio-flux", "commit": "cd3764c0b0ce17d1f7bf6af004f48eb0fd69dddb", "commit_url": "https://github.com/vivarium-collective/spatio-flux/commit/cd3764c0b0ce17d1f7bf6af004f48eb0fd69dddb", "branch": "main", "lockfile": "uv.lock@e8916379c339", "generated_at": "2026-12-13 23:22 UTC"} };</script>
 <script src="/assets/data-source.js"></script>
 <script src="/assets/backend-features.js"></script>
 <script src="/assets/rerun-link.js"></script>

@@ -680,7 +680,35 @@
       // measure can precede the final plot height. Forcing height:auto removes the
       // elasticity, so these re-measures CONVERGE instead of running away (the
       // reason the earlier one-shot version couldn't use a resizer).
+      // An IMAGE-ONLY panel (a native loom SVG / raster, rendered by
+      // study_native_gallery._normalize_panel as a single <img>) can be far
+      // taller than the window. Cap the image to a fraction of the viewport
+      // height — scaled DOWN, aspect preserved — so the whole figure fits in the
+      // window instead of forcing a long scroll. Scoped to single-<img> docs so
+      // Plotly/Vega panels keep their content-height fit (the branch below).
+      var ow = f.ownerDocument && f.ownerDocument.defaultView;
+      var onlyImg = null;
+      try {
+        if (d.querySelectorAll('img').length === 1
+            && !d.querySelector('svg,canvas,iframe,table,.plotly,.js-plotly-plot')) {
+          onlyImg = d.querySelector('img');
+        }
+      } catch (ei) { onlyImg = null; }
       var apply = function () {
+        if (onlyImg) {
+          var capPx = Math.round((ow && ow.innerHeight ? ow.innerHeight : 900) * 0.82);
+          onlyImg.style.maxWidth = '100%';
+          onlyImg.style.maxHeight = capPx + 'px';
+          onlyImg.style.height = 'auto';
+          onlyImg.style.width = 'auto';
+          onlyImg.style.display = 'block';
+          onlyImg.style.margin = '0 auto';
+          if (b) b.style.margin = '0';
+          if (e) e.style.overflow = 'hidden';
+          var ih = Math.ceil(onlyImg.getBoundingClientRect().height || 0);
+          if (ih > 0) f.style.height = ih + 'px';
+          return;
+        }
         var h = _measureFigureHeight(d, b, e);
         if (h > 0) f.style.height = h + 'px';
       };
@@ -695,6 +723,36 @@
   }
   window.__fitFigureFrame = _fitFigureFrame;
   var _FIGURE_IFRAME_ONLOAD = "window.__fitFigureFrame&&window.__fitFigureFrame(this)";
+
+  // Render the declared (study.yaml `visualizations:`) charts, optionally
+  // grouped under collapsible headers when entries carry a `group:` field
+  // (#1674). A study that uses no groups is byte-identical to the old flat
+  // list; charts without a group render flat (before any group sections),
+  // exactly as before. Groups appear in first-appearance order.
+  function _renderDeclaredCharts(declared) {
+    var anyGroup = declared.some(function (c) {
+      return c.group != null && String(c.group).trim() !== '';
+    });
+    if (!anyGroup) return declared.map(_renderChartCard).join('');
+    var ungrouped = [], order = [], buckets = {};
+    declared.forEach(function (c) {
+      var g = (c.group != null) ? String(c.group).trim() : '';
+      if (!g) { ungrouped.push(c); return; }
+      if (!buckets[g]) { buckets[g] = []; order.push(g); }
+      buckets[g].push(c);
+    });
+    var html = ungrouped.length ? ungrouped.map(_renderChartCard).join('') : '';
+    html += order.map(function (g) {
+      return '<details class="rawgroup viz-group" open style="margin:12px 0">' +
+        '<summary style="cursor:pointer;font-weight:600;padding:4px 0">' +
+        escapeHtmlForTests(g) +
+        ' <span class="muted" style="font-weight:400;font-size:0.85em">(' +
+        buckets[g].length + ')</span></summary>' +
+        '<div class="viz-group-body">' + buckets[g].map(_renderChartCard).join('') +
+        '</div></details>';
+    }).join('');
+    return html;
+  }
 
   function _renderChartCard(c) {
     // c.svg=inline svg; c.img=data-URI <img>; a declared threejs:/html: figure
@@ -777,7 +835,15 @@
   };
   window._vivStudyFiguresOpen = function (ev, slug) {
     if (ev && ev.stopPropagation) ev.stopPropagation(); _hideStudyExportMenu();
-    if (typeof window._setStudyTab === 'function') window._setStudyTab('visualize');
+    // Mirror the investigation "Figures → Open in browser": open a self-contained
+    // figure gallery in a NEW TAB (data:-URI figures live; the extracted gallery
+    // in a snapshot), rather than only flipping the in-page Visualizations tab.
+    var c = window.__DASH_CONFIG__ || {};
+    var base = c.basePath || '';
+    var url = (c.mode === 'snapshot')
+      ? base + '/figures/studies/' + encodeURIComponent(slug) + '/index.html'
+      : (window.__BASE_PATH__ || '') + '/api/study/' + encodeURIComponent(slug) + '/figures.html';
+    window.open(url, '_blank', 'noopener');
   };
 
   window._vivStudyFiguresFromCard = function (ev, slug) {
@@ -2499,7 +2565,7 @@
         var stat = figs.filter(function(c) { return c.source === 'static'; });
         var html = '';
         if (declared.length) {
-          html += declared.map(_renderChartCard).join('');
+          html += _renderDeclaredCharts(declared);
         }
         if (stat.length) {
           if (declared.length) {
@@ -2769,10 +2835,22 @@
     var status = form.parentNode.querySelector('.study-intervention-add-status');
     var name = (form.name && form.name.value || '').trim();
     var description = (form.description && form.description.value || '').trim();
+    var variant = (form.variant && form.variant.value || '').trim();
+    var ovrRaw = (form.overrides && form.overrides.value || '').trim();
     if (!name) { if (status) status.textContent = 'Name required.'; return false; }
+    var overrides = null;
+    if (ovrRaw) {
+      try { overrides = JSON.parse(ovrRaw); }
+      catch (e) { if (status) status.textContent = 'Overrides must be valid JSON (e.g. {"k": 2}).'; return false; }
+      if (typeof overrides !== 'object' || Array.isArray(overrides)) {
+        if (status) status.textContent = 'Overrides must be a JSON object.'; return false;
+      }
+    }
     if (status) status.textContent = 'Adding…';
-    api('POST', '/api/study-intervention-add',
-        {study: studyName(), name: name, description: description})
+    var body = {study: studyName(), name: name, description: description};
+    if (variant) body.variant = variant;
+    if (overrides) body.param_overrides = overrides;
+    api('POST', '/api/study-intervention-add', body)
       .then(function (r) {
         if (r.status === 200) { location.reload(); return; }
         if (status) status.textContent = 'Error: ' + (r.body && r.body.error || r.status);
@@ -2799,6 +2877,92 @@
     return false;
   }
   window._submitStudyFindingAdd = _submitStudyFindingAdd;
+
+  function _submitStudyBehaviorTestAdd(form) {
+    var status = form.parentNode.querySelector('.study-behavior-test-add-status');
+    var name = (form.name && form.name.value || '').trim();
+    var classification = (form.classification && form.classification.value || 'primary').trim();
+    var description = (form.description && form.description.value || '').trim();
+    if (!name) { if (status) status.textContent = 'Test name required.'; return false; }
+    if (status) status.textContent = 'Declaring…';
+    api('POST', '/api/study-behavior-test-add',
+        {study: studyName(), name: name, classification: classification, description: description})
+      .then(function (r) {
+        if (r.status === 200) { location.reload(); return; }
+        if (status) status.textContent = 'Error: ' + (r.body && r.body.error || r.status);
+      })
+      .catch(function (err) { if (status) status.textContent = 'Error: ' + (err.body && err.body.error || err.status); });
+    return false;
+  }
+  window._submitStudyBehaviorTestAdd = _submitStudyBehaviorTestAdd;
+
+  // Grading editor (#1618 grading follow-up): reveal the pass_if inputs the
+  // chosen operator needs, and write measure/pass_if onto a declared behavior
+  // test via /api/study-behavior-test-update. Once both are set, "Run tests"
+  // (/api/study-grade) grades it against the latest run with no re-simulation.
+  function _studyBtGradingToggle(sel) {
+    var form = sel.form || sel.closest('form');
+    if (!form) return true;
+    var op = sel.value;
+    var show = {
+      '<=': ['value'], '>=': ['value'],
+      'band': ['low', 'high'], 'tol': ['target', 'tolerance'],
+    }[op] || [];
+    ['value', 'low', 'high', 'target', 'tolerance'].forEach(function (f) {
+      var lab = form.querySelector('.study-bt-grading-f-' + f);
+      if (lab) lab.style.display = (show.indexOf(f) >= 0) ? '' : 'none';
+    });
+    return true;
+  }
+  window._studyBtGradingToggle = _studyBtGradingToggle;
+
+  function _submitStudyBehaviorTestGrading(form) {
+    var status = form.querySelector('.study-bt-grading-status');
+    var name = (form.getAttribute('data-name') || '').trim();
+    var measure = (form.measure && form.measure.value || '').trim();
+    var op = form.op && form.op.value;
+    var num = function (f) {
+      var el = form.querySelector('[name="' + f + '"]');
+      var v = el && el.value !== '' ? Number(el.value) : NaN;
+      return isFinite(v) ? v : null;
+    };
+    var pass_if = null;
+    if (op === '<=' || op === '>=') {
+      var v = num('value');
+      if (v !== null) pass_if = {operator: op, value: v};
+    } else if (op === 'band') {
+      var lo = num('low'), hi = num('high');
+      if (lo !== null && hi !== null) pass_if = {low: lo, high: hi};
+    } else if (op === 'tol') {
+      var t = num('target'), tol = num('tolerance');
+      if (t !== null && tol !== null) pass_if = {target: t, tolerance: tol};
+    }
+    if (!measure && !pass_if) {
+      if (status) status.textContent = 'Enter a measure and/or a complete pass_if.';
+      return false;
+    }
+    var body = {study: studyName(), name: name};
+    if (measure) body.measure = measure;
+    if (pass_if) body.pass_if = pass_if;
+    if (status) status.textContent = 'Saving…';
+    api('POST', '/api/study-behavior-test-update', body)
+      .then(function (r) {
+        if (r.status !== 200) {
+          if (status) status.textContent = 'Error: ' + (r.body && r.body.error || r.status);
+          return;
+        }
+        if (status) {
+          status.textContent = (r.body && r.body.graded)
+            ? 'Saved — click “Run tests” above to grade.'
+            : 'Saved (still needs both a measure and a pass_if to grade).';
+        }
+        if (typeof window._reloadStudyAndTests === 'function') window._reloadStudyAndTests();
+        else location.reload();
+      })
+      .catch(function (err) { if (status) status.textContent = 'Error: ' + (err.body && err.body.error || err.status); });
+    return false;
+  }
+  window._submitStudyBehaviorTestGrading = _submitStudyBehaviorTestGrading;
 
   // --- Analyses (Model tab) ---
   // Reuses /api/study-set-analyses (lib.metadata_mutations.set_investigation_analyses,
@@ -2940,7 +3104,17 @@
       // suppress native dialogs silently cancel the run otherwise.
       return _confirmModal("Run this study's CURRENT baseline spec as a new run?").then(function (ok) {
         if (!ok) return _CANCELLED;
-        return api('POST', '/api/study-run-baseline', { study: studyName() });
+        // Run-length control (#1618): a positive integer in the steps field sets
+        // the run length; blank/invalid omits it so the backend resolves the
+        // study/workspace default (run_study_baseline honors body.steps).
+        var body = { study: studyName() };
+        var stepsEl = document.getElementById('study-run-steps');
+        var sv = stepsEl && (stepsEl.value || '').trim();
+        if (sv) {
+          var n = parseInt(sv, 10);
+          if (isFinite(n) && n > 0) body.steps = n;
+        }
+        return api('POST', '/api/study-run-baseline', body);
       });
     });
   }
@@ -3588,6 +3762,15 @@
     var name = btn.dataset.name;
     if (!confirm('Delete intervention “' + name + '”?')) return;
     api('POST', '/api/study-intervention-delete', {study: studyName(), name: name})
+      .then(function (r) {
+        if (r.status === 200) location.reload();
+        else alert('Error: ' + (r.body && r.body.error || r.status));
+      });
+  });
+  bindAll('.study-behavior-test-del', function(btn) {
+    var name = btn.dataset.name;
+    if (!confirm('Delete behavior test “' + name + '”? (its grading, if any, is removed too)')) return;
+    api('POST', '/api/study-behavior-test-delete', {study: studyName(), name: name})
       .then(function (r) {
         if (r.status === 200) location.reload();
         else alert('Error: ' + (r.body && r.body.error || r.status));
@@ -6116,6 +6299,19 @@
       var _ev = new URLSearchParams(window.location.search).get('ev');
       if (_ev) _gotoEvidence(_ev);
     } catch (_e2) { /* ignore */ }
+    // Embedded in the Study tab? Reveal the inline "← Back" in the header and
+    // wire it to the parent panel's studies list (same-origin iframe, so
+    // window.parent.StudyPanel is reachable). Hidden on a standalone page.
+    try {
+      var _bk = document.getElementById('study-back-embed');
+      if (_bk && window.parent && window.parent !== window &&
+          window.parent.StudyPanel && typeof window.parent.StudyPanel.backToList === 'function') {
+        _bk.style.display = 'inline-flex';
+        _bk.addEventListener('click', function () {
+          try { window.parent.StudyPanel.backToList(); } catch (e) { /* ignore */ }
+        });
+      }
+    } catch (_e3) { /* cross-origin / no parent — leave Back hidden */ }
   }
 
   // ── item 69 — baseline composite select: populate from the live registry,

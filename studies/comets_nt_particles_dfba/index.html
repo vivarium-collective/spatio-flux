@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="comets_nt_particles_dfba" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -81,7 +85,7 @@ window._toggleStudyQuestion = function (ev) {
   </button>
   <button class="study-pillar" data-kind="visualize" onclick="_setStudyTab('visualize')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M21 15l-5-5L5 21"/></svg>
-    <span class="pillar-label">Visualizations</span>
+    <span class="pillar-label">Figures</span>
   </button>
   <button class="study-pillar" data-kind="compose" onclick="_setStudyTab('compose')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="17" cy="19" r="2"/><line x1="10.1" y1="10.7" x2="6.4" y2="7.2"/><line x1="14" y1="11.2" x2="17.2" y2="8.4"/><line x1="12.9" y1="13.9" x2="16.1" y2="17.3"/></svg>
@@ -93,7 +97,7 @@ window._toggleStudyQuestion = function (ev) {
   </button>
   <button class="study-pillar" data-kind="audit" onclick="_setStudyTab('audit')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>
-    <span class="pillar-label">Audit</span>
+    <span class="pillar-label">Tests</span>
   </button>
   <button class="study-pillar" data-kind="conclusions" onclick="_setStudyTab('conclusions')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6"/><path d="M6 12h6a4 4 0 0 0 4-4V11"/></svg>
@@ -756,7 +760,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
             
             
             <div class="finding-evidence">
-              <strong>observed:</strong> 66.02616862323625 · 
+              <strong>observed:</strong> 66.02829747402706 · 
               
               via test <a href="#bt-COMETS-NT-PARTICLES-DFBA-DISSOLVED-BIOMASS-GROWS" onclick="_gotoStudyTab('audit','bt-COMETS-NT-PARTICLES-DFBA-DISSOLVED-BIOMASS-GROWS');return false;"><code>COMETS-NT-PARTICLES-DFBA-DISSOLVED-BIOMASS-GROWS</code></a> · 
               
@@ -992,6 +996,20 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
           <input name="description" placeholder="what the intervention does" class="msub-input">
           <span class="msub-hint">a short, human-readable summary</span>
         </label>
+        
+        <label class="msub-field">
+          <span class="msub-lbl">Runs via variant</span>
+          <select name="variant" class="msub-input">
+            <option value="">— none (documented only) —</option>
+            
+          </select>
+          <span class="msub-hint">a variant makes it runnable</span>
+        </label>
+        <label class="msub-field msub-field-wide">
+          <span class="msub-lbl">Parameter overrides</span>
+          <input name="overrides" placeholder='{"dnaA": 0}' class="msub-input mono">
+          <span class="msub-hint">JSON object of parameter → value (optional record of the perturbation)</span>
+        </label>
       </div>
       <div class="msub-addcard-foot">
         <button type="submit" class="action-btn primary">+ Add intervention</button>
@@ -1040,6 +1058,11 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 
 <div id="sim-run-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px 0">
   <button type="button" id="study-run-current-spec" class="action-btn" title="Run this study's CURRENT baseline spec (POST /api/study-run-baseline) as a brand-new run">▶ Run current spec</button>
+  
+  
+  <label for="study-run-steps" style="font-size:0.8em;color:#475569;display:inline-flex;align-items:center;gap:4px" title="How many steps to run. Blank = the study/workspace default.">
+    steps <input type="number" id="study-run-steps" min="1" step="1" placeholder="default" style="width:5.5em;font-size:0.9em;padding:2px 4px">
+  </label>
   <button type="button" id="study-reproduce" class="btn-mini" title="Replay this study's most recent run's RECORDED manifest verbatim (POST /api/study-reproduce) — ignores any study.yaml edits made since">↻ Reproduce</button>
   
 </div>
@@ -1141,7 +1164,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
   
   <div class="report-cards-full-section" id="report-cards-full-section" style="margin-top:22px">
     <section id="report-cards"><h2>Report cards</h2><p style="color:#475569;font-size:0.92em;margin:0 0 8px">The compiled output of this study’s Tests — per-test verdict and the change since the previous run.</p><div style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;margin:0 0 12px"><div style="padding:7px 10px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a">behavior-tests &nbsp; <span style="display:inline-block;padding:1px 7px;border-radius:9px;background:#dc2626;color:#fff;font-size:0.8em;white-space:nowrap">✗ mismatch</span></div><iframe scrolling="no" srcdoc="&lt;meta name=&quot;viv-artifact&quot; content=&quot;report-card&quot;&gt;
-&lt;div style=&quot;font-family:system-ui,-apple-system,sans-serif;max-width:52rem&quot;&gt;&lt;h3 style=&quot;margin:0 0 2px 0;color:#0f172a&quot;&gt;Behavior tests — comets_nt_particles_dfba&lt;/h3&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.9em;margin-bottom:6px&quot;&gt;&lt;span style=&quot;color:#166534;font-weight:600&quot;&gt;2 pass&lt;/span&gt; · &lt;span style=&quot;color:#991b1b;font-weight:600&quot;&gt;1 fail&lt;/span&gt; · 3 total · &lt;span style=&quot;color:var(--text-muted, #475569)&quot;&gt;pins: 0/0; acceptance: 0/0; unclassified: 3&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid var(--border-faint, #f1f5f9)&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#fee2e2;color:#991b1b;font-weight:700;font-size:0.82em&quot;&gt;FAIL&lt;/span&gt;&lt;span style=&quot;font-weight:600;color:#1e293b&quot;&gt;COMETS_NT_PARTICLES_DFBA-REPRODUCES-REPORT&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #334155);font-size:0.9em&quot;&gt;All 8 expected artifacts are produced in charts/, and the composite&amp;#x27;s structural schema (comets_nt_particles_dfba_schema.json) matches the committed reference in studies/&amp;lt;slug&amp;gt;/reference/. State/figures embed RNG or non-deterministic renders, so they are existence-checked.&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #475569);font-size:0.85em;margin-top:3px&quot;&gt;&lt;strong&gt;measured:&lt;/strong&gt; 8 artifacts&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.8em;margin-top:2px&quot;&gt;schema drift vs reference: /diffusion/_inputs: &amp;#x27;fields:map[array[20|20,float]]&amp;#x27; != &amp;#x27;fields:map[positive_array]&amp;#x27;; /diffusion/_outputs: &amp;#x27;fields:map[array[20|20,float]]&amp;#x27; != &amp;#x27;fields:map[positive_array]&amp;#x27;; /enforce_boundaries/_inputs: ports &amp;#x27;particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]|shape:enum[circle,segment]|velocity:tuple[set_float,set_float]|inertia:set_float|friction:set_float|elasticity:set_float|radius:set_float|strain:string]|process_interval:float&amp;#x27; != &amp;#x27;particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]|shape:enum[circle,segment]|velocity:tuple[set_float,set_float]|inertia:set_float|friction:set_float|elasticity:set_float|radius:set_float]|process_interval:float&amp;#x27; (+414 more)&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid var(--border-faint, #f1f5f9)&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.82em&quot;&gt;PASS&lt;/span&gt;&lt;span style=&quot;font-weight:600;color:#1e293b&quot;&gt;COMETS-NT-PARTICLES-DFBA-DISSOLVED-BIOMASS-GROWS&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #334155);font-size:0.9em&quot;&gt;dissolved biomass increases monotonically over the run.&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #475569);font-size:0.85em;margin-top:3px&quot;&gt;&lt;strong&gt;measured:&lt;/strong&gt; 66.03&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.8em;margin-top:2px&quot;&gt;increasing; steps [0.3922,1.28]; net +45.94; start 20.09 end 66.03; tol 0.01&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid var(--border-faint, #f1f5f9)&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.82em&quot;&gt;PASS&lt;/span&gt;&lt;span style=&quot;font-weight:600;color:#1e293b&quot;&gt;COMETS-NT-PARTICLES-DFBA-PARTICLE_MASS-GROWS&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #334155);font-size:0.9em&quot;&gt;particle_mass increases monotonically over the run.&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #475569);font-size:0.85em;margin-top:3px&quot;&gt;&lt;strong&gt;measured:&lt;/strong&gt; 0.5144&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.8em;margin-top:2px&quot;&gt;increasing; steps [0.0009578,0.02318]; net +0.4509; start 0.06346 end 0.5144; tol 0.01&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" class="rc-iframe" style="width:100%;min-height:420px;border:0;display:block;overflow:hidden" loading="lazy"></iframe></div><div style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;margin:0 0 12px"><div style="padding:7px 10px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a">conclusion &nbsp; <span style="display:inline-block;padding:1px 7px;border-radius:9px;background:#dc2626;color:#fff;font-size:0.8em;white-space:nowrap">✗ mismatch</span></div><iframe scrolling="no" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viv-artifact&quot; content=&quot;report-card&quot;&gt;&lt;title&gt;comets_nt_particles_dfba — conclusion report card&lt;/title&gt;&lt;/head&gt;&lt;body style=&quot;font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#0f172a&quot;&gt;&lt;h3 style=&quot;margin:0 0 4px 0&quot;&gt;Conclusion&lt;/h3&gt;&lt;p style=&quot;color:#64748b;font-size:0.9em;margin:0 0 8px 0&quot;&gt;Three-track verdict, computed from canonical fields (gate evaluator, run status, finding tiers) and persisted at the end of each run.&lt;/p&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid #f1f5f9&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;min-width:11em;font-weight:600;color:#1e293b&quot;&gt;Empirical validation&lt;/span&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#fee2e2;color:#991b1b;font-weight:700;font-size:0.85em&quot;&gt;FAIL&lt;/span&gt;&lt;span style=&quot;color:#94a3b8;font-size:0.82em&quot;&gt;from gate evaluator · computed&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid #f1f5f9&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;min-width:11em;font-weight:600;color:#1e293b&quot;&gt;Regression compatibility&lt;/span&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.85em&quot;&gt;PASS&lt;/span&gt;&lt;span style=&quot;color:#94a3b8;font-size:0.82em&quot;&gt;from run status · computed&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid #f1f5f9&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;min-width:11em;font-weight:600;color:#1e293b&quot;&gt;Explanatory gain&lt;/span&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.85em&quot;&gt;PARTIAL&lt;/span&gt;&lt;span style=&quot;color:#94a3b8;font-size:0.82em&quot;&gt;from interpretation-tier findings · computed&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;p style=&quot;color:#334155;font-style:italic;margin:14px 0 0 0&quot;&gt;spatio_flux reproduces the comets_nt_particles_dfba test-suite artifacts and the composite&amp;#x27;s structural schema matches its committed reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" class="rc-iframe" style="width:100%;min-height:420px;border:0;display:block;overflow:hidden" loading="lazy"></iframe></div><script>(function(){function fit(f){try{var d=f.contentDocument;if(!d)return;var h=Math.max(d.documentElement?d.documentElement.scrollHeight:0,d.body?d.body.scrollHeight:0);if(h>0)f.style.height=h+"px";}catch(e){}}document.querySelectorAll(".rc-iframe").forEach(function(f){f.addEventListener("load",function(){fit(f);[300,1200,2500].forEach(function(t){setTimeout(function(){fit(f);},t);});});});})();</script></section>
+&lt;div style=&quot;font-family:system-ui,-apple-system,sans-serif;max-width:52rem&quot;&gt;&lt;h3 style=&quot;margin:0 0 2px 0;color:#0f172a&quot;&gt;Behavior tests — comets_nt_particles_dfba&lt;/h3&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.9em;margin-bottom:6px&quot;&gt;&lt;span style=&quot;color:#166534;font-weight:600&quot;&gt;2 pass&lt;/span&gt; · &lt;span style=&quot;color:#991b1b;font-weight:600&quot;&gt;1 fail&lt;/span&gt; · 3 total · &lt;span style=&quot;color:var(--text-muted, #475569)&quot;&gt;pins: 0/0; acceptance: 0/0; unclassified: 3&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid var(--border-faint, #f1f5f9)&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#fee2e2;color:#991b1b;font-weight:700;font-size:0.82em&quot;&gt;FAIL&lt;/span&gt;&lt;span style=&quot;font-weight:600;color:#1e293b&quot;&gt;COMETS_NT_PARTICLES_DFBA-REPRODUCES-REPORT&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #334155);font-size:0.9em&quot;&gt;All 8 expected artifacts are produced in charts/, and the composite&amp;#x27;s structural schema (comets_nt_particles_dfba_schema.json) matches the committed reference in studies/&amp;lt;slug&amp;gt;/reference/. State/figures embed RNG or non-deterministic renders, so they are existence-checked.&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #475569);font-size:0.85em;margin-top:3px&quot;&gt;&lt;strong&gt;measured:&lt;/strong&gt; 8 artifacts&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.8em;margin-top:2px&quot;&gt;schema drift vs reference: /diffusion/_inputs: &amp;#x27;fields:map[array[20|20,float]]&amp;#x27; != &amp;#x27;fields:map[positive_array]&amp;#x27;; /diffusion/_outputs: &amp;#x27;fields:map[array[20|20,float]]&amp;#x27; != &amp;#x27;fields:map[positive_array]&amp;#x27;; /enforce_boundaries/_inputs: ports &amp;#x27;particles:map[id:string|position:tuple[set_float,set_float]|mass:float|local:map[float]|exchange:map[float]|sub_masses:map[float]|shape:enum[circle,segment]|velocity:tuple[set_float,set_float]|inertia:set_float|friction:set_float|elasticity:set_float|radius:set_float|strain:string]|process_interval:float&amp;#x27; != &amp;#x27;particles:map[id:string|position:tuple[set_float,set_float]|mass:mass|local:map[concentration]|exchange:map[count]|sub_masses:map[mass]|shape:enum[circle,segment]|velocity:tuple[set_float,set_float]|inertia:set_float|friction:set_float|elasticity:set_float|radius:set_float]|process_interval:float&amp;#x27; (+414 more)&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid var(--border-faint, #f1f5f9)&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.82em&quot;&gt;PASS&lt;/span&gt;&lt;span style=&quot;font-weight:600;color:#1e293b&quot;&gt;COMETS-NT-PARTICLES-DFBA-DISSOLVED-BIOMASS-GROWS&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #334155);font-size:0.9em&quot;&gt;dissolved biomass increases monotonically over the run.&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #475569);font-size:0.85em;margin-top:3px&quot;&gt;&lt;strong&gt;measured:&lt;/strong&gt; 66.03&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.8em;margin-top:2px&quot;&gt;increasing; steps [0.3922,1.28]; net +45.94; start 20.09 end 66.03; tol 0.01&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid var(--border-faint, #f1f5f9)&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.82em&quot;&gt;PASS&lt;/span&gt;&lt;span style=&quot;font-weight:600;color:#1e293b&quot;&gt;COMETS-NT-PARTICLES-DFBA-PARTICLE_MASS-GROWS&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #334155);font-size:0.9em&quot;&gt;particle_mass increases monotonically over the run.&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #475569);font-size:0.85em;margin-top:3px&quot;&gt;&lt;strong&gt;measured:&lt;/strong&gt; 0.5143&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.8em;margin-top:2px&quot;&gt;increasing; steps [0.0009578,0.02325]; net +0.4508; start 0.06346 end 0.5143; tol 0.01&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" class="rc-iframe" style="width:100%;min-height:420px;border:0;display:block;overflow:hidden" loading="lazy"></iframe></div><div style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;margin:0 0 12px"><div style="padding:7px 10px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a">conclusion &nbsp; <span style="display:inline-block;padding:1px 7px;border-radius:9px;background:#dc2626;color:#fff;font-size:0.8em;white-space:nowrap">✗ mismatch</span></div><iframe scrolling="no" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viv-artifact&quot; content=&quot;report-card&quot;&gt;&lt;title&gt;comets_nt_particles_dfba — conclusion report card&lt;/title&gt;&lt;/head&gt;&lt;body style=&quot;font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#0f172a&quot;&gt;&lt;h3 style=&quot;margin:0 0 4px 0&quot;&gt;Conclusion&lt;/h3&gt;&lt;p style=&quot;color:#64748b;font-size:0.9em;margin:0 0 8px 0&quot;&gt;Three-track verdict, computed from canonical fields (gate evaluator, run status, finding tiers) and persisted at the end of each run.&lt;/p&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid #f1f5f9&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;min-width:11em;font-weight:600;color:#1e293b&quot;&gt;Empirical validation&lt;/span&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#fee2e2;color:#991b1b;font-weight:700;font-size:0.85em&quot;&gt;FAIL&lt;/span&gt;&lt;span style=&quot;color:#94a3b8;font-size:0.82em&quot;&gt;from gate evaluator · computed&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid #f1f5f9&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;min-width:11em;font-weight:600;color:#1e293b&quot;&gt;Regression compatibility&lt;/span&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.85em&quot;&gt;PASS&lt;/span&gt;&lt;span style=&quot;color:#94a3b8;font-size:0.82em&quot;&gt;from run status · computed&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid #f1f5f9&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;min-width:11em;font-weight:600;color:#1e293b&quot;&gt;Explanatory gain&lt;/span&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.85em&quot;&gt;PARTIAL&lt;/span&gt;&lt;span style=&quot;color:#94a3b8;font-size:0.82em&quot;&gt;from interpretation-tier findings · computed&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;p style=&quot;color:#334155;font-style:italic;margin:14px 0 0 0&quot;&gt;spatio_flux reproduces the comets_nt_particles_dfba test-suite artifacts and the composite&amp;#x27;s structural schema matches its committed reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" class="rc-iframe" style="width:100%;min-height:420px;border:0;display:block;overflow:hidden" loading="lazy"></iframe></div><script>(function(){function fit(f){try{var d=f.contentDocument;if(!d)return;var h=Math.max(d.documentElement?d.documentElement.scrollHeight:0,d.body?d.body.scrollHeight:0);if(h>0)f.style.height=h+"px";}catch(e){}}document.querySelectorAll(".rc-iframe").forEach(function(f){f.addEventListener("load",function(){fit(f);[300,1200,2500].forEach(function(t){setTimeout(function(){fit(f);},t);});});});})();</script></section>
   </div>
   
 
@@ -1186,6 +1209,8 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
         
         <span class="muted" style="font-size:0.78em">requires: <code>reproduce</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="COMETS_NT_PARTICLES_DFBA-REPRODUCES-REPORT" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">All 8 expected artifacts are produced in charts/, and the composite&#39;s structural schema (comets_nt_particles_dfba_schema.json) matches the committed reference in studies/&lt;slug&gt;/reference/. State/figures embed RNG or non-deterministic renders, so they are existence-checked.</div>
       
@@ -1218,6 +1243,46 @@ pass_if: {"op": "all_exist_and_match", "tolerance": 0.0}</pre>
       
       
       
+      <details class="study-bt-grading" data-test-name="COMETS_NT_PARTICLES_DFBA-REPRODUCES-REPORT" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="COMETS_NT_PARTICLES_DFBA-REPRODUCES-REPORT"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
+      </details>
+      
+      
+      
+      
     </li>
     
     
@@ -1243,6 +1308,8 @@ pass_if: {"op": "all_exist_and_match", "tolerance": 0.0}</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>reproduce</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="COMETS-NT-PARTICLES-DFBA-DISSOLVED-BIOMASS-GROWS" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">dissolved biomass increases monotonically over the run.</div>
       
@@ -1251,7 +1318,7 @@ pass_if: {"op": "all_exist_and_match", "tolerance": 0.0}</pre>
         
         
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 66.02616862323625</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 66.02829747402706</code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: code</code>
           
@@ -1270,6 +1337,46 @@ pass_if: {"op": "all_exist_and_match", "tolerance": 0.0}</pre>
         
         <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"direction": "increasing", "kind": "observable_monotone", "observable": "dissolved biomass", "slug": "comets_nt_particles_dfba"}
 pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
+      </details>
+      
+      
+      
+      
+      <details class="study-bt-grading" data-test-name="COMETS-NT-PARTICLES-DFBA-DISSOLVED-BIOMASS-GROWS" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="COMETS-NT-PARTICLES-DFBA-DISSOLVED-BIOMASS-GROWS"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
       </details>
       
       
@@ -1300,6 +1407,8 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>reproduce</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="COMETS-NT-PARTICLES-DFBA-PARTICLE_MASS-GROWS" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">particle_mass increases monotonically over the run.</div>
       
@@ -1308,13 +1417,13 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
         
         
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 0.5143705608881022</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 0.5142817164936692</code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: code</code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">operator: observable_monotone/increasing</code>
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: increasing; steps [0.0009578,0.02318]; net +0.4509; start 0.06346 end 0.5144; tol 0.01</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: increasing; steps [0.0009578,0.02325]; net +0.4508; start 0.06346 end 0.5143; tol 0.01</code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">reconcile: agree</code>
           
@@ -1332,10 +1441,72 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
       
       
       
+      <details class="study-bt-grading" data-test-name="COMETS-NT-PARTICLES-DFBA-PARTICLE_MASS-GROWS" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="COMETS-NT-PARTICLES-DFBA-PARTICLE_MASS-GROWS"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
+      </details>
+      
+      
+      
+      
     </li>
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -1434,7 +1605,7 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
     
     <p class="muted small verdict-frozen-indicator" style="margin:0 0 8px 0"
        title="Content digest (sha256, sorted-key canonical JSON) of the frozen verdict payload — a locked record, not a live recompute.">
-      <span class="frozen-glyph">🔒</span> frozen 2026-12-11 16:27 UTC ·
+      <span class="frozen-glyph">🔒</span> frozen 2026-12-13 23:21 UTC ·
       <code style="font-family:ui-monospace,monospace">69034ca293</code>
     </p>
     
@@ -1676,7 +1847,7 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", inputsDownloadBase: "https://github.com/vivarium-collective/spatio-flux/raw/main", provenance: {"repo_slug": "vivarium-collective/spatio-flux", "repo_url": "https://github.com/vivarium-collective/spatio-flux", "commit": "45f0660f3d7aec1843a5c903571ae3ca9b23d138", "commit_url": "https://github.com/vivarium-collective/spatio-flux/commit/45f0660f3d7aec1843a5c903571ae3ca9b23d138", "branch": "main", "lockfile": "uv.lock@a9bbf6b84572", "generated_at": "2026-12-11 16:28 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", inputsDownloadBase: "https://github.com/vivarium-collective/spatio-flux/raw/main", provenance: {"repo_slug": "vivarium-collective/spatio-flux", "repo_url": "https://github.com/vivarium-collective/spatio-flux", "commit": "cd3764c0b0ce17d1f7bf6af004f48eb0fd69dddb", "commit_url": "https://github.com/vivarium-collective/spatio-flux/commit/cd3764c0b0ce17d1f7bf6af004f48eb0fd69dddb", "branch": "main", "lockfile": "uv.lock@e8916379c339", "generated_at": "2026-12-13 23:22 UTC"} };</script>
 <script src="/assets/data-source.js"></script>
 <script src="/assets/backend-features.js"></script>
 <script src="/assets/rerun-link.js"></script>

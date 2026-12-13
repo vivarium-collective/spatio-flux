@@ -35,6 +35,38 @@
     return fetch(_api(path), opts);
   }
 
+  // Acceptance-criteria authoring (#1618): declare/remove an investigation's
+  // acceptance_criteria[] from the Background brief. Inline onsubmit/onclick
+  // resolve against global scope, so these live on window. Each posts to the
+  // add/delete route and reloads so the server-rendered brief refreshes.
+  window._submitInvAcceptanceCriterionAdd = function (form, slug) {
+    var status = form.parentNode.querySelector('.inv-ac-add-status');
+    var statement = (form.statement && form.statement.value || '').trim();
+    if (!statement) { if (status) status.textContent = 'Statement required.'; return false; }
+    if (status) status.textContent = 'Declaring…';
+    apiFetch('POST', '/api/investigation-acceptance-criterion-add',
+             { investigation: slug, statement: statement })
+      .then(function (r) {
+        if (r.ok) { location.reload(); return; }
+        return r.json().then(function (b) {
+          if (status) status.textContent = 'Error: ' + ((b && b.error) || r.status);
+        }, function () { if (status) status.textContent = 'Error: ' + r.status; });
+      })
+      .catch(function (e) { if (status) status.textContent = 'Error: ' + (e && e.message || e); });
+    return false;
+  };
+  window._deleteInvAcceptanceCriterion = function (id, slug) {
+    if (!window.confirm('Delete this acceptance criterion?')) return false;
+    apiFetch('POST', '/api/investigation-acceptance-criterion-delete',
+             { investigation: slug, id: id })
+      .then(function (r) {
+        if (r.ok) { location.reload(); return; }
+        window.alert('Delete failed (' + r.status + ')');
+      })
+      .catch(function (e) { window.alert('Delete error: ' + (e && e.message || e)); });
+    return false;
+  };
+
   // Module-level so EVERY render function can call it. It was previously only
   // defined nested inside the investigation-report builder, but called from
   // sibling scopes (tick / study-card / v4 renderers) — which threw
@@ -1295,8 +1327,8 @@
     if (focus) {
       var _snapshot = document.body.classList.contains('snapshot');
       var validPages = _snapshot
-        ? ['workspace-inputs', 'simulation-setup', 'modules', 'market', 'investigations', 'simulations', 'resources', 'audit', 'composite-explore', 'github', 'about']
-        : ['workspace-inputs', 'simulation-setup', 'resources', 'modules', 'market', 'investigations', 'studies', 'simulations', 'audit', 'composite-explore', 'github', 'about'];
+        ? ['workspace-inputs', 'simulation-setup', 'modules', 'market', 'investigations', 'simulations', 'resources', 'audit', 'composite-explore', 'github']
+        : ['workspace-inputs', 'simulation-setup', 'resources', 'modules', 'market', 'investigations', 'studies', 'simulations', 'audit', 'composite-explore', 'github'];
       if (validPages.indexOf(focus) >= 0) {
         document.body.classList.add('focus-mode', 'focus-' + focus);
         _switchPage(focus);
@@ -1327,8 +1359,8 @@
         var h = (window.location.hash || '').replace(/^#/, '');
         var _snap = document.body.classList.contains('snapshot');
         var validPages = _snap
-          ? ['workspace-inputs', 'modules', 'market', 'simulation-setup', 'investigations', 'simulations', 'resources', 'audit', 'composite-explore', 'github', 'about']
-          : ['workspace-inputs', 'modules', 'market', 'simulation-setup', 'resources', 'investigations', 'studies', 'simulations', 'audit', 'composite-explore', 'github', 'about'];
+          ? ['workspace-inputs', 'modules', 'market', 'simulation-setup', 'investigations', 'simulations', 'resources', 'audit', 'composite-explore', 'github']
+          : ['workspace-inputs', 'modules', 'market', 'simulation-setup', 'resources', 'investigations', 'studies', 'simulations', 'audit', 'composite-explore', 'github'];
         // Page-mode plugins register their page id here (plugin-loader.js makePageView),
         // so #plugin-<id> is a valid hash instead of falling back to investigations.
         validPages = validPages.concat(window.__vivPluginPages || []);
@@ -6416,8 +6448,8 @@
   // 'all' scope was retired, so only the two valid values are honored from
   // storage (anything else — incl. a stored 'all' — falls back to the default).
   window._marketOrigin = 'all';   // All | workspace | imported | available
-  window._marketType = 'all';     // Artifacts-tab type filter: all | process | composite | study | investigation
-  try { var _mt = localStorage.getItem('viv.market-type'); if (['all', 'process', 'composite', 'study', 'investigation'].indexOf(_mt) !== -1) window._marketType = _mt; } catch (e) {}
+  window._marketType = 'all';     // Artifacts-tab type filter: all | process | composite | study | investigation | plugin
+  try { var _mt = localStorage.getItem('viv.market-type'); if (['all', 'process', 'composite', 'study', 'investigation', 'plugin'].indexOf(_mt) !== -1) window._marketType = _mt; } catch (e) {}
   // Only List and Cards remain; the old "Detail" view was removed, so a stored
   // 'detail' (or anything invalid) falls back to the List default.
   try { var _mz = localStorage.getItem('viv.market-zoom'); if (_mz === 'list' || _mz === 'cards') window._marketZoom = _mz; } catch (e) {}
@@ -6686,6 +6718,10 @@
 
   function _setMarketType(t) {
     window._marketType = t || 'all';
+    window._marketFacet = 'all';   // type chips live on the Artifacts facet; also lands the EXTENSIONS "+" there
+    document.querySelectorAll('.market-facet').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.facet === 'all');
+    });
     try { localStorage.setItem('viv.market-type', window._marketType); } catch (e) {}
     document.querySelectorAll('.market-type-chip').forEach(function (b) {
       b.classList.toggle('active', b.dataset.type === window._marketType);
@@ -7319,6 +7355,12 @@
         _cardContainersFor('market').forEach(function (c) { _applyCardCols(c, 'market'); });
       } else { _updateColsSlotVisibility(); }
       if (zoom === 'list') _enableColResize(host);
+      return;
+    }
+    // Plugins are not market items: they come from /api/plugins-catalog (plugins-market.js).
+    if (typeFilter === 'plugin') {
+      if (window.PluginsMarket) window.PluginsMarket.render(host);
+      else host.innerHTML = '<p class="empty-state">Plugin catalog unavailable.</p>';
       return;
     }
     var match = function (it) {
@@ -9961,6 +10003,46 @@
   }
   window._isetZoomIn = _isetZoomIn;
 
+  // Order investigations honoring the #iset-sort dropdown (window._isetSort), so
+  // the Sort control drives the TABLE view too — not just the cards view, which
+  // has its own equivalent _sortIsets below. 'default' keeps the card view's base
+  // order: closed/archived sink to the bottom, a "baseline" set floats to the
+  // top, otherwise declaration order.
+  function _isetsInUserOrder() {
+    var base = (window._isetIndex || []).map(function (it, i) { return [it, i]; });
+    base.sort(function (a, b) {
+      var ac = (a[0].status === 'archived' || a[0].status === 'closed') ? 1 : 0;
+      var bc = (b[0].status === 'archived' || b[0].status === 'closed') ? 1 : 0;
+      if (ac !== bc) return ac - bc;
+      var ab = /baseline/i.test(a[0].name || '') ? 0 : 1;
+      var bb = /baseline/i.test(b[0].name || '') ? 0 : 1;
+      if (ab !== bb) return ab - bb;
+      return a[1] - b[1];
+    });
+    var ordered = base.map(function (p) { return p[0]; });
+    var mode = window._isetSort || 'default';
+    if (mode === 'default') return ordered;
+    var rank = { running: 0, in_progress: 1, planning: 2, failed: 3, complete: 4, closed: 5, archived: 5 };
+    var updatedAt = function (iset) {
+      var t = '';
+      (window._isetStudyObjs ? window._isetStudyObjs(iset) : []).forEach(function (s) {
+        var st = s && (s.last_run || s.updated_at || '');
+        if (st && st > t) t = st;
+      });
+      return t;
+    };
+    var byName = function (a, b) { return String(a.title || a.name).localeCompare(String(b.title || b.name)); };
+    return ordered.slice().sort(function (a, b) {
+      if (mode === 'name') return byName(a, b);
+      if (mode === 'status') return ((rank[a.effective_status || a.status] ?? 9) - (rank[b.effective_status || b.status] ?? 9)) || byName(a, b);
+      if (mode === 'studies_desc') return ((b.n_studies || 0) - (a.n_studies || 0)) || byName(a, b);
+      if (mode === 'studies_asc') return ((a.n_studies || 0) - (b.n_studies || 0)) || byName(a, b);
+      if (mode === 'recent') return updatedAt(b).localeCompare(updatedAt(a)) || byName(a, b);
+      return 0;
+    });
+  }
+  window._isetsInUserOrder = _isetsInUserOrder;
+
   function _renderInvestigationSets() {
     var list = document.getElementById('investigations-list');
     if (!list) return;
@@ -9975,7 +10057,7 @@
       return;
     }
     if (window._isetZoom === 'table') {
-      _renderInvestigationTable(window._isetIndex, list);
+      _renderInvestigationTable(_isetsInUserOrder(), list);
       _filterInvestigations();
       var _icT = document.getElementById('iset-tab-inv-count');
       if (_icT) _icT.textContent = (window._isetIndex || []).length || '';
@@ -12167,11 +12249,50 @@
         _renderInvLeadMarkdown(leadProse) + '</div>');
     var _bgMeta = [];
     // Only the text (inner span) is editable, so the <em> label survives a save.
-    if (q) _bgMeta.push('<span class="inv-brief-meta-item"><em>Question</em> <span' +
-      _ieAttrs('question', d.question, 'Question', true) + '>' + _invInline(oneline(q)) + '</span></span>');
-    if (hyp) _bgMeta.push('<span class="inv-brief-meta-item"><em>Hypothesis</em> <span' +
-      _ieAttrs('hypothesis', d.hypothesis, 'Hypothesis', true) + '>' + _invInline(hyp) + '</span></span>');
+    // Question and Hypothesis are ALWAYS shown, even when empty, with a muted
+    // "Add…" prompt — a new user authoring from the GUI could not find where to
+    // state them otherwise, because the editors used to render only `if (q)` /
+    // `if (hyp)`, and a fresh investigation has neither (#1618, Rashmi's second
+    // pass). The span still carries the data-edit-* attrs, so clicking it opens
+    // the inline editor; saving a value creates the field via /api/prose-edit.
+    var _addPrompt = function (what) {
+      return '<span class="inv-brief-add" style="color:var(--text-muted,#94a3b8);' +
+        'font-style:italic">Add a ' + what + '…</span>';
+    };
+    _bgMeta.push('<span class="inv-brief-meta-item"><em>Question</em> <span' +
+      _ieAttrs('question', d.question, 'Question', true) + '>' +
+      (q ? _invInline(oneline(q)) : _addPrompt('question')) + '</span></span>');
+    _bgMeta.push('<span class="inv-brief-meta-item"><em>Hypothesis</em> <span' +
+      _ieAttrs('hypothesis', d.hypothesis, 'Hypothesis', true) + '>' +
+      (hyp ? _invInline(hyp) : _addPrompt('hypothesis')) + '</span></span>');
     if (_bgMeta.length) bgParts.push('<div class="inv-brief-meta">' + _bgMeta.join('') + '</div>');
+    // Acceptance criteria authoring (#1618) — declare, up front, the criteria a
+    // result must meet. Declaration only: a statement + a server-stamped
+    // declared_at; the study/behavior-test wiring is added later via /tests.
+    // Writes investigation.yaml acceptance_criteria[] via the add/delete routes.
+    {
+      var _acSlug = d.slug || d.name || window._currentIset || '';
+      var _acs = (d.acceptance_criteria || []).filter(function (c) { return c && typeof c === 'object'; });
+      var _acHtml = ['<div class="inv-brief-ac" style="margin-top:14px">',
+        '<div class="inv-brief-frameworks-label">Acceptance criteria</div>'];
+      if (_acs.length) {
+        _acHtml.push('<ul class="inv-brief-ac-list" style="list-style:none;padding-left:0;margin:6px 0 10px">');
+        _acs.forEach(function (c) {
+          var _txt = c.statement || c.behavior || c.text || '';
+          var _when = c.declared_at ? ' <span class="muted" style="font-size:0.74em">declared ' + _esc(String(c.declared_at)) + '</span>' : '';
+          var _del = c.id ? '<button type="button" class="action-btn" title="Delete this criterion" style="font-size:0.72em;line-height:1;padding:2px 6px" onclick="return window._deleteInvAcceptanceCriterion(\'' + _esc(String(c.id)) + '\',\'' + _esc(_acSlug) + '\')">✕</button> ' : '';
+          _acHtml.push('<li style="display:flex;align-items:flex-start;gap:8px;margin:0 0 6px">' + _del + '<span>' + _esc(_txt) + _when + '</span></li>');
+        });
+        _acHtml.push('</ul>');
+      }
+      _acHtml.push('<form class="inv-ac-add-form" onsubmit="return window._submitInvAcceptanceCriterionAdd(this,\'' + _esc(_acSlug) + '\')" style="display:flex;gap:8px;align-items:flex-end;max-width:680px">' +
+        '<label style="flex:1;font-size:0.78em;color:var(--ink-2,#475569)">Declare an acceptance criterion<br>' +
+        '<input name="statement" required placeholder="e.g. daughter cells inherit a hydrated cytoplasm" style="width:100%;font-size:0.85em;padding:4px 6px"></label>' +
+        '<button type="submit" class="action-btn" style="font-size:0.82em">+ Declare</button></form>' +
+        '<div class="inv-ac-add-status muted" style="font-size:0.8em;margin-top:4px"></div>');
+      _acHtml.push('</div>');
+      bgParts.push(_acHtml.join(''));
+    }
     var _evBody = _evidenceBody();
     if (_evBody)
       bgParts.push('<div class="inv-brief-evidence">' +
