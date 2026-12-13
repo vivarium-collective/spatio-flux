@@ -28,8 +28,8 @@ behavior_tests:
     op: all_exist
     tolerance: 0.0
 visualizations:
-- name: 7a-community-dfba.svg
-  address: image:visualizations/fig07-1-community-dfba.svg
+- name: 7a-community-dfba.png
+  address: image:visualizations/fig07-1-community-dfba.png
   chart: image
 - name: 7b-monod-kinetics.png
   address: image:visualizations/fig07b-monod-kinetics.png
@@ -40,14 +40,14 @@ visualizations:
 - name: 7d-hybrid-community.png
   address: image:visualizations/fig07d-hybrid-community.png
   chart: image
-- name: 7e-comets.svg
-  address: image:visualizations/fig07-2-comets.svg
+- name: 7e-comets.png
+  address: image:visualizations/fig07-2-comets.png
   chart: image
 - name: 7f-comets-snapshots.png
   address: image:visualizations/fig07f-comets-snapshots.png
   chart: image
-- name: 7g-brownian-particles.svg
-  address: image:visualizations/fig07-3-brownian-particles.svg
+- name: 7g-brownian-particles.png
+  address: image:visualizations/fig07-3-brownian-particles.png
   chart: image
 - name: 7h-brownian-traces.png
   address: image:visualizations/fig07h-brownian-traces.png

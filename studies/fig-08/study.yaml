@@ -26,8 +26,8 @@ behavior_tests:
     op: all_exist
     tolerance: 0.0
 visualizations:
-- name: 8a-reference-model.svg
-  address: image:visualizations/fig08-reference-model.svg
+- name: 8a-reference-model.png
+  address: image:visualizations/fig08-reference-model.png
   chart: image
 - name: 8b-reference-snapshots.png
   address: image:visualizations/fig08b-reference-snapshots.png

@@ -27,7 +27,7 @@ behavior_tests:
     tolerance: 0.0
 visualizations:
 - name: 4 — process schematic
-  address: image:visualizations/fig04-process.svg
+  address: image:visualizations/fig04-process.png
   chart: image
 - name: Figure 4 (composite)
   address: image:visualizations/figure_4.svg

@@ -28,10 +28,10 @@ behavior_tests:
     tolerance: 0.0
 visualizations:
 - name: 3a — store (full detail)
-  address: image:visualizations/fig03a-store.svg
+  address: image:visualizations/fig03a-store.png
   chart: image
 - name: 3b — place graph
-  address: image:visualizations/fig03b-place-graph.svg
+  address: image:visualizations/fig03b-place-graph.png
   chart: image
 - name: Figure 3 (composite)
   address: image:visualizations/figure_3.svg
