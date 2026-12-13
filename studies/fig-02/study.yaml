@@ -28,10 +28,10 @@ behavior_tests:
     tolerance: 0.0
 visualizations:
 - name: 2a — Milner hyperedges
-  address: image:visualizations/fig02a-hyperedges.svg
+  address: image:visualizations/fig02a-hyperedges.png
   chart: image
 - name: 2b — process bigraph
-  address: image:visualizations/fig02b-processes.svg
+  address: image:visualizations/fig02b-processes.png
   chart: image
 - name: Figure 2a (hypergraph)
   address: image:visualizations/figure_2a.svg

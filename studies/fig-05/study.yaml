@@ -28,10 +28,10 @@ behavior_tests:
     tolerance: 0.0
 visualizations:
 - name: 5a — process graph
-  address: image:visualizations/fig05a-process-graph.svg
+  address: image:visualizations/fig05a-process-graph.png
   chart: image
 - name: 5b — composite process
-  address: image:visualizations/fig05b-composite-process.svg
+  address: image:visualizations/fig05b-composite-process.png
   chart: image
 - name: Figure 5 (composite)
   address: image:visualizations/figure_5.svg

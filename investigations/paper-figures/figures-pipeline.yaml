@@ -20,14 +20,17 @@
 
 panels:
   # ── fig-01 ──────────────────────────────────────────────────────────────
-  # No `flags` here on purpose: fig-01's saved default views are the single
-  # source of truth for the detail mix (tier, ports, contract, figures). The
-  # render applies each committed view verbatim — nothing is forced on top.
-  - {study: fig-01, output: fig01a-draft-processes,      loom: spatio_flux.composites.fig01a-draft-processes}
-  - {study: fig-01, output: fig01b-multiscale-composite, loom: spatio_flux.composites.fig01b-multiscale-composite}
+  # layout: tree-grid — these composites' saved default views stacked the cards
+  # into a single tall column (aspect ~1.6–1.8), which a landscape figure viewer
+  # can only fit by shrinking. tree-grid packs the cards into a wide grid
+  # (aspect ~0.3–0.7) that fills the frame. The `layout` flag makes the renderer
+  # skip the saved view (its positions would re-pin the tall shape) and compute
+  # the grid fresh — reproducible, since the layout mode is deterministic.
+  - {study: fig-01, output: fig01a-draft-processes,      loom: spatio_flux.composites.fig01a-draft-processes,      flags: {layout: tree-grid}}
+  - {study: fig-01, output: fig01b-multiscale-composite, loom: spatio_flux.composites.fig01b-multiscale-composite, flags: {layout: tree-grid}}
   # 1c is served as a GENERATOR (drillable sub-composites); its spec input is the
   # generator source, not a static composite json.
-  - {study: fig-01, output: fig01c-study-workflow,       loom: spatio_flux.composites.figures.fig01c-study-workflow}
+  - {study: fig-01, output: fig01c-study-workflow,       loom: spatio_flux.composites.figures.fig01c-study-workflow, flags: {layout: tree-grid}}
   # ── fig-02 (two composites: 2a hyperedges e1-e3, 2b processes p1-p3) ─────
   - {study: fig-02, output: fig02a-hyperedges, loom: spatio_flux.composites.fig02a-hyperedges, flags: {hyperedges: true}}
   - {study: fig-02, output: fig02b-processes,  loom: spatio_flux.composites.fig02b-processes,  flags: {detail: glyph}}
