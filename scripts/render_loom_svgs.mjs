@@ -89,8 +89,12 @@ for (const [slug, id, name, flags = {}] of RUN_JOBS) {
   if (flags.layout) params.push(`layout=${flags.layout}`);
   // Committed default view (positions + saved detail mix) LAST — makes the render
   // reproducible; the per-panel flags above still override it (applied after).
+  // EXCEPT a `layout` flag: a saved view restores POSITIONS, which pin the old
+  // shape and silently defeat the chosen layout mode. So when a panel asks for a
+  // layout, skip its saved view and let that mode compute the layout fresh (the
+  // layout modes are deterministic, so the render stays reproducible).
   const viewFile = `${WS}/investigations/paper-figures/loom-views/${id}.json`;
-  if (existsSync(viewFile)) {
+  if (!flags.layout && existsSync(viewFile)) {
     try {
       const view = JSON.parse(readFileSync(viewFile, 'utf-8'));
       params.push('view=' + LZ.compressToEncodedURIComponent(JSON.stringify(view)));

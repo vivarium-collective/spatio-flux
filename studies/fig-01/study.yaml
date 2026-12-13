@@ -28,14 +28,14 @@ behavior_tests:
     op: all_exist
     tolerance: 0.0
 visualizations:
-- name: fig01a-draft-processes.svg
-  address: image:visualizations/fig01a-draft-processes.svg
+- name: fig01a-draft-processes.png
+  address: image:visualizations/fig01a-draft-processes.png
   chart: image
-- name: fig01b-multiscale-composite.svg
-  address: image:visualizations/fig01b-multiscale-composite.svg
+- name: fig01b-multiscale-composite.png
+  address: image:visualizations/fig01b-multiscale-composite.png
   chart: image
 - name: 1c — study workflow
-  address: image:visualizations/fig01c-study-workflow.svg
+  address: image:visualizations/fig01c-study-workflow.png
   chart: image
 - name: Figure 1 (composite)
   address: image:visualizations/figure_1.svg

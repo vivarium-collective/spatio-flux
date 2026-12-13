@@ -194,12 +194,18 @@ def build_figure1() -> Path:
         header_h = max(header_h, _header_height(title_lines, sub_lines))
         prepared.append((p, png, title_lines, sub_lines, img_w, panel_w, img_h))
 
-    # Per-panel card height (ragged bottoms), figure height = the tallest card.
+    # Per-panel card height (ragged bottoms).
     def _card_h(img_h):
         return round(header_h + img_h + BOTTOM)
-    fig_h = round(2 * MARGIN + max(_card_h(ih) for *_, ih in prepared))
 
-    fig_w = round(2 * MARGIN + sum(pw for *_, pw, _ in prepared) + GAP * (len(prepared) - 1))
+    # VERTICAL stack (a over b over c): the loom panels now render as wide
+    # landscape grids, so a side-by-side row made an unreadably wide strip. Stack
+    # them in one column — figure width = the widest card, height = the sum —
+    # which fits a landscape viewer (each panel spans the full width) and reads as
+    # a stacked a/b/c paper figure. Cards are centered on the common width.
+    fig_w = round(2 * MARGIN + max(pw for *_, pw, _ in prepared))
+    fig_h = round(2 * MARGIN + sum(_card_h(ih) for *_, ih in prepared)
+                  + GAP * (len(prepared) - 1))
     root = ET.Element(_q("svg"), {
         "width": str(fig_w), "height": str(fig_h),
         "viewBox": f"0 0 {fig_w} {fig_h}", "font-family": FONT,
@@ -207,10 +213,11 @@ def build_figure1() -> Path:
     ET.SubElement(root, _q("rect"), {"x": "0", "y": "0", "width": str(fig_w),
                                      "height": str(fig_h), "fill": "#ffffff"})
 
-    x = MARGIN
+    y = MARGIN
     for p, png, title_lines, sub_lines, img_w, panel_w, img_h in prepared:
+        x = round((fig_w - panel_w) / 2)  # center each card on the common width
         g = ET.SubElement(root, _q("g"), {"id": f"Panel {p['id']}",
-                                          "transform": f"translate({x},{MARGIN})"})
+                                          "transform": f"translate({x},{y})"})
         ET.SubElement(g, _q("rect"), {
             "x": "0", "y": "0", "width": str(panel_w), "height": str(_card_h(img_h)),
             "rx": str(CARD_RX), "fill": p["tint"], "stroke": p["stroke"],
@@ -222,7 +229,7 @@ def build_figure1() -> Path:
         img.set("x", str(SIDE)); img.set("y", f"{header_h:.1f}")
         img.set("width", str(img_w)); img.set("height", str(img_h))
         img.set("preserveAspectRatio", "xMidYMin meet")
-        x += panel_w + GAP
+        y += _card_h(img_h) + GAP
 
     out = VIZ / "figure_1.svg"
     ET.ElementTree(root).write(out, encoding="utf-8", xml_declaration=True)
