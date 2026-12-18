@@ -21,7 +21,7 @@ import sys
 import yaml
 
 from spatio_flux.core import build_core
-from pbg_superpowers.composite_generator import build_generator, _REGISTRY
+from viva_superpowers.composite_generator import build_generator, _REGISTRY
 from spatio_flux.analysis.flush import run_analysis_flush
 from spatio_flux.analysis.flush_spec import FLUSH_SPEC, STANDARD_FIELD_COLORS
 from spatio_flux.library.tools import run_composite_document

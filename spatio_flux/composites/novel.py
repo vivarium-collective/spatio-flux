@@ -9,7 +9,7 @@ Both wire existing real processes (spatial dFBA + advection–diffusion) in new
 spatial arrangements — no new science, no mocks.
 """
 import numpy as np
-from pbg_superpowers.composite_generator import composite_generator
+from viva_superpowers.composite_generator import composite_generator
 
 from spatio_flux.processes import (
     get_fields_with_schema,

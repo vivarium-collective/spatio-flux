@@ -40,7 +40,7 @@ import matplotlib.pyplot as plt
 import yaml
 
 from spatio_flux.core import build_core
-from pbg_superpowers.composite_generator import build_generator, _REGISTRY
+from viva_superpowers.composite_generator import build_generator, _REGISTRY
 from spatio_flux.library.tools import run_composite_document
 from spatio_flux.plots.plot import sort_results
 from spatio_flux.analysis.flush_spec import STANDARD_FIELD_COLORS

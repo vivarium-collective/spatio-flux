@@ -7,7 +7,7 @@ import pytest
 pytest.importorskip("xarray")
 
 from spatio_flux.core import build_core
-from pbg_superpowers.composite_generator import build_generator, _REGISTRY
+from viva_superpowers.composite_generator import build_generator, _REGISTRY
 from spatio_flux.library.tools import run_composite_document
 
 

@@ -11,7 +11,7 @@ which is what renders the inner-composite preview thumbnails on the sim nodes.
 """
 from __future__ import annotations
 
-from pbg_superpowers.composite_generator import composite_generator
+from viva_superpowers.composite_generator import composite_generator
 
 
 from spatio_flux.composites._constants import CORE_EXTENSIONS
