@@ -3092,6 +3092,41 @@
     }
   }
 
+  // Where this study's runs go: the composite card's run-target chip (composite-card.js _runTargetChipHtml), the
+  // same control, the same preflight and the same live updates as on every card, at the head of the launch bar,
+  // which a published snapshot hides. Every launch on this page then states that target (_withRunTarget); the
+  // server resolves the target itself and refuses a launch whose target changed since the chip was drawn.
+  // The switch itself (VivEnv: Local/Cloud, branch-source.js) and the sign-in flow (ComposeSignin) live in the
+  // dashboard page this study page is framed in (same origin): the chip here uses THOSE, so a choice made on any chip
+  // is the one choice, and the dashboard's viv:envchange re-applies this page's chip too. Opened on its own, the page
+  // has neither, and its chip shows where the server sends runs.
+  function _shareTheDashboardsSwitch(win) {
+    var parentWin;
+    try { parentWin = win.parent; if (!parentWin || parentWin === win || !parentWin.VivEnv) return false; }
+    catch (e) { return false; }   // a cross-origin frame: nothing to share
+    if (!win.VivEnv) win.VivEnv = parentWin.VivEnv;
+    if (!win.ComposeSignin && parentWin.ComposeSignin) win.ComposeSignin = parentWin.ComposeSignin;
+    parentWin.addEventListener('viv:envchange', function () {
+      try { win.dispatchEvent(new Event('viv:envchange')); } catch (e) { /* older browsers */ }
+    });
+    return true;
+  }
+  (function _mountRunTargetChip() {
+    var host = document.getElementById('sim-run-actions');
+    if (!host || _isSnapshot() || typeof window._runTargetChipHtml !== 'function') return;
+    _shareTheDashboardsSwitch(window);
+    var chip = document.createElement('span');
+    chip.id = 'study-run-target';
+    chip.innerHTML = window._runTargetChipHtml(host.getAttribute('data-composite') || '');
+    host.insertBefore(chip, host.firstChild);
+    if (typeof window._refreshRunTargetBadges === 'function') window._refreshRunTargetBadges();
+  })();
+  function _withRunTarget(body) {
+    var t = typeof window._expectedRunTarget === 'function' ? window._expectedRunTarget() : null;
+    if (t) body.run_target = t;
+    return body;
+  }
+
   function _dispatchCurrentSpecBaseline() {
     // The launch plugin answers first (it may dispatch remotely); null means
     // "not mine" and the study runs on the local engine as before.
@@ -3114,7 +3149,7 @@
           var n = parseInt(sv, 10);
           if (isFinite(n) && n > 0) body.steps = n;
         }
-        return api('POST', '/api/study-run-baseline', body);
+        return api('POST', '/api/study-run-baseline', _withRunTarget(body));
       });
     });
   }
@@ -3738,9 +3773,19 @@
     btn.disabled = true;
     var prev = btn.textContent;
     btn.textContent = 'Running…';
-    api('POST', '/api/study-run-variant', {study: studyName(), variant: variant})
+    api('POST', '/api/study-run-variant', _withRunTarget({study: studyName(), variant: variant}))
       .then(function (r) {
         if (r.status === 200) { location.reload(); return; }
+        if (r.status === 202) {
+          // Sent to the remote backend: it is tracked (and landed) from the Runs table, as a baseline's is.
+          btn.disabled = false; btn.textContent = prev;
+          var id = r.body && (r.body.run_id || r.body.simulation_id);
+          var warn = r.body && [r.body.warning, r.body.manifest_warning].filter(Boolean).join(' ');
+          var msg = 'Variant sent to the remote backend' + (id ? ' — run ' + id : '') + (warn ? '. ' + warn : '');
+          if (typeof _showToast === 'function') _showToast(msg);
+          if (typeof _loadStudySims === 'function') _loadStudySims(true);
+          return;
+        }
         btn.disabled = false; btn.textContent = prev;
         alert('Error: ' + (r.body && r.body.error || r.status));
       })
@@ -5159,7 +5204,9 @@
     if (!roll) {
       tests.forEach(function (t) {
         var o = t && t.name ? outcomes[t.name] : null;
-        if (o && o.result === 'PASS') passed++;
+        // Control-aware: a negative control counts as passed when it FAILED as
+        // designed (#2092).
+        if (o && _effectiveResult(t, o.result) === 'PASS') passed++;
       });
     }
 
@@ -5224,6 +5271,44 @@
     SKIP: ['var(--warn-bg, #fef3c7)', 'var(--warn-fg, #92400e)', '⏭ SKIP'],
     PARTIAL: ['var(--warn-border, #fde68a)', 'var(--warn-fg, #92400e)', '◐ PARTIAL']
   };
+
+  // A negative/diagnostic control is DESIGNED to fail: its FAIL is the desired
+  // behaviour. Mirrors discovery_engine.study.verdict.is_expected_fail (and
+  // lib/gate_rigor) — a test with expected_result: fail/failed, classification:
+  // diagnostic, or control: negative. (#2092)
+  function _isExpectedFail(test) {
+    if (!test || typeof test !== 'object') return false;
+    var er = String(test.expected_result || '').trim().toLowerCase();
+    if (er === 'fail' || er === 'failed') return true;
+    if (String(test.classification || '').trim().toLowerCase() === 'diagnostic') return true;
+    if (String(test.control || '').trim().toLowerCase() === 'negative') return true;
+    return false;
+  }
+
+  // The result pill for a test, control-aware. For a control, a FAIL reads amber
+  // "EXPECTED FAIL" (it behaved) and a PASS reads red "UNEXPECTED PASS" (it did
+  // not discriminate) — matching lib/behavior_test_card._result_pill, so the
+  // Tests tab never shows a behaving control as a plain red FAIL.
+  function _testResultPill(test, result) {
+    var res = String(result || '').toUpperCase();
+    if (_isExpectedFail(test)) {
+      if (res === 'FAIL') return ['var(--warn-bg, #fef3c7)', 'var(--warn-fg, #92400e)', '✓ EXPECTED FAIL'];
+      if (res === 'PASS') return ['var(--err-bg, #fee2e2)', 'var(--err-fg, #991b1b)', '✗ UNEXPECTED PASS'];
+      if (_TEST_RESULT_PILL[res]) return [_TEST_RESULT_PILL[res][0], _TEST_RESULT_PILL[res][1], 'EXPECTED FAIL · ' + res];
+    }
+    return _TEST_RESULT_PILL[res] || null;
+  }
+
+  // The result that counts toward pass/fail for a test, control-aware: a
+  // control's FAIL counts as PASS, its PASS counts as FAIL. (#2092)
+  function _effectiveResult(test, result) {
+    var res = String(result || '').toUpperCase();
+    if (_isExpectedFail(test)) {
+      if (res === 'FAIL') return 'PASS';
+      if (res === 'PASS') return 'FAIL';
+    }
+    return res;
+  }
 
   // Classification badge tint — mirrors the four-way border colour the
   // server template already uses for the <li> left border (primary/
@@ -5371,7 +5456,7 @@
     var vKey = (axis && axis.verdict) || 'ungraded';
     var vColor = (_RC_GL[vKey] || _RC_GL.ungraded)[0];
     var vLabel = _TEST_VERDICT_LABEL[vKey] || _TEST_VERDICT_LABEL.ungraded;
-    var resPill = outcome && _TEST_RESULT_PILL[outcome.result];
+    var resPill = outcome && _testResultPill(test, outcome.result);
 
     // 1. Header — name · classification badge · verdict chip · result pill.
     var header = '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'

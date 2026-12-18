@@ -4048,13 +4048,13 @@
     "outputs": "wires",
     "interval": 1.0
   },
-  "fields": "map[array[20|20,float]]",
+  "fields": "map[positive_array]",
   "diffusion": {
     "_type": "process",
     "address": "local:DiffusionAdvection",
     "config": "node",
-    "_inputs": "fields:map[array[20|20,float]]",
-    "_outputs": "fields:map[array[20|20,float]]",
+    "_inputs": "fields:map[positive_array]",
+    "_outputs": "fields:map[positive_array]",
     "inputs": "wires",
     "outputs": "wires",
     "interval": 1.0
@@ -4103,7 +4103,7 @@
     "_type": "step",
     "address": "local:RAMEmitter",
     "config": "node",
-    "_inputs": "global_time:node|fields:node|particles:node",
+    "_inputs": "global_time:node|particles:node|fields:node",
     "_outputs": "results:node",
     "inputs": "wires",
     "outputs": "wires",

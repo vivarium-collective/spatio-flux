@@ -1028,22 +1028,86 @@
     var p = _provenance() || {};
     var dir = (window.location.origin + window.location.pathname).replace(/[^/]*$/, "").replace(/\/$/, "");
     var cmd = "vivarium-workbench sync " + dir;
+    var lock = p.lockfile || "uv.lock";
+    var pin = (p.repo_slug || p.commit)
+      ? " (" + (p.repo_slug || "repo") + "@" + _short(p.commit || "") + ")" : "";
+
+    host.appendChild(_el("div", "viv-bs-grouplabel", "Open & run"));
+    host.appendChild(_el("div", "viv-bs-grouplead",
+      "This page is read-only. To change, run, or build on this workspace, recreate it on your "
+      + "own machine — the same repo at the same commit, pinned to the exact environment it was "
+      + "published with. You get the full, writable workbench, not this snapshot."));
+
+    // First-time prerequisite: the workbench CLI (a first-time visitor has nothing
+    // installed yet, so the sync command alone wasn't enough to act on).
+    var pre = _el("div", "viv-bs-runhint");
+    pre.appendChild(_el("span", "viv-bs-runhint-label", "First time?"));
+    pre.appendChild(document.createTextNode(" Install the workbench once (needs Python 3.11+):"));
+    pre.appendChild(_el("code", "viv-bs-runhint-code", "uv tool install vivarium-workbench"));
+    pre.appendChild(_el("span", "viv-bs-runhint-alt", "or: pipx install vivarium-workbench"));
+    host.appendChild(pre);
+
+    // The actual command, shown in full so the reader sees what they're about to run
+    // (not hidden behind the copy prompt).
+    var cmdView = _el("div", "viv-bs-runcmd");
+    cmdView.appendChild(_el("code", "viv-bs-runcmd-code", cmd));
+    host.appendChild(cmdView);
+
     var runBtn = _el("button", "viv-bs-action", "Copy command");
     runBtn.id = "viv-bs-sync-local";
-    runBtn.title = "Clone this exact repo@commit and verify " + (p.lockfile || "uv.lock") + " on your machine";
+    runBtn.title = "Clone this exact repo@commit and verify " + lock + " on your machine";
     runBtn.addEventListener("click", function () {
       window.prompt("Run this locally to sync your workbench to this published version:", cmd);
     });
-    var pin = (p.repo_slug || p.commit)
-      ? " (" + (p.repo_slug || "repo") + "@" + _short(p.commit || "") + ")" : "";
-    host.appendChild(_el("div", "viv-bs-grouplabel", "Open & run"));
-    host.appendChild(_el("div", "viv-bs-grouplead",
-      "Recreate this published version on your own machine."));
     var listEl = _el("div", "viv-act-list");
     listEl.appendChild(_actRow("Run on your computer",
-      "Copy a terminal command that syncs your local workbench to this exact published version"
-      + pin + ", pinned to its locked environment.", runBtn));
+      "Syncs a local workbench to this exact published version" + pin + " — clones the repo at "
+      + "this commit, restores its " + lock + " environment, and opens it, writable, in your browser.",
+      runBtn));
     host.appendChild(listEl);
+    host.appendChild(_el("div", "viv-bs-runnote",
+      "No backend is needed to read this snapshot — syncing is only for running or editing it yourself."));
+  }
+
+  // The URL of this repo's branch manifest (workbench/branches.json), derived from
+  // the bundle's own data base: strip a trailing /branch/<slug> so both the default
+  // (…/workbench) and a branch bundle (…/workbench/branch/<slug>) resolve to the
+  // same …/workbench/branches.json. Empty when there is no basePath to anchor on.
+  function _branchManifestUrl() {
+    var bp = (window.__DASH_CONFIG__ || {}).basePath || "";
+    if (!bp) return "";
+    var dataBase = (/^https?:\/\//.test(bp) ? bp : (window.location.origin + bp)).replace(/\/+$/, "");
+    // The manifest always lives at …/workbench/branches.json. Both a subpath main
+    // bundle (…/workbench) and a branch bundle (…/workbench/branch/<slug>) already
+    // sit under /workbench — keep the prefix through /workbench. A hub/domain main
+    // bundle is served at the site ROOT (no /workbench), so append it.
+    var m = dataBase.match(/^(.*\/workbench)(?:\/branch\/[^/]+)?$/);
+    var root = m ? m[1] : (dataBase + "/workbench");
+    return root + "/branches.json";
+  }
+
+  // The Branch switcher (snapshot): when the repo has ≥2 published branch bundles,
+  // offer a dropdown to jump between them (current branch selected). Fail-soft —
+  // no basePath, a missing/offline manifest, or <2 branches renders nothing.
+  function _renderBranchSwitcher(host) {
+    var url = _branchManifestUrl();
+    if (!url) return;
+    window.fetch(url).then(function (r) { return (r && r.ok) ? r.json() : null; }).then(function (m) {
+      var branches = (m && m.branches) || [];
+      if (branches.length < 2) return;
+      var cur = (_provenance() || {}).branch || "";
+      var byUrl = {};
+      branches.forEach(function (b) { byUrl[b.url] = b; });
+      var options = branches.map(function (b) { return b.url; }).filter(Boolean);
+      var curUrl = (branches.filter(function (b) { return b.branch === cur; })[0] || {}).url || "";
+      host.appendChild(_el("div", "viv-bs-grouplabel", "Branch"));
+      host.appendChild(_el("div", "viv-bs-grouplead",
+        "This workspace has several published branches — switch between them."));
+      var row = _selectRow("Published branch", "viv-bs-branch-switch", options, curUrl,
+        function (v) { if (v) window.location.assign(v); },
+        function (u) { var b = byUrl[u] || {}; return (b.branch || b.slug || "?") + (b.default ? " (default)" : ""); });
+      host.appendChild(row);
+    }).catch(function () { /* no manifest / offline → no switcher */ });
   }
 
   function _renderSnapshot() {
@@ -1053,6 +1117,7 @@
     host.appendChild(_el("h3", "viv-bs-title", "Working on"));
 
     _renderProvenance(host);
+    _renderBranchSwitcher(host);
     _renderRunLocal(host);
     // The "Other published workspaces" navigator + sibling list were removed:
     // the top-left workspace switcher already lists every published workspace, so

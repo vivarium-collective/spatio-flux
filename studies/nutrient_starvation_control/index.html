@@ -28,6 +28,9 @@
             style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="nutrient_starvation_control" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
+    <button type="button" id="study-ie-btn" class="btn-mini viva-ie-btn" data-ie-btn=""
+            title="Turn on edit mode, then click any field to change it">✎ Edit</button>
+    
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
       <button type="button" id="study-export-btn" class="btn-mini" aria-haspopup="true" aria-expanded="false" title="Shortcuts — open in the browser or download (report, notebook, figures)">Shortcuts ▾</button>
       <div id="study-export-menu" role="menu" style="display:none;position:absolute;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.14);z-index:70;min-width:190px;padding:4px">
@@ -999,7 +1002,10 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
   <div class="sim-subpanel active" data-subpanel="runs" id="sim-subpanel-runs">
 
 
-<div id="sim-run-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px 0">
+
+
+
+<div id="sim-run-actions" data-composite="spatio_flux.composites.metabolism.ecoli_core_dfba" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px 0">
   <button type="button" id="study-run-current-spec" class="action-btn" title="Run this study's CURRENT baseline spec (POST /api/study-run-baseline) as a brand-new run">▶ Run current spec</button>
   
   
@@ -1350,7 +1356,7 @@ pass_if: {"op": "flat", "tolerance": 0.02}</pre>
     
     <p class="muted small verdict-frozen-indicator" style="margin:0 0 8px 0"
        title="Content digest (sha256, sorted-key canonical JSON) of the frozen verdict payload — a locked record, not a live recompute.">
-      <span class="frozen-glyph">🔒</span> frozen 2026-12-13 23:21 UTC ·
+      <span class="frozen-glyph">🔒</span> frozen 2026-12-18 04:11 UTC ·
       <code style="font-family:ui-monospace,monospace">54d7e42774</code>
     </p>
     
@@ -1591,7 +1597,7 @@ pass_if: {"op": "flat", "tolerance": 0.02}</pre>
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", inputsDownloadBase: "https://github.com/vivarium-collective/spatio-flux/raw/main", provenance: {"repo_slug": "vivarium-collective/spatio-flux", "repo_url": "https://github.com/vivarium-collective/spatio-flux", "commit": "cd3764c0b0ce17d1f7bf6af004f48eb0fd69dddb", "commit_url": "https://github.com/vivarium-collective/spatio-flux/commit/cd3764c0b0ce17d1f7bf6af004f48eb0fd69dddb", "branch": "main", "lockfile": "uv.lock@e8916379c339", "generated_at": "2026-12-13 23:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", inputsDownloadBase: "https://github.com/vivarium-collective/spatio-flux/raw/main", provenance: {"repo_slug": "vivarium-collective/spatio-flux", "repo_url": "https://github.com/vivarium-collective/spatio-flux", "commit": "504402cc39a35e5021b2d88ba6e7c774a066f6f6", "commit_url": "https://github.com/vivarium-collective/spatio-flux/commit/504402cc39a35e5021b2d88ba6e7c774a066f6f6", "branch": "main", "lockfile": "uv.lock@e8916379c339", "generated_at": "2026-12-18 04:12 UTC"} };</script>
 <script src="/assets/data-source.js"></script>
 <script src="/assets/backend-features.js"></script>
 <script src="/assets/rerun-link.js"></script>
@@ -1734,6 +1740,7 @@ window._seedFollowupProposal = _seedFollowupProposal;
 <script src="/assets/study-detail.js"></script>
 <script src="/assets/study-feedback.js"></script>
 <script src="/assets/inline-edit.js"></script>
+<script src="/assets/capability-dock.js"></script>
 <script>
 // Re-assert the refresh-aware seed handlers AFTER study-detail.js (which
 // defines its own navigate-away _seedFollowupStudy). The embedded

@@ -7067,7 +7067,13 @@
       var r = _marketRepoNorm(raw);
       if (!r) return null;
       return byRepo[r] || (byRepo[r] = {
-        repo: r, isWorkspace: (r === wsName), installed: true, url: '', desc: '',
+        // Default to NOT installed ("Available"): a repo is only "Imported" once
+        // the authoritative install state (from /api/marketplace → build_catalog,
+        // which annotates each ecosystem module with THIS workspace's install
+        // state) marks it installed below. Repos that surface only via the
+        // ecosystem index (artifacts from other repos, no per-workspace install
+        // state) must NOT be mislabelled Imported — they are Available.
+        repo: r, isWorkspace: (r === wsName), installed: false, url: '', desc: '',
         installName: '', process: 0, composite: 0, study: 0, investigation: 0, total: 0, use: 0,
         composites: [], _fromArtifacts: false, _cat: null
       });
@@ -7078,7 +7084,11 @@
       var b = get(m.name || m.package); if (!b) return;
       if (m.source && !b.url) b.url = String(m.source).replace(/\.git$/, '');
       if (m.description && !b.desc) b.desc = m.description;
-      if (m.installed === false) b.installed = false;
+      // The catalog carries the authoritative per-workspace install state. Mark
+      // the repo Imported when any of its modules is installed here; otherwise it
+      // stays Available (the get() default). A repo absent from the catalog
+      // (ecosystem-index-only) never reaches here and stays Available.
+      if (m.installed === true) b.installed = true;
       if (!b.installName) b.installName = m.name || m.package || '';
       // viva-* UI label (catalog carries it; name/installName stay pbg-* so
       // install/uninstall resolution is unchanged). Workspace pkg has none.
@@ -10871,49 +10881,17 @@
       _applyInvOverviewState();
     }
     if (typeof _openInvestigationDetail === 'function') _openInvestigationDetail(name);
-    _renderStudyCompletenessBanner(name, mountEl);
   }
   window._renderInvestigationDetailInto = _renderInvestigationDetailInto;
 
-  // Study-completeness gate banner (published read-only bundle only). publish.py
-  // bakes api/study-completeness/<inv>.json listing studies that LOOK done but are
-  // inconsistent (claims done with no runs; completed but verdict pending; declares
-  // a composite that doesn't resolve). A loud, non-blocking strip at the top of the
-  // investigation page so a reviewer doesn't read it as complete. Removed when the
-  // investigation is clean or in live mode (DataSource returns null).
-  function _renderStudyCompletenessBanner(name, mountEl) {
-    var host = mountEl || document.getElementById('ws-context') || document.body;
-    var existing = document.getElementById('inv-completeness-banner');
-    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
-    if (!(window.DataSource && window.DataSource.loadStudyCompleteness)) return;
-    window.DataSource.loadStudyCompleteness(name).then(function (d) {
-      if (window._currentIset && window._currentIset !== name) return;  // stale
-      var items = (d && d.findings) || [];
-      if (!items.length) return;
-      // One line per flagged study (deduped), with the plain-English reason.
-      var _label = {
-        status_claims_done_no_runs_recorded: 'claims done but records no runs',
-        completed_but_verdict_pending: 'marked complete but its verdict is still pending',
-        declared_composite_unresolved: 'declares a model composite that does not resolve'
-      };
-      var rows = items.map(function (f) {
-        return '<li><strong>' + _esc(f.study || '?') + '</strong> — ' +
-          _esc(_label[f.check] || f.check || 'incomplete') + '</li>';
-      }).join('');
-      var banner = document.createElement('div');
-      banner.id = 'inv-completeness-banner';
-      banner.setAttribute('role', 'status');
-      banner.style.cssText = 'margin:0 0 10px;padding:9px 12px;border:1px solid #f59e0b;' +
-        'border-left-width:4px;border-radius:6px;background:#fffbeb;color:#92400e;' +
-        'font-size:0.9em;line-height:1.4';
-      banner.innerHTML =
-        '<div style="font-weight:700;margin-bottom:3px">⚠ ' + items.length +
-          ' stud' + (items.length === 1 ? 'y looks' : 'ies look') + ' done but need attention</div>' +
-        '<ul style="margin:2px 0 0;padding-left:18px">' + rows + '</ul>';
-      host.insertBefore(banner, host.firstChild);
-    }).catch(function () { /* best-effort; no banner on failure */ });
-  }
-  window._renderStudyCompletenessBanner = _renderStudyCompletenessBanner;
+  // NOTE: the old study-completeness banner (a loud strip at the top of the
+  // investigation page, snapshot-only) was removed — it duplicated the
+  // "Needs attention" tab and over-reported in the published bundle (it flagged
+  // "no runs" because runs.db is not bundled, and "composite does not resolve"
+  // without consulting the frozen registry). The Needs attention tab
+  // (lib/needs_attention.scan_investigation) is now the single surface, and its
+  // composite-resolution check reads the frozen registry, so it is accurate.
+  // study_completeness is still used by the publish --strict gate + CI.
 
   // Report / Notebook actions in the workspace header (#ws-actions), moved off
   // the detail-view header (hidden by _renderInvestigationDetailInto).
@@ -10968,6 +10946,12 @@
         '</div>' +
       '</span> ';
     actions.innerHTML =
+      // Edit toggle in the header (inline-edit.js, via a capture-phase listener),
+      // gating edit mode for the investigation brief — replaces the old always-on
+      // per-field pencils. (Feedback stays the global bottom-right pill.)
+      (isSnapshot ? '' :
+      '<button type="button" class="btn-mini viva-ie-btn" data-ie-btn="" ' +
+        'title="Turn on edit mode, then click any field to change it">✎ Edit</button> ') +
       _exportDd +
       (isSnapshot ? '' :
       ' <button class="btn-mini" onclick="_rerunInvestigation()" ' +
@@ -13503,7 +13487,7 @@
     var panel = document.getElementById('investigation-run-progress');
     if (btn) { btn.disabled = true; btn.textContent = '… queuing'; }
     if (panel) { panel.style.display = ''; panel.innerHTML = '<div class="inv-run-progress-banner">Queuing run-unblocked job…</div>'; }
-    apiFetch('POST', '/api/investigation-run-unblocked', {investigation: name}).then(function(r) {
+    apiFetch('POST', '/api/investigation-run-unblocked', (window._vivWithRunTarget || function (b) { return b; })({investigation: name})).then(function(r) {
       return r.json().then(function(j) { return {ok: r.ok, body: j, status: r.status}; });
     }).then(function(res) {
       if (!res.ok) {
@@ -16658,13 +16642,21 @@
       _notify('Figures download failed: ' + e, { danger: true });
     });
   };
+  // A study launch states where the run-target chip (composite-card.js) says runs go, when this page drew one: the
+  // server refuses it if they no longer go there (lib/study_runs._refuse_another_target).
+  function _vivWithRunTarget(body) {
+    var t = typeof window._expectedRunTarget === 'function' ? window._expectedRunTarget() : null;
+    if (t) body.run_target = t;
+    return body;
+  }
+  window._vivWithRunTarget = _vivWithRunTarget;
   // ▶ run — launch a study's CURRENT baseline spec as a new run (live only).
   window._vivRunStudyFromRow = function (ev, slug) {
     if (ev) ev.stopPropagation();
     if ((window.__DASH_CONFIG__ || {}).mode === 'snapshot') return;
     _confirmGate("Run this study's current baseline spec as a new run?").then(function (_ok) {
       if (!_ok) return;
-      apiFetch('POST', '/api/study-run-baseline', {study: slug}).then(function (r) { return r.json(); }).then(function (j) {
+      apiFetch('POST', '/api/study-run-baseline', _vivWithRunTarget({study: slug})).then(function (r) { return r.json(); }).then(function (j) {
         var id = j && (j.run_id || j.simulation_id);
         var msg = id ? ('Run launched — ' + id) : ('Run: ' + ((j && j.error) || 'done'));
         if (typeof _showToast === 'function') _showToast(msg); else alert(msg);
@@ -20381,7 +20373,7 @@
     var detail = document.getElementById('investigation-detail');
     var btn = detail.querySelector('button.action-btn');
     if (btn) { btn.disabled = true; btn.textContent = 'Running…'; }
-    apiFetch('POST', '/api/investigation-run', {name: name}).then(function(r) { return r.json().then(function(j) { return [r.ok, j, r.status]; }); })
+    apiFetch('POST', '/api/investigation-run', (window._vivWithRunTarget || function (b) { return b; })({name: name})).then(function(r) { return r.json().then(function(j) { return [r.ok, j, r.status]; }); })
       .then(function(parts) {
         var ok = parts[0], j = parts[1], code = parts[2];
         // §A5: a v3 investigation is now delegated server-side to the SAME
