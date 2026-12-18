@@ -81,7 +81,7 @@ Each generator declares only the subset of parameters it actually uses; see the
 list and types. Build a doc with overrides via:
 
 ```python
-from pbg_superpowers.composite_generator import build_generator
+from viva_superpowers.composite_generator import build_generator
 from spatio_flux.composites import REGISTRY
 
 entry = next(e for e in REGISTRY.values() if e.name == "diffusion_process")

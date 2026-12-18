@@ -79,7 +79,7 @@ def test_every_baseline_composite_resolves():
     # registry is keyed by the dotted id `<module>.<name>`. A ref absent from
     # the registry is the dashboard's "composite not found" banner.
     import spatio_flux.composites  # noqa: F401  (fire @composite_generator)
-    from pbg_superpowers.composite_generator import _REGISTRY
+    from viva_superpowers.composite_generator import _REGISTRY
     known = set(_REGISTRY.keys())
     for slug, spec in _load_studies().items():
         # Canonical v4 studies keep the model under conditions.baseline (a dict,

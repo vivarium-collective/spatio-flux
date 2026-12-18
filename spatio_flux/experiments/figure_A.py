@@ -24,7 +24,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 
-from pbg_superpowers.composite_generator import build_generator, _REGISTRY
+from viva_superpowers.composite_generator import build_generator, _REGISTRY
 
 from spatio_flux.experiments.scenarios import (
     SIMULATIONS,

@@ -14,7 +14,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
 
-from pbg_superpowers.composite_generator import build_generator, _REGISTRY
+from viva_superpowers.composite_generator import build_generator, _REGISTRY
 
 from spatio_flux.experiments.scenarios import (
     SIMULATIONS,

@@ -23,7 +23,7 @@ import sys
 import yaml
 
 from spatio_flux.core import build_core
-from pbg_superpowers.composite_generator import build_generator, _REGISTRY
+from viva_superpowers.composite_generator import build_generator, _REGISTRY
 from spatio_flux.library.tools import run_composite_document
 from spatio_flux.runners.run_store import write_run_zarr
 
