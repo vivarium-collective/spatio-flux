@@ -1,5 +1,4 @@
 
-import numpy as np
 # from spatio_flux import SpatioFluxVivarium
 # from spatio_flux.processes import get_kinetic_particle_composition
 

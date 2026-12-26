@@ -22,7 +22,6 @@ from __future__ import annotations
 import os
 import time
 import base64
-import shutil
 from pathlib import Path
 
 import numpy as np

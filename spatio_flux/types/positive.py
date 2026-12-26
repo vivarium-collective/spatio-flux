@@ -10,7 +10,7 @@ from dataclasses import dataclass, replace, field
 
 import numpy as np
 
-from bigraph_schema.schema import Array, Float, Number, Tuple
+from bigraph_schema.schema import Array, Float, Tuple
 from bigraph_schema.methods import apply, render, resolve
 
 

@@ -1,5 +1,5 @@
-from dataclasses import dataclass, is_dataclass, field
-from bigraph_schema.schema import Node, Integer, Float
+from dataclasses import dataclass, field
+from bigraph_schema.schema import Node, Float
 from bigraph_schema.methods import apply
 
 

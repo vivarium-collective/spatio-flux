@@ -744,10 +744,6 @@ def plot_particles(
     display(HTML(f'<img src="{data_url}" alt="Particle Diffusion" style="max-width:100%;"/>'))
 
 
-import os
-import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.patches import Circle
 import colorsys
 
 def _color_by_id(particle_id):
@@ -809,7 +805,6 @@ def plot_particle_traces(
     - Adds a legend on the right with the first `legend_n` particle ids and their color
     - Connects time points for each particle with a light line of the same base color
     """
-    env_size = ((0, bounds[0]), (0, bounds[1]))
     n_frames = len(history)
     if n_frames == 0:
         raise ValueError("history is empty")

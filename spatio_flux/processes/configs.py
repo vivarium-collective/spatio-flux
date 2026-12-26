@@ -151,7 +151,6 @@ def get_spatial_dFBA_process(
 # Spatial DFBA
 # ============
 
-import numpy as np
 
 def get_fields(
     n_bins,

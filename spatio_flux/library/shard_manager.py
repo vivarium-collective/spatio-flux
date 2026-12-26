@@ -390,7 +390,6 @@ class ShardManager:
         self._pool = get_or_create_pool(actor_cls, pool_config, self._n_shards)
         was_warmed = self._pool.stats()["warmed"]
         self._pool.warm()
-        t_warm = _time.monotonic() - t0
 
         # Acquire actors via Session — but skip Session's batched
         # reconfigure since we need PER-actor cell_keys, not one
