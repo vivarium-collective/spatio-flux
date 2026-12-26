@@ -350,7 +350,7 @@ def _band_hook(test, reader, ws_root):
 
 
 def _mass_conserved_hook(test, reader, ws_root):
-    m, pi = test.get("measure") or {}, test.get("pass_if") or {}
+    pi = test.get("pass_if") or {}
     tol = float(pi.get("tolerance", 1e-6) or 1e-6)
     ds, field, err = _open_series(test, ws_root)
     if err:
@@ -454,7 +454,7 @@ def _msd_linear_hook(test, reader, ws_root):
 
 
 def _flat_hook(test, reader, ws_root):
-    m, pi = test.get("measure") or {}, test.get("pass_if") or {}
+    pi = test.get("pass_if") or {}
     tol = float(pi.get("tolerance", 0.01) or 0.01)  # absolute amplitude tolerance
     ds, field, err = _open_series(test, ws_root)
     if err:
@@ -512,7 +512,7 @@ def _centroid_shift_hook(test, reader, ws_root):
 
 
 def _spread_grows_hook(test, reader, ws_root):
-    m, pi = test.get("measure") or {}, test.get("pass_if") or {}
+    pi = test.get("pass_if") or {}
     tol = float(pi.get("tolerance", 0.0) or 0.0)
     ds, field, err = _open_series(test, ws_root)
     if err:
@@ -620,7 +620,6 @@ def _demixing_index_hook(test, reader, ws_root):
 
 
 def _threshold_transition_hook(test, reader, ws_root):
-    m = test.get("measure") or {}
     ds, field, err = _open_series(test, ws_root)
     if err:
         return err

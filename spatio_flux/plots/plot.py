@@ -29,11 +29,6 @@ if not hasattr(cm, "get_cmap"):
     cm.get_cmap = _compat_get_cmap
 
 
-def _evenly_spaced_indices(n_items, n_pick):
-    """Choose n_pick indices spread across [0, n_items-1]."""
-    n_pick = max(1, min(n_pick, n_items))
-    return [int(round(k*(n_items-1)/(n_pick-1))) for k in range(n_pick)] if n_pick > 1 else [0]
-
 def _global_minmax_per_field(sorted_results, field_names):
     """Compute global vmin/vmax per field across all time points."""
     mm = {}
@@ -719,7 +714,6 @@ def plot_particles(
             plt.savefig(buf, format='png', dpi=120)
         except:
             continue
-            # import ipdb; ipdb.set_trace()
         buf.seek(0)
         images.append(imageio.imread(buf))
         buf.close()
@@ -734,7 +728,6 @@ def plot_particles(
         filepath = filename
 
     # Create and save the GIF with loop=0 for infinite loop
-    # print(f'saving {filepath}')
     imageio.mimsave(filepath, images, fps=fps, loop=0)
 
     # Optionally display the GIF in a Jupyter notebook
@@ -744,10 +737,6 @@ def plot_particles(
     display(HTML(f'<img src="{data_url}" alt="Particle Diffusion" style="max-width:100%;"/>'))
 
 
-import os
-import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.patches import Circle
 import colorsys
 
 def _color_by_id(particle_id):
@@ -809,7 +798,6 @@ def plot_particle_traces(
     - Adds a legend on the right with the first `legend_n` particle ids and their color
     - Connects time points for each particle with a light line of the same base color
     """
-    env_size = ((0, bounds[0]), (0, bounds[1]))
     n_frames = len(history)
     if n_frames == 0:
         raise ValueError("history is empty")
@@ -1740,11 +1728,6 @@ def fields_and_agents_to_gif(
       - Colors for submass labels are consistent across frames (within this GIF),
         or can be enforced by passing submass_color_map.
     """
-
-    # ---------- your existing helper expected ----------
-    # field_for_imshow should exist in your module; keep behavior consistent.
-    # If not, uncomment a simple default:
-    # def field_for_imshow(a): return np.asarray(a)
 
     # Cap total frames so the GIF stays embeddable in the HTML
     # report. Caller's explicit skip_frames wins; otherwise pick a

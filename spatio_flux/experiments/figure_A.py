@@ -16,10 +16,8 @@ from __future__ import annotations
 import os
 import time
 import argparse
-import string
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Optional
 
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg

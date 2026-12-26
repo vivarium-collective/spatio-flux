@@ -19,8 +19,6 @@ Notes on yield:
 - This does not enforce mass/element conservation; it’s a simple knob for biomass yield.
 """
 
-import numpy as np
-from pandas._libs import interval
 from process_bigraph import Process
 from spatio_flux.library.tools import build_path
 

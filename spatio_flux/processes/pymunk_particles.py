@@ -5,7 +5,6 @@ import numpy as np
 import pymunk
 
 from process_bigraph import Composite, gather_emitter_results, Process
-from process_bigraph.emitter import emitter_from_wires
 from viva_munk.processes.multibody import PymunkProcess
 from spatio_flux.plots.multibody_plots import pymunk_simulation_to_gif
 from spatio_flux.library.tools import get_standard_emitter

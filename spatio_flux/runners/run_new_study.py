@@ -16,7 +16,6 @@ Unlike ``run_study.py`` this does not replay the legacy FLUSH_SPEC recipes — t
 new studies declare their own quantitative observables, evaluated by
 ``spatio_flux.evaluators`` against the zarr.
 """
-import json
 import os
 import sys
 
