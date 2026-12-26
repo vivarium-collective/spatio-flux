@@ -70,15 +70,23 @@
     }
   } catch (e) { /* private mode — defaults apply without persistence */ }
 
-  // User-facing recovery: clear ALL remembered panel state (open / dock side /
-  // size / lane geometry) and reload, returning every docked panel to its default
-  // layout. For escaping a wedged or confusing arrangement (e.g. an empty panel or
-  // leftover space). Wired to the "Reset panel layout" button in Settings. The
-  // viv.panels.reset.* flags are kept so the one-time migrations don't re-run.
+  // User-facing recovery: clear remembered LAYOUT state (panel open / dock side /
+  // size / lane geometry, perspective view-sets, center tabs, rail customization)
+  // and reload, returning every window, dock and perspective to its shipped default
+  // layout — e.g. Registry docked left in the Process perspective. Wired to the
+  // "Reset to default layout" button in Settings; also the clean recovery from the
+  // stale-state drift the one-time schema reset patches.
+  //
+  // It is a LAYOUT reset, not a factory wipe: the user's theme and registry search
+  // survive (KEEP). The viv.panels.reset.* flags are kept so one-time migrations
+  // don't re-run.
   global._vivResetPanels = function () {
     try {
+      var KEEP = { 'viv.theme': 1, 'viv.registry.query': 1 };
       Object.keys(localStorage).forEach(function (k) {
-        if (k.indexOf('viv.') === 0 && k.indexOf('viv.panels.reset.') !== 0) localStorage.removeItem(k);
+        if (k.indexOf('viv.') === 0 && k.indexOf('viv.panels.reset.') !== 0 && !KEEP[k]) {
+          localStorage.removeItem(k);
+        }
       });
     } catch (e) { /* private mode — nothing persisted to clear */ }
     location.reload();
@@ -117,6 +125,11 @@
   // same side (iTerm-style) a drag must see its siblings and a shared order. Each
   // make() registers its instance; order persists in localStorage per side.
   var REGISTRY = [];
+  // Every place a panel can be docked: the four edges PLUS the center (the main window
+  // as a dock zone). The lane/tab-group persistence is generic over the side name, so
+  // 'center' reuses sideLanes/replaceSide/removeFromSide unchanged; only its container
+  // placement and sizing are special-cased (ensureStack, no edge grip, no size clamp).
+  var ALL_SIDES = ['left', 'right', 'top', 'bottom', 'center'];
   function loadOrder() { try { return JSON.parse(localStorage.getItem('viv.dock.order') || '{}') || {}; } catch (e) { return {}; } }
   function saveOrder(o) { try { localStorage.setItem('viv.dock.order', JSON.stringify(o)); } catch (e) { /* private mode */ } }
   // Per-side layout is a list of LANES. On a left/right side a lane is a COLUMN and
@@ -196,7 +209,7 @@
   }
   function mergeIntoTab(side, dragKey, relKey) {
     if (dragKey === relKey || laneOf(side, relKey) < 0) return;
-    ['left', 'right', 'top', 'bottom'].forEach(function (s) { removeFromSide(s, dragKey); });
+    ALL_SIDES.forEach(function (s) { removeFromSide(s, dragKey); });
     var ls = sideLanes(side);
     for (var i = 0; i < ls.length; i++) for (var j = 0; j < ls[i].length; j++) {
       var it = ls[i][j];
@@ -212,11 +225,19 @@
   }
   function ensureInOrder(side, key) {
     if (laneOf(side, key) >= 0) return;
-    var ls = sideLanes(side); if (!ls.length) ls.push([]);
+    var ls = sideLanes(side);
+    if (side === 'center') {
+      // Center panels are TABS, never a vertical split: fold every center panel into a
+      // single tab group (the main window shows one at a time), the new one active.
+      var keys = (ls[0] ? laneKeys(ls[0]) : []).concat([key]);
+      setSideLanes(side, keys.length > 1 ? [[{ t: keys, active: key }]] : [[key]]);
+      return;
+    }
+    if (!ls.length) ls.push([]);
     ls[ls.length - 1].push(key); setSideLanes(side, ls);          // append to the last lane
   }
   function dropFromAllSides(key, exceptSide) {
-    ['left', 'right', 'top', 'bottom'].forEach(function (s) { if (s !== exceptSide) removeFromSide(s, key); });
+    ALL_SIDES.forEach(function (s) { if (s !== exceptSide) removeFromSide(s, key); });
     // Same-side edge drop of a GROUPED member: pull it out of its group (ungrouped keeps its slot).
     if (exceptSide && groupOf(exceptSide, key)) removeFromSide(exceptSide, key);
   }
@@ -326,13 +347,46 @@
     var v = parseFloat(isVertSide(side) ? s.style.height : s.style.width);
     return v > 0 ? v : 0;
   }
+  // The size a side's stack ACTUALLY RENDERS at — the rendered box, not just the
+  // inline style. A dock placed/restored without an explicit px width reads 0 from
+  // appliedSize yet still squeezes the main surface via its content width; measuring
+  // the real box lets enforceMainFloor shrink it. Falls back to the inline size when
+  // the element can't be measured (e.g. the faked DOM in unit tests).
+  function measuredSize(side) {
+    if (!sideHasOpen(side)) return 0;
+    var s = STACKS[side]; if (!s) return 0;
+    var r = s.getBoundingClientRect ? s.getBoundingClientRect() : null;
+    var v = r ? (isVertSide(side) ? r.height : r.width) : 0;
+    return v > 0 ? v : appliedSize(side);
+  }
   function otherSide(side) {
     return side === 'left' ? 'right' : side === 'right' ? 'left' : side === 'top' ? 'bottom' : 'top';
+  }
+  // Horizontal space the left dock + main + right dock actually SHARE: the layout row
+  // minus its other children (the nav rail, parked panels, …). Using window width here
+  // would ignore the ~190px rail and let main overflow to zero.
+  function layoutAvailWidth() {
+    var L = layoutEl(), M = mainElGet();
+    if (!L) return innerWidth || 0;
+    var total = L.clientWidth || innerWidth || 0;
+    var kids = L.children || [];
+    for (var i = 0; i < kids.length; i++) {
+      var c = kids[i];
+      if (c === M || c === STACKS.left || c === STACKS.right) continue;
+      var r = (c && c.getBoundingClientRect) ? (c.getBoundingClientRect().width || 0) : 0;
+      total -= r;
+    }
+    return Math.max(0, total);
+  }
+  // Vertical space top + main + bottom share — the top/bottom bands live inside main.
+  function layoutAvailHeight() {
+    var M = mainElGet();
+    return (M && M.clientHeight) ? M.clientHeight : (innerHeight || 0);
   }
   // The most a side may take while the opposite side + the main floor still fit —
   // used to RESIST a resize drag at the point main would start to disappear.
   function maxSideSize(side) {
-    var total = isVertSide(side) ? (innerHeight || 0) : (innerWidth || 0);
+    var total = isVertSide(side) ? layoutAvailHeight() : layoutAvailWidth();
     var floorMin = isVertSide(side) ? MAIN_MIN_V : MAIN_MIN;
     return Math.max(0, total - appliedSize(otherSide(side)) - floorMin);
   }
@@ -340,10 +394,9 @@
   // Re-expand the main view: shrink the open side docks (proportionally) so the
   // surface gets ~half the window back, and persist so the change sticks.
   function expandMain() {
-    var vw = innerWidth || 0;
     var lw = appliedSize('left'), rw = appliedSize('right');
     var sum = lw + rw; if (sum <= 0) return;
-    var budget = Math.max(0, Math.floor(vw * 0.5));
+    var budget = Math.max(0, Math.floor(layoutAvailWidth() * 0.5));   // leave main ~half the shared space
     if (sum <= budget) return;
     var k = budget / sum;
     if (lw > 0 && STACKS.left) { var nl = Math.floor(lw * k); STACKS.left.style.width = nl + 'px'; lsSet(stackSizeKey('left'), String(nl)); }
@@ -355,7 +408,7 @@
     var M = mainElGet(); if (!M) return null;
     if (_mainBar && _mainBar.isConnected) return _mainBar;
     var b = document.createElement('div');
-    b.className = 'viv-main-bar'; b.hidden = true;
+    b.className = 'viv-main-bar'; b.hidden = true; b.style.display = 'none';
     b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
     b.setAttribute('aria-label', 'Expand the main view');
     b.title = 'Expand the main view';
@@ -366,10 +419,18 @@
     _mainBar = b;
     return b;
   }
-  function updateMainBar(mainW) {
+  function updateMainBar(mainW, availW) {
     var b = mainBarEl(); if (!b) return;
-    var collapsed = mainW > 0 && mainW <= MAIN_COLLAPSE_AT;
+    // Show the expand bar whenever the main surface is at/under the collapse
+    // threshold — INCLUDING when it is squeezed to exactly 0 (the worst case, which
+    // the old `mainW > 0` guard wrongly suppressed). Guard instead on a MEASURED
+    // layout (availW > 0): during init / while the shell is hidden the layout is
+    // 0-wide and mainW computes to 0, which is not a real collapse.
+    var collapsed = (availW > 0) && mainW <= MAIN_COLLAPSE_AT;
     b.hidden = !collapsed;
+    // Drive display inline too: a stylesheet `.viv-main-bar{display:flex}` (author rule)
+    // beats the UA [hidden] rule, so relying on `hidden` alone left the bar always on.
+    b.style.display = collapsed ? 'flex' : 'none';
     var M = mainElGet(); if (M && M.classList) M.classList.toggle('viv-main-collapsed', collapsed);
   }
 
@@ -378,22 +439,32 @@
   function enforceMainFloor() {
     if (inPopoutOrMobile()) return;   // mobile docks are full-screen sheets, not sized stacks
     var M = mainElGet(); if (!M) return;
-    var vw = innerWidth || 0, vh = innerHeight || 0;
-    var lw = appliedSize('left'), rw = appliedSize('right');
-    var hf = fitDocks(lw, rw, vw, MAIN_MIN);
+    var availW = layoutAvailWidth();
+    var lw = measuredSize('left'), rw = measuredSize('right');
+    var hf = fitDocks(lw, rw, availW, MAIN_MIN);
     if (STACKS.left && lw > 0 && hf.a !== lw) STACKS.left.style.width = hf.a + 'px';
     if (STACKS.right && rw > 0 && hf.b !== rw) STACKS.right.style.width = hf.b + 'px';
-    var tw = appliedSize('top'), bw = appliedSize('bottom');
-    var vf = fitDocks(tw, bw, vh, MAIN_MIN_V);
+    var availH = layoutAvailHeight();
+    var tw = measuredSize('top'), bw = measuredSize('bottom');
+    var vf = fitDocks(tw, bw, availH, MAIN_MIN_V);
     if (STACKS.top && tw > 0 && vf.a !== tw) STACKS.top.style.height = vf.a + 'px';
     if (STACKS.bottom && bw > 0 && vf.b !== bw) STACKS.bottom.style.height = vf.b + 'px';
-    updateMainBar(vw - hf.a - hf.b);
+    updateMainBar(availW - hf.a - hf.b, availW);
   }
 
   function ensureStack(side) {
     var s = STACKS[side];
     if (!s || !s.isConnected) {
       if (!s) { s = document.createElement('div'); s.className = 'vp-stack vp-stack-' + side; s.dataset.side = side; STACKS[side] = s; }
+    }
+    // The center stack fills the main content box (over the pages) and is NOT edge-sized:
+    // it lives inside #viv-content so it sits between the top/bottom bands automatically,
+    // and shows only when it holds panels (replaceSide toggles s.hidden).
+    if (side === 'center') {
+      var host = (document.getElementById && document.getElementById('viv-content')) ||
+        (document.querySelector && document.querySelector('.viv-main'));
+      if (host && host.appendChild) { if (host.style) host.style.position = host.style.position || 'relative'; if (s.parentNode !== host) host.appendChild(s); }
+      return s;
     }
     var L = layoutEl(), M = mainElGet();
     if (!L || !M) return s;
@@ -525,7 +596,9 @@
       // they hide it and rebalance via the lane sizer instead. Lanes flow in DOM
       // order (row/column, not reversed): main-facing is lane 0 for right/bottom
       // (main is to the left/above), the last lane for left/top.
-      var mainFacing = (side === 'right' || side === 'bottom') ? (li === 0) : (li === lanes.length - 1);
+      // The center fills the main box and resizes nothing, so no lane there is "main-facing"
+      // (an edge grip would try to drag a side width that does not exist).
+      var mainFacing = side !== 'center' && ((side === 'right' || side === 'bottom') ? (li === 0) : (li === lanes.length - 1));
       if (li > 0) {
         var lz = document.createElement('div');
         lz.className = 'vp-lane-sizer'; lz.dataset.side = side;
@@ -536,7 +609,7 @@
     });
     s.hidden = !lanes.length;
   }
-  function replaceAllSides() { ['left', 'right', 'top', 'bottom'].forEach(replaceSide); }
+  function replaceAllSides() { ALL_SIDES.forEach(replaceSide); }
 
   // Persist the live flex-grow of each open panel on `side` (after a split drag).
   function persistGrows(side) {
@@ -651,6 +724,9 @@
     // A panel may restrict which edges it docks to (opts.docks). The investigation
     // graph forbids 'top' so it can never push the investigation header off-screen.
     var ALLOWED = (opts.docks && opts.docks.length) ? opts.docks.filter(C.validDock) : C.DOCKS.slice();
+    // opts.centerDock lets this panel dock into the main window (the center zone). It is
+    // never a DEFAULT edge, so it is added only to the allow-list, not to `def` below.
+    if (opts.centerDock && ALLOWED.indexOf('center') < 0) ALLOWED.push('center');
     function isAllowed(z) { return C.validDock(z) && ALLOWED.indexOf(z) >= 0; }
     var def = isAllowed(opts.defaultDock) ? opts.defaultDock : (isAllowed('right') ? 'right' : ALLOWED[0]);
     var dock = isAllowed(lsGet(K.dock, def)) ? lsGet(K.dock, def) : def;
@@ -734,6 +810,12 @@
       if (persist) lsSet(K.dock, zone);
       dropFromAllSides(key, zone);           // moving sides → drop stale order entries
       if (isOpen()) { place(zone); syncVars(); }
+      // Docking INTO the center is an explicit user intent to show this panel in the main
+      // window: announce it so the unified center strip makes it the active tab. (Generic
+      // layout events can't be used for that — reconcile/restore also fire them.)
+      if (zone === 'center' && global.dispatchEvent) {
+        try { global.dispatchEvent(new CustomEvent('viv:center-dock', { detail: { key: key } })); } catch (e) { /* older DOM */ }
+      }
       if (opts.onDock) opts.onDock(zone);
     }
     // Insert this panel INTO relKey's lane, before/after relKey (stack in the same
@@ -841,20 +923,38 @@
     // ── drag-to-dock (ghost chip + edge drop zones), like PyCharm tool windows ──
     function initDrag(handle) {
       var THRESH = 6;
-      handle.addEventListener('pointerdown', function (ev) {
-        if (ev.button !== undefined && ev.button !== 0) return;
-        // Don't start a dock drag from an interactive control living in the drag
-        // handle — most importantly the zoom/detail/width SLIDERS in the graph
-        // toolbar (dragging one must change zoom, not re-dock the panel). Buttons,
-        // links, inputs, selects, textareas, labels and editable regions all keep
-        // their own interactions.
-        // A tab chip IS a button and is itself the handle; only its nested ×/↗ ([data-tab-act]) are excluded.
-        var _ic = ev.target.closest && ev.target.closest(
-            'button, a[href], input, select, textarea, label, [role="slider"], [contenteditable=""], [contenteditable="true"], [data-tab-act]');
-        if (_ic && _ic !== handle) return;
-        ev.preventDefault();   // don't begin a native text selection from the drag handle
+      // `prog` = invoked programmatically (a center tab handing its drag to the real
+      // dock engine via ctl.beginDrag): skip the button + interactive-control guards,
+      // which only make sense for a genuine pointerdown on the handle.
+      function startDrag(ev, prog) {
+        if (!prog) {
+          if (ev.button !== undefined && ev.button !== 0) return;
+          // Don't start a dock drag from an interactive control living in the drag
+          // handle — most importantly the zoom/detail/width SLIDERS in the graph
+          // toolbar (dragging one must change zoom, not re-dock the panel). Buttons,
+          // links, inputs, selects, textareas, labels and editable regions all keep
+          // their own interactions.
+          // A tab chip IS a button and is itself the handle; only its nested ×/↗ ([data-tab-act]) are excluded.
+          var _ic = ev.target.closest && ev.target.closest(
+              'button, a[href], input, select, textarea, label, [role="slider"], [contenteditable=""], [contenteditable="true"], [data-tab-act]');
+          if (_ic && _ic !== handle) return;
+        }
+        if (ev.preventDefault) ev.preventDefault();   // don't begin a native text selection from the drag handle
         var x0 = ev.clientX, y0 = ev.clientY, ghost = null, zones = null, insEl = null, lblEl = null;
-        var target = null, panels = null, active = false;
+        var target = null, panels = null, active = false, centerZone = null;
+        // The rect that triggers a center drop, set in mk() to EXACTLY the drawn
+        // center zone (empty center → the middle gap; occupied center → the tab bar),
+        // so compute() hit-tests the same region the user sees highlighted.
+        var centerHit = null;
+        // This panel can be dropped into the main window as a tab when it docks to the
+        // center (opts.centerDock → isAllowed('center'), the engine hosts it in the center
+        // stack) OR when it is a page-backed surface with a custom onCenterDrop transfer.
+        var canCenter = isAllowed('center') || !!opts.onCenterDrop;
+        // The main-window content area — the drop target for "dock into the center as a tab".
+        function centerRect() {
+          var c = document.getElementById('viv-content') || document.querySelector('.viv-main');
+          return (c && c.getBoundingClientRect) ? c.getBoundingClientRect() : null;
+        }
         function mk() {
           ghost = document.createElement('div');
           ghost.className = 'vp-ghost'; ghost.innerHTML = (opts.ghostIcon || '') + '<span>' + (opts.label || 'Panel') + '</span>';
@@ -862,6 +962,60 @@
           zones.innerHTML = ['left', 'right', 'top', 'bottom'].filter(isAllowed).map(function (z) {
             return '<div class="vp-zone vp-zone-' + z + '" data-zone="' + z + '"><span>Dock ' + z + '</span></div>';
           }).join('');
+          // A center-capable surface can dock INTO the main window. The edge zones keep
+          // the dock-math bands (dropZone: left<33% · right>67% · top<20% · bottom>72%),
+          // and the center target fills what's left — the dead MIDDLE where dropZone
+          // returns null — so the five regions never overlap (the old full-content
+          // center box sat on top of every edge band, piling up their borders/labels).
+          // It is CONTEXT-SENSITIVE (the ask):
+          //   • EMPTY center  → a box in the middle gap ("Dock here").
+          //   • OCCUPIED center → the center tab BAR ("+ Add tab"); the middle stays a
+          //     dead no-op (you add to the center via the bar), and the top edge band
+          //     is trimmed to start below the bar so the two don't overlap.
+          // compute() hit-tests centerHit, set to EXACTLY the drawn zone.
+          if (canCenter) {
+            var cr = centerRect();
+            if (cr) {
+              var strip = document.getElementById('viv-center-tabs');
+              var occupied = !!(strip && !strip.hidden && strip.children && strip.children.length);
+              centerZone = document.createElement('div');
+              centerZone.className = 'vp-zone vp-zone-center';
+              centerZone.setAttribute('data-zone', 'center');
+              if (occupied) {
+                // Anchor the "+ Add tab" target to the tab STRIP itself (sr), not to
+                // #viv-content (cr) — the content pane starts BELOW the strip, so using
+                // cr.top drew the highlight one row too low (below the tabs). Cover the
+                // strip's own row, with a small floor so a very short strip stays hittable.
+                var sr = strip.getBoundingClientRect();
+                var barT = sr.top;
+                var barB = Math.max(sr.bottom, sr.top + 28);
+                centerHit = { l: cr.left, t: barT, r: cr.right, b: barB };
+                centerZone.classList.add('vp-zone-center-bar');
+                centerZone.style.cssText = 'left:' + cr.left + 'px;top:' + barT + 'px;width:' + (cr.right - cr.left) + 'px;height:' + (barB - barT) + 'px;';
+                centerZone.innerHTML = '<span>+ Add tab</span>';
+                // The bar spans the full content width, so push every edge band that
+                // would meet it (top, and left/right when a top-dock has shoved the bar
+                // down into their 20%–72% range) to START below the bar — no overlap.
+                var bandTop = Math.max(innerHeight * 0.20, barB), bandBot = innerHeight * 0.72;
+                var topZ = zones.querySelector('.vp-zone-top');
+                var leftZ = zones.querySelector('.vp-zone-left');
+                var rightZ = zones.querySelector('.vp-zone-right');
+                var w33 = Math.round(innerWidth * 0.33), w67 = Math.round(innerWidth * 0.67);
+                if (topZ) topZ.style.cssText = 'left:0;top:' + barB + 'px;width:' + innerWidth + 'px;height:' + Math.max(0, innerHeight * 0.20 - barB) + 'px;';
+                if (leftZ) leftZ.style.cssText = 'left:0;top:' + bandTop + 'px;width:' + w33 + 'px;height:' + Math.max(0, bandBot - bandTop) + 'px;';
+                if (rightZ) rightZ.style.cssText = 'left:' + w67 + 'px;top:' + bandTop + 'px;width:' + (innerWidth - w67) + 'px;height:' + Math.max(0, bandBot - bandTop) + 'px;';
+              } else {
+                // The middle gap dropZone leaves open: x∈[33%,67%], y∈[20%,72%] of the
+                // viewport, clamped to the content area.
+                var gl = Math.max(cr.left, innerWidth * 0.33), gr = Math.min(cr.right, innerWidth * 0.67);
+                var gt = Math.max(cr.top, innerHeight * 0.20), gb = Math.min(cr.bottom, innerHeight * 0.72);
+                centerHit = { l: gl, t: gt, r: gr, b: gb };
+                centerZone.style.cssText = 'left:' + gl + 'px;top:' + gt + 'px;width:' + (gr - gl) + 'px;height:' + (gb - gt) + 'px;';
+                centerZone.innerHTML = '<span>Dock here</span>';
+              }
+              zones.appendChild(centerZone);
+            }
+          }
           insEl = document.createElement('div'); insEl.className = 'vp-insert-line'; insEl.hidden = true;
           lblEl = document.createElement('div'); lblEl.className = 'vp-drop-label'; lblEl.hidden = true;   // says what the drop does
           document.body.appendChild(zones); document.body.appendChild(insEl); document.body.appendChild(lblEl); document.body.appendChild(ghost);
@@ -872,6 +1026,7 @@
           Array.prototype.forEach.call(zones.children, function (z) {
             z.classList.toggle('on', !!target && target.kind === 'edge' && z.getAttribute('data-zone') === target.side);
           });
+          if (centerZone) centerZone.classList.toggle('on', !!target && target.kind === 'center');
           var showInd = !!(target && (target.kind === 'insert' || target.kind === 'split'));
           var showTab = !!(target && target.kind === 'tab' && rectFor(target.relKey));
           insEl.hidden = !(showInd || showTab); lblEl.hidden = !(showInd || showTab);
@@ -922,6 +1077,15 @@
           if (target && (target.kind === 'insert' || target.kind === 'split') && !isAllowed(target.side)) target = null;
           // A tab target carries no side: validate the destination side of the target panel.
           if (target && target.kind === 'tab') { var _rel = registryFor(target.relKey); if (!_rel || !isAllowed(_rel.getDock())) target = null; }
+          // Center override: pointer over the MIDDLE of the main content area (inset from
+          // the edges, which still edge-dock) → dock into the center tab group. Only when
+          // the drop would otherwise be an edge or nothing, so dropping onto an existing
+          // panel (tab/insert/split) still wins.
+          if (canCenter && centerZone && centerHit && (!target || target.kind === 'edge')) {
+            if (mx >= centerHit.l && mx <= centerHit.r && my >= centerHit.t && my <= centerHit.b) {
+              target = { kind: 'center' };
+            }
+          }
         }
         function move(m) {
           if (!active) { if (Math.hypot(m.clientX - x0, m.clientY - y0) < THRESH) return; active = true; panels = otherPanelRects(key); mk(); document.body.classList.add('vp-dragging'); }
@@ -936,7 +1100,13 @@
           document.body.classList.remove('vp-dragging'); ghost.remove(); zones.remove(); insEl.remove(); lblEl.remove();
           justDragged = true; setTimeout(function () { justDragged = false; }, 0);   // swallow the click after a drag
           if (commit && target) {
-            if (target.kind === 'edge') { dockTo(target.side, true); if (!isOpen()) setOpen(true); }
+            if (target.kind === 'center') {
+              // Prefer a real center dock (engine hosts the panel in the center stack);
+              // fall back to a page-backed surface's custom transfer.
+              if (isAllowed('center')) { dockTo('center', true); if (!isOpen()) setOpen(true); }
+              else if (opts.onCenterDrop) opts.onCenterDrop();
+            }
+            else if (target.kind === 'edge') { dockTo(target.side, true); if (!isOpen()) setOpen(true); }
             else if (target.kind === 'insert') { insertRelativeTo(target.side, target.relKey, target.after); }
             else if (target.kind === 'split') { splitLane(target.side, target.relKey, target.after); }
             else if (target.kind === 'tab') { tabWith(target.relKey); }
@@ -949,9 +1119,11 @@
         document.addEventListener('pointermove', move); document.addEventListener('pointerup', up, true);
         document.addEventListener('pointercancel', cancel, true); window.addEventListener('blur', cancel);
         document.addEventListener('keydown', keyf, true);
-      });
+      }
+      handle.addEventListener('pointerdown', startDrag);
       handle.setAttribute('draggable', 'false');
       handle.addEventListener('dragstart', function (ev) { ev.preventDefault(); });   // no native drag stranding the ghost
+      return startDrag;   // exposed so a center tab can begin this exact drag programmatically
     }
     // The edge resize handle drags the whole SIDE (its .vp-stack) bigger/smaller —
     // outer column width (left/right) or band height (top/bottom), shared by every
@@ -1068,6 +1240,10 @@
     panel.classList.add('vp-dockable');
     panel.dataset.vpKey = key;
 
+    // The title bar's (or first drag handle's) programmatic drag-begin, so a center
+    // tab can hand its drag to this panel via ctl.beginDrag — identical dock drag.
+    var _beginDrag = null;
+
     // Slim iTerm-style title bar: the whole bar is the drag handle (move → dock /
     // insert / swap) and carries the × close (+ ↗ pop-out when available). It
     // replaces the old dock-menu button and the floating × corner controls.
@@ -1086,12 +1262,12 @@
       var _pop = titlebar.querySelector('.vp-tb-pop');
       if (_pop) _pop.addEventListener('click', function (e) { e.stopPropagation(); if (!justDragged) opts.popout(); });
       titlebar.querySelector('.vp-tb-close').addEventListener('click', function (e) { e.stopPropagation(); setOpen(false); });
-      initDrag(titlebar);
+      _beginDrag = initDrag(titlebar);
     }
 
     (opts.dragHandles || []).forEach(function (hh) {
       var el = typeof hh === 'string' ? panel.querySelector(hh) : hh;
-      if (el) initDrag(el);
+      if (el) { var sd = initDrag(el); if (!_beginDrag) _beginDrag = sd; }
     });
     initResize();
     // A collapsed panel is a 16px strip that is easy to wedge — especially when it
@@ -1125,6 +1301,7 @@
     return {
       open: function () { setOpen(true); },
       close: function () { setOpen(false); },
+      setOpen: function (o) { setOpen(!!o); },
       toggle: function () { setOpen(!isOpen()); },
       isOpen: isOpen,
       dockTo: dockTo,
@@ -1139,6 +1316,21 @@
       // Bind drag-to-dock on a handle added AFTER make() (e.g. a toolbar that is
       // relocated into the panel later). Guards against double-binding.
       addDragHandle: function (el) { if (el && !el._vpDragBound) { el._vpDragBound = true; initDrag(el); } },
+      // Begin this panel's drag-to-dock programmatically from a pointer event (a
+      // center tab handing off its drag). Opens the panel first so a no-target drop
+      // leaves it docked rather than vanished.
+      beginDrag: function (ev) { if (!isOpen()) setOpen(true); if (_beginDrag) _beginDrag(ev, true); },
+      // Tear this panel down entirely: close it, drop it from the saved dock order, and
+      // unregister it (so its key is free to be re-made). With removePanel the panel
+      // element is also removed from the DOM — pass false to keep it (a dual-rep surface
+      // whose panel element must survive for a later re-dock). Used when a surface moves
+      // OUT of its dock and into the center tab group.
+      remove: function (removePanel) {
+        setOpen(false);
+        try { dropFromAllSides(key); } catch (e) { /* ignore */ }
+        for (var ri = 0; ri < REGISTRY.length; ri++) { if (REGISTRY[ri].key === key) { REGISTRY.splice(ri, 1); break; } }
+        if (removePanel !== false && panel && panel.parentNode) panel.parentNode.removeChild(panel);
+      },
     };
   }
 
@@ -1263,6 +1455,13 @@
                  launcher: e.launcher, isOpen: e.isOpen, setOpen: e.setOpen };
       });
     },
+    // The main window as a dock zone: the ordered keys of OPEN center-docked panels, a
+    // method to bring one to the front (the unified center strip in center-tabs.js drives
+    // this), and a manual show/hide of the center stack (hidden while a PAGE is the active
+    // center tab, so the page shows through instead of the stack covering it).
+    centerKeys: function () { return sideKeys('center').filter(function (k) { var e = registryFor(k); return e && e.isOpen(); }); },
+    activateCenter: function (key) { if (groupOf('center', key)) setActiveTab('center', key); replaceSide('center'); var e = registryFor(key); if (e && !e.isOpen() && e.setOpen) e.setOpen(true); },
+    setCenterVisible: function (on) { var s = STACKS.center; if (s) s.hidden = !on; },
     _onHashChange: onHashChange, _routeSwitch: routeSwitch,
     _laneItemKeys: laneItemKeys, _sideLanes: sideLanes, _groupOf: groupOf, _mergeIntoTab: mergeIntoTab,
     _renderLaneForTest: function (side, lane, openByKey) { return buildLaneEl(side, filterLaneOpen(lane, openByKey), openByKey, true, {}, 1); },

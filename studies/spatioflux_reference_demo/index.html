@@ -15,6 +15,8 @@
 <script>window.addEventListener('storage',function(e){if(e.key==='viv.theme'&&(e.newValue==='dark'||e.newValue==='light'))document.documentElement.setAttribute('data-theme',e.newValue);});</script>
 </head>
 <body>
+
+<script>try{ if(window.frameElement && window.frameElement.id==='viv-study-frame'){ document.documentElement.classList.add('dock-embedded'); } }catch(_e){}</script>
 <main class="study-page">
 
 
@@ -25,7 +27,7 @@
     
     <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
             aria-label="Back to all studies"
-            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; To all studies</button>
     <span id="study-axis-markers" data-slug="spatioflux_reference_demo" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <button type="button" id="study-ie-btn" class="btn-mini viva-ie-btn" data-ie-btn=""
@@ -46,6 +48,9 @@
       </div>
     </span>
     
+    <button type="button" id="study-run-header" class="btn-mini" title="Run this study's current baseline spec"
+            onclick="var _b=document.getElementById('study-run-current-spec'); if(_b){ _b.click(); }">&#9654; Run</button>
+    
     <span id="study-nav" class="study-nav" data-investigation="" style="display:none">
       <button type="button" id="study-prev" class="btn-mini study-nav-btn" title="Previous study" aria-label="Previous study">←</button>
       <span class="study-jump-wrap" style="position:relative;display:inline-flex">
@@ -58,20 +63,15 @@
   <h1 class="study-title" style="margin:0">
     <span class="study-name" id="study-name" data-slug="spatioflux_reference_demo" data-study-kind="computational" title="spatioflux_reference_demo" data-edit-kind="study" data-edit-field="title" data-edit-value="" data-edit-label="Title">spatioflux_reference_demo</span>
   </h1>
-  <p id="study-question-headline" class="study-question-headline q-collapsed" title="SpatioFlux demonstration reference composite: Newtonian motile particles + particle–field exchange + internal multi-dFBA + Monod/diffusion fields + mass-aggregated division." data-edit-kind="study" data-edit-field="question" data-edit-value="SpatioFlux demonstration reference composite: Newtonian motile particles + particle–field exchange + internal multi-dFBA + Monod/diffusion fields + mass-aggregated division." data-edit-multiline data-edit-label="Question"><button type="button" class="q-toggle" aria-expanded="false" title="Show / hide the research question" onclick="window._toggleStudyQuestion && window._toggleStudyQuestion(event)"><span class="q-glyph">Q</span><span class="q-caret" aria-hidden="true">▸</span></button><span class="study-question-headline-text">SpatioFlux demonstration reference composite: Newtonian motile particles + particle–field exchange + internal multi-dFBA + Monod/diffusion fields + mass-aggregated division.</span></p>
+  
+  
+  <div class="study-dates" style="font-size:0.78em; color:#64748b; margin-top:3px; display:flex; gap:12px; flex-wrap:wrap">
+    <span title="When this study was first developed">Developed <strong style="font-weight:600">2026-07-26</strong></span>
+    
+  </div>
+  
+  
 </header>
-<script>
-// Collapsible research question: toggle the one-line clamp on the Q headline.
-// stopPropagation so clicking the Q glyph never opens the inline-edit on the <p>.
-window._toggleStudyQuestion = function (ev) {
-  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
-  var p = document.getElementById('study-question-headline');
-  if (!p) return;
-  var collapsed = p.classList.toggle('q-collapsed');
-  var btn = p.querySelector('.q-toggle');
-  if (btn) btn.setAttribute('aria-expanded', String(!collapsed));
-};
-</script>
 
 
 
@@ -106,6 +106,10 @@ window._toggleStudyQuestion = function (ev) {
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6"/><path d="M6 12h6a4 4 0 0 0 4-4V11"/></svg>
     <span class="pillar-label">Decide</span>
   </button>
+  <button class="study-pillar" data-kind="history" onclick="_setStudyTab('history')">
+    <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>
+    <span class="pillar-label">History</span>
+  </button>
 </nav>
 </div>
 
@@ -114,16 +118,55 @@ window._toggleStudyQuestion = function (ev) {
 
 <script>
 // Collapse the sticky header to a single-line (cut-off) title when scrolled — the
-// badges + question hide and the tabs stay pinned at top. Classic position:sticky
-// "stuck" detector: top:-1px makes the header clip 1px once pinned, so its
-// IntersectionObserver ratio drops below 1 exactly when it becomes stuck. Works
-// regardless of which ancestor is the scroll container.
+// badges + question hide and the tabs stay pinned at top.
+//
+// Drive this off SCROLL POSITION, not the header's own on-screen intersection. The
+// earlier IntersectionObserver watched the header itself (top:-1px, threshold 1):
+// when the panel is squeezed so the EXPANDED header is taller than the iframe
+// viewport, the header reads "stuck" (ratio < 1) even at the very top, so we
+// collapse it → it now fits → ratio returns to 1 → we expand → it overflows again
+// → ~60fps flicker (sustained while idle, any dock side, when the Study panel is
+// dragged to land at that height). Scroll position doesn't depend on the header's
+// height, so collapsing can't flip the signal. Hysteresis: engage only with real
+// scroll surplus past the header's own shrink, release only genuinely back at the
+// top — the gap exceeds `savings` (how much shorter the header gets), so the
+// collapse's own reflow can never bounce the scroll back across the release line.
 (function () {
   var head = document.getElementById('study-head');
-  if (!head || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) {
-    head.classList.toggle('scrolled', es[0].intersectionRatio < 1);
-  }, { threshold: [1] }).observe(head);
+  if (!head) return;
+  function scroller() {
+    for (var n = head.parentElement; n; n = n.parentElement) {
+      var oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) return n;
+    }
+    return document.scrollingElement || document.documentElement;
+  }
+  var sc = scroller();
+  var savings = -1;
+  function collapseSavings() {
+    if (savings < 0) {
+      var h0 = head.offsetHeight;
+      head.classList.add('scrolled'); var h1 = head.offsetHeight; head.classList.remove('scrolled');
+      savings = Math.max(0, h0 - h1);   // net-zero toggle, read before paint
+    }
+    return savings;
+  }
+  var raf = 0;
+  function update() {
+    raf = 0;
+    var top = sc.scrollTop || 0;
+    if (head.classList.contains('scrolled')) {
+      if (top <= 2) head.classList.remove('scrolled');                 // genuinely back at the top
+    } else {
+      var pad = collapseSavings() + 8;
+      if (top > pad && (sc.scrollHeight - sc.clientHeight) > pad) head.classList.add('scrolled');
+    }
+  }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(update); }
+  var evtTarget = (sc === (document.scrollingElement || document.documentElement)) ? window : sc;
+  evtTarget.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
 })();
 </script>
 <style>
@@ -152,6 +195,39 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
 /* Compact + cleaner header: one-line title, right-aligned action bar, pinned tabs. */
 .study-head-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
 .study-header{padding-bottom:2px}
+/* Study DOCK window: the action row is the window's MENU BAR — a flush, full-width,
+   left-aligned toolbar directly under the dock tab strip (its own chrome: surface
+   tint + bottom divider), clearly separated from the title below. In a multi-tab
+   dock it shows under the tabs for the FRONT (active) Study tab. */
+.dock-embedded main.study-page{padding-top:0!important}
+.dock-embedded body{margin:0}
+.dock-embedded .study-sticky-head{box-shadow:none}
+.dock-embedded .study-head-bar{
+  justify-content:flex-start; gap:8px; margin:0 0 10px 0; padding:7px 12px;
+  background:var(--vw-surface-2,#f8fafc); border-bottom:1px solid var(--vw-border,#e5e7eb);
+}
+.dock-embedded .study-head-bar #study-back-embed{margin-right:8px!important}
+/* Single-panel dock: the study's actions are promoted UP into the dock title bar,
+   so the in-page bar drops its duplicate buttons and keeps only the status pills
+   (no chrome, right-aligned under the title bar). Tab-group docks keep the menu-bar
+   row above (the shared tab strip has no room for per-panel buttons). */
+.dock-embedded.dock-titlebar-up .study-head-bar{
+  justify-content:flex-end; gap:10px; margin:0 0 6px 0; padding:0;
+  background:transparent; border-bottom:0;
+}
+.dock-embedded.dock-titlebar-up #study-back-embed,
+.dock-embedded.dock-titlebar-up #study-ie-btn,
+.dock-embedded.dock-titlebar-up #study-export-btn,
+.dock-embedded.dock-titlebar-up #study-run-header,
+.dock-embedded.dock-titlebar-up #study-nav{ display:none!important; }
+/* Promoted (titlebar-up): the real Shortcuts ▾ button lives in the host menu bar and
+   proxy-clicks the hidden #study-export-btn here, whose menu is anchored to the now-
+   collapsed .study-export-wrap — so it opened detached, floating in the content ~50px
+   below the button. Pin it to the top-right of the embed instead (just under the menu
+   bar, right where the promoted button sits), so it reads as that button's dropdown. */
+.dock-embedded.dock-titlebar-up #study-export-menu{
+  position:fixed!important; top:8px!important; right:10px!important; margin-top:0!important;
+}
 /* Title shows IN FULL at rest (wraps), a bit tighter than the old huge block. */
 h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 .study-question-headline{margin:3px 0 0 0;padding-right:40px}
@@ -618,6 +694,14 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
       .study-overview .ov-src .ov-src-t{color:#334155}
     </style>
 
+    
+    
+    <div class="ctr-block">
+      <h2 class="overview-label ctr-h">Question</h2>
+      <p id="study-question-headline" class="ctr-text" data-edit-kind="study" data-edit-field="question" data-edit-value="SpatioFlux demonstration reference composite: Newtonian motile particles + particle–field exchange + internal multi-dFBA + Monod/diffusion fields + mass-aggregated division." data-edit-multiline data-edit-label="Question"><span class="study-question-headline-text">SpatioFlux demonstration reference composite: Newtonian motile particles + particle–field exchange + internal multi-dFBA + Monod/diffusion fields + mass-aggregated division.</span></p>
+    </div>
+    
+
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Claim</h2>
       <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="The flagship reference model grows field biomass and total agent mass as two-strain internal-dFBA agents feed and divide." data-edit-multiline data-edit-label="Claim">The flagship reference model grows field biomass and total agent mass as two-strain internal-dFBA agents feed and divide.</p>
@@ -625,13 +709,6 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     </div>
 
     
-    <div class="ctr-block">
-      <h2 class="overview-label ctr-h">Background</h2>
-      <div class="ctr-meta">
-        <div class="ctr-meta-row"><span class="ctr-meta-k">Question</span> <span class="ctr-meta-item" data-edit-kind="study" data-edit-field="question" data-edit-value="SpatioFlux demonstration reference composite: Newtonian motile particles + particle–field exchange + internal multi-dFBA + Monod/diffusion fields + mass-aggregated division." data-edit-multiline data-edit-label="Question">SpatioFlux demonstration reference composite: Newtonian motile particles + particle–field exchange + internal multi-dFBA + Monod/diffusion fields + mass-aggregated division.</span></div>
-        
-      </div>
-    </div>
     
 
     <div class="ctr-block">
@@ -763,7 +840,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
             
             
             <div class="finding-evidence">
-              <strong>observed:</strong> 19.58485441633938 · 
+              <strong>observed:</strong> 19.559951519966486 · 
               
               via test <a href="#bt-SPATIOFLUX-REFERENCE-DEMO-DISSOLVED-BIOMASS-GROWS" onclick="_gotoStudyTab('audit','bt-SPATIOFLUX-REFERENCE-DEMO-DISSOLVED-BIOMASS-GROWS');return false;"><code>SPATIOFLUX-REFERENCE-DEMO-DISSOLVED-BIOMASS-GROWS</code></a> · 
               
@@ -1172,7 +1249,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
   
   <div class="report-cards-full-section" id="report-cards-full-section" style="margin-top:22px">
     <section id="report-cards"><h2>Report cards</h2><p style="color:#475569;font-size:0.92em;margin:0 0 8px">The compiled output of this study’s Tests — per-test verdict and the change since the previous run.</p><div style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;margin:0 0 12px"><div style="padding:7px 10px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a">behavior-tests &nbsp; <span style="display:inline-block;padding:1px 7px;border-radius:9px;background:#dc2626;color:#fff;font-size:0.8em;white-space:nowrap">✗ mismatch</span></div><iframe scrolling="no" srcdoc="&lt;meta name=&quot;viv-artifact&quot; content=&quot;report-card&quot;&gt;
-&lt;div style=&quot;font-family:system-ui,-apple-system,sans-serif;max-width:52rem&quot;&gt;&lt;h3 style=&quot;margin:0 0 2px 0;color:#0f172a&quot;&gt;Behavior tests — spatioflux_reference_demo&lt;/h3&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.9em;margin-bottom:6px&quot;&gt;&lt;span style=&quot;color:#166534;font-weight:600&quot;&gt;2 pass&lt;/span&gt; · &lt;span style=&quot;color:#991b1b;font-weight:600&quot;&gt;1 fail&lt;/span&gt; · 3 total · &lt;span style=&quot;color:var(--text-muted, #475569)&quot;&gt;pins: 0/0; acceptance: 0/0; unclassified: 3&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid var(--border-faint, #f1f5f9)&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#fee2e2;color:#991b1b;font-weight:700;font-size:0.82em&quot;&gt;FAIL&lt;/span&gt;&lt;span style=&quot;font-weight:600;color:#1e293b&quot;&gt;SPATIOFLUX_REFERENCE_DEMO-REPRODUCES-REPORT&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #334155);font-size:0.9em&quot;&gt;All 8 expected artifacts are produced in charts/, and the composite&amp;#x27;s structural schema (spatioflux_reference_demo_schema.json) matches the committed reference in studies/&amp;lt;slug&amp;gt;/reference/. State/figures embed RNG or non-deterministic renders, so they are existence-checked.&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #475569);font-size:0.85em;margin-top:3px&quot;&gt;&lt;strong&gt;measured:&lt;/strong&gt; 8 artifacts&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.8em;margin-top:2px&quot;&gt;schema drift vs reference: /diffusion/_inputs: &amp;#x27;fields:map[positive_array]&amp;#x27; != &amp;#x27;fields:map[array[10|10,float]]&amp;#x27;; /diffusion/_outputs: &amp;#x27;fields:map[positive_array]&amp;#x27; != &amp;#x27;fields:map[array[10|10,float]]&amp;#x27;; /fields: &amp;#x27;map[positive_array]&amp;#x27; != &amp;#x27;map[array[10|10,float]]&amp;#x27;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid var(--border-faint, #f1f5f9)&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.82em&quot;&gt;PASS&lt;/span&gt;&lt;span style=&quot;font-weight:600;color:#1e293b&quot;&gt;SPATIOFLUX-REFERENCE-DEMO-DISSOLVED-BIOMASS-GROWS&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #334155);font-size:0.9em&quot;&gt;dissolved biomass increases monotonically over the run.&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #475569);font-size:0.85em;margin-top:3px&quot;&gt;&lt;strong&gt;measured:&lt;/strong&gt; 19.58&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.8em;margin-top:2px&quot;&gt;increasing; steps [0.03389,0.07716]; net +4.489; start 15.1 end 19.58; tol 0.01&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid var(--border-faint, #f1f5f9)&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.82em&quot;&gt;PASS&lt;/span&gt;&lt;span style=&quot;font-weight:600;color:#1e293b&quot;&gt;SPATIOFLUX-REFERENCE-DEMO-PARTICLE_MASS-GROWS&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #334155);font-size:0.9em&quot;&gt;particle_mass increases monotonically over the run.&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #475569);font-size:0.85em;margin-top:3px&quot;&gt;&lt;strong&gt;measured:&lt;/strong&gt; 1.288&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.8em;margin-top:2px&quot;&gt;increasing; steps [0.003362,0.04673]; net +1.125; start 0.163 end 1.288; tol 0.01&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" class="rc-iframe" style="width:100%;min-height:420px;border:0;display:block;overflow:hidden" loading="lazy"></iframe></div><div style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;margin:0 0 12px"><div style="padding:7px 10px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a">conclusion &nbsp; <span style="display:inline-block;padding:1px 7px;border-radius:9px;background:#dc2626;color:#fff;font-size:0.8em;white-space:nowrap">✗ mismatch</span></div><iframe scrolling="no" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viv-artifact&quot; content=&quot;report-card&quot;&gt;&lt;title&gt;spatioflux_reference_demo — conclusion report card&lt;/title&gt;&lt;/head&gt;&lt;body style=&quot;font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#0f172a&quot;&gt;&lt;h3 style=&quot;margin:0 0 4px 0&quot;&gt;Conclusion&lt;/h3&gt;&lt;p style=&quot;color:#64748b;font-size:0.9em;margin:0 0 8px 0&quot;&gt;Three-track verdict, computed from canonical fields (gate evaluator, run status, finding tiers) and persisted at the end of each run.&lt;/p&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid #f1f5f9&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;min-width:11em;font-weight:600;color:#1e293b&quot;&gt;Empirical validation&lt;/span&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#fee2e2;color:#991b1b;font-weight:700;font-size:0.85em&quot;&gt;FAIL&lt;/span&gt;&lt;span style=&quot;color:#94a3b8;font-size:0.82em&quot;&gt;from gate evaluator · computed&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid #f1f5f9&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;min-width:11em;font-weight:600;color:#1e293b&quot;&gt;Regression compatibility&lt;/span&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.85em&quot;&gt;PASS&lt;/span&gt;&lt;span style=&quot;color:#94a3b8;font-size:0.82em&quot;&gt;from run status · computed&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid #f1f5f9&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;min-width:11em;font-weight:600;color:#1e293b&quot;&gt;Explanatory gain&lt;/span&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.85em&quot;&gt;PARTIAL&lt;/span&gt;&lt;span style=&quot;color:#94a3b8;font-size:0.82em&quot;&gt;from interpretation-tier findings · computed&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;p style=&quot;color:#334155;font-style:italic;margin:14px 0 0 0&quot;&gt;spatio_flux reproduces the spatioflux_reference_demo test-suite artifacts and the composite&amp;#x27;s structural schema matches its committed reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" class="rc-iframe" style="width:100%;min-height:420px;border:0;display:block;overflow:hidden" loading="lazy"></iframe></div><script>(function(){function fit(f){try{var d=f.contentDocument;if(!d)return;var h=Math.max(d.documentElement?d.documentElement.scrollHeight:0,d.body?d.body.scrollHeight:0);if(h>0)f.style.height=h+"px";}catch(e){}}document.querySelectorAll(".rc-iframe").forEach(function(f){f.addEventListener("load",function(){fit(f);[300,1200,2500].forEach(function(t){setTimeout(function(){fit(f);},t);});});});})();</script></section>
+&lt;div style=&quot;font-family:system-ui,-apple-system,sans-serif;max-width:52rem&quot;&gt;&lt;h3 style=&quot;margin:0 0 2px 0;color:#0f172a&quot;&gt;Behavior tests — spatioflux_reference_demo&lt;/h3&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.9em;margin-bottom:6px&quot;&gt;&lt;span style=&quot;color:#166534;font-weight:600&quot;&gt;2 pass&lt;/span&gt; · &lt;span style=&quot;color:#991b1b;font-weight:600&quot;&gt;1 fail&lt;/span&gt; · 3 total · &lt;span style=&quot;color:var(--text-muted, #475569)&quot;&gt;pins: 0/0; acceptance: 0/0; unclassified: 3&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid var(--border-faint, #f1f5f9)&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#fee2e2;color:#991b1b;font-weight:700;font-size:0.82em&quot;&gt;FAIL&lt;/span&gt;&lt;span style=&quot;font-weight:600;color:#1e293b&quot;&gt;SPATIOFLUX_REFERENCE_DEMO-REPRODUCES-REPORT&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #334155);font-size:0.9em&quot;&gt;All 8 expected artifacts are produced in charts/, and the composite&amp;#x27;s structural schema (spatioflux_reference_demo_schema.json) matches the committed reference in studies/&amp;lt;slug&amp;gt;/reference/. State/figures embed RNG or non-deterministic renders, so they are existence-checked.&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #475569);font-size:0.85em;margin-top:3px&quot;&gt;&lt;strong&gt;measured:&lt;/strong&gt; 8 artifacts&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.8em;margin-top:2px&quot;&gt;schema drift vs reference: /diffusion/_inputs: &amp;#x27;fields:map[positive_array]&amp;#x27; != &amp;#x27;fields:map[array[10|10,float]]&amp;#x27;; /diffusion/_outputs: &amp;#x27;fields:map[positive_array]&amp;#x27; != &amp;#x27;fields:map[array[10|10,float]]&amp;#x27;; /fields: &amp;#x27;map[positive_array]&amp;#x27; != &amp;#x27;map[array[10|10,float]]&amp;#x27;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid var(--border-faint, #f1f5f9)&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.82em&quot;&gt;PASS&lt;/span&gt;&lt;span style=&quot;font-weight:600;color:#1e293b&quot;&gt;SPATIOFLUX-REFERENCE-DEMO-DISSOLVED-BIOMASS-GROWS&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #334155);font-size:0.9em&quot;&gt;dissolved biomass increases monotonically over the run.&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #475569);font-size:0.85em;margin-top:3px&quot;&gt;&lt;strong&gt;measured:&lt;/strong&gt; 19.56&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.8em;margin-top:2px&quot;&gt;increasing; steps [0.03377,0.07594]; net +4.464; start 15.1 end 19.56; tol 0.01&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid var(--border-faint, #f1f5f9)&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.82em&quot;&gt;PASS&lt;/span&gt;&lt;span style=&quot;font-weight:600;color:#1e293b&quot;&gt;SPATIOFLUX-REFERENCE-DEMO-PARTICLE_MASS-GROWS&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #334155);font-size:0.9em&quot;&gt;particle_mass increases monotonically over the run.&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #475569);font-size:0.85em;margin-top:3px&quot;&gt;&lt;strong&gt;measured:&lt;/strong&gt; 1.208&lt;/div&gt;&lt;div style=&quot;color:var(--text-muted, #64748b);font-size:0.8em;margin-top:2px&quot;&gt;increasing; steps [0.002946,0.04379]; net +1.045; start 0.163 end 1.208; tol 0.01&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" class="rc-iframe" style="width:100%;min-height:420px;border:0;display:block;overflow:hidden" loading="lazy"></iframe></div><div style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;margin:0 0 12px"><div style="padding:7px 10px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a">conclusion &nbsp; <span style="display:inline-block;padding:1px 7px;border-radius:9px;background:#dc2626;color:#fff;font-size:0.8em;white-space:nowrap">✗ mismatch</span></div><iframe scrolling="no" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viv-artifact&quot; content=&quot;report-card&quot;&gt;&lt;title&gt;spatioflux_reference_demo — conclusion report card&lt;/title&gt;&lt;/head&gt;&lt;body style=&quot;font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#0f172a&quot;&gt;&lt;h3 style=&quot;margin:0 0 4px 0&quot;&gt;Conclusion&lt;/h3&gt;&lt;p style=&quot;color:#64748b;font-size:0.9em;margin:0 0 8px 0&quot;&gt;Three-track verdict, computed from canonical fields (gate evaluator, run status, finding tiers) and persisted at the end of each run.&lt;/p&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid #f1f5f9&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;min-width:11em;font-weight:600;color:#1e293b&quot;&gt;Empirical validation&lt;/span&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#fee2e2;color:#991b1b;font-weight:700;font-size:0.85em&quot;&gt;FAIL&lt;/span&gt;&lt;span style=&quot;color:#94a3b8;font-size:0.82em&quot;&gt;from gate evaluator · computed&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid #f1f5f9&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;min-width:11em;font-weight:600;color:#1e293b&quot;&gt;Regression compatibility&lt;/span&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.85em&quot;&gt;PASS&lt;/span&gt;&lt;span style=&quot;color:#94a3b8;font-size:0.82em&quot;&gt;from run status · computed&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 0;border-top:1px solid #f1f5f9&quot;&gt;&lt;div style=&quot;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap&quot;&gt;&lt;span style=&quot;display:inline-block;min-width:11em;font-weight:600;color:#1e293b&quot;&gt;Explanatory gain&lt;/span&gt;&lt;span style=&quot;display:inline-block;padding:2px 10px;border-radius:9999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.85em&quot;&gt;PARTIAL&lt;/span&gt;&lt;span style=&quot;color:#94a3b8;font-size:0.82em&quot;&gt;from interpretation-tier findings · computed&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;p style=&quot;color:#334155;font-style:italic;margin:14px 0 0 0&quot;&gt;spatio_flux reproduces the spatioflux_reference_demo test-suite artifacts and the composite&amp;#x27;s structural schema matches its committed reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" class="rc-iframe" style="width:100%;min-height:420px;border:0;display:block;overflow:hidden" loading="lazy"></iframe></div><script>(function(){function fit(f){try{var d=f.contentDocument;if(!d)return;var h=Math.max(d.documentElement?d.documentElement.scrollHeight:0,d.body?d.body.scrollHeight:0);if(h>0)f.style.height=h+"px";}catch(e){}}document.querySelectorAll(".rc-iframe").forEach(function(f){f.addEventListener("load",function(){fit(f);[300,1200,2500].forEach(function(t){setTimeout(function(){fit(f);},t);});});});})();</script></section>
   </div>
   
 
@@ -1326,13 +1403,13 @@ pass_if: {"op": "all_exist_and_match", "tolerance": 0.0}</pre>
         
         
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 19.58485441633938</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 19.559951519966486</code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: code</code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">operator: observable_monotone/increasing</code>
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: increasing; steps [0.03389,0.07716]; net +4.489; start 15.1 end 19.58; tol 0.01</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: increasing; steps [0.03377,0.07594]; net +4.464; start 15.1 end 19.56; tol 0.01</code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">reconcile: agree</code>
           
@@ -1425,13 +1502,13 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
         
         
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 1.2884646273223077</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 1.2075433330078673</code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: code</code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">operator: observable_monotone/increasing</code>
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: increasing; steps [0.003362,0.04673]; net +1.125; start 0.163 end 1.288; tol 0.01</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: increasing; steps [0.002946,0.04379]; net +1.045; start 0.163 end 1.208; tol 0.01</code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">reconcile: agree</code>
           
@@ -1613,7 +1690,7 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
     
     <p class="muted small verdict-frozen-indicator" style="margin:0 0 8px 0"
        title="Content digest (sha256, sorted-key canonical JSON) of the frozen verdict payload — a locked record, not a live recompute.">
-      <span class="frozen-glyph">🔒</span> frozen 2026-12-18 04:12 UTC ·
+      <span class="frozen-glyph">🔒</span> frozen 2026-12-26 21:53 UTC ·
       <code style="font-family:ui-monospace,monospace">7f44f14baa</code>
     </p>
     
@@ -1854,8 +1931,21 @@ pass_if: {"op": "monotone", "tolerance": 0.01}</pre>
 
 </section>
 
+<section class="study-tab-panel" data-kind="history" id="panel-history" hidden>
+  
+  <div class="study-history-wrap" style="display:flex;gap:16px;align-items:flex-start;">
+    <div id="study-history-timeline" class="study-history-timeline"
+         style="flex:0 0 300px;max-height:70vh;overflow:auto;border-right:1px solid var(--border,#e2e2e2);padding-right:12px;">
+      <div class="study-history-loading muted">Loading history…</div>
+    </div>
+    <div id="study-history-detail" class="study-history-detail" style="flex:1 1 auto;min-width:0;">
+      <div class="muted">Select a commit or run on the left to see details.</div>
+    </div>
+  </div>
+</section>
+
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", inputsDownloadBase: "https://github.com/vivarium-collective/spatio-flux/raw/main", provenance: {"repo_slug": "vivarium-collective/spatio-flux", "repo_url": "https://github.com/vivarium-collective/spatio-flux", "commit": "504402cc39a35e5021b2d88ba6e7c774a066f6f6", "commit_url": "https://github.com/vivarium-collective/spatio-flux/commit/504402cc39a35e5021b2d88ba6e7c774a066f6f6", "branch": "main", "lockfile": "uv.lock@e8916379c339", "generated_at": "2026-12-18 04:12 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", inputsDownloadBase: "https://github.com/vivarium-collective/spatio-flux/raw/main", provenance: {"repo_slug": "vivarium-collective/spatio-flux", "repo_url": "https://github.com/vivarium-collective/spatio-flux", "commit": "fb6cd74fc31765d35e107b83298c1750911ff904", "commit_url": "https://github.com/vivarium-collective/spatio-flux/commit/fb6cd74fc31765d35e107b83298c1750911ff904", "branch": "main", "lockfile": "uv.lock@e8916379c339", "generated_at": "2026-12-26 21:54 UTC"} };</script>
 <script src="/assets/data-source.js"></script>
 <script src="/assets/backend-features.js"></script>
 <script src="/assets/rerun-link.js"></script>
@@ -1976,6 +2066,7 @@ window._seedFollowupProposal = _seedFollowupProposal;
 <script src="/assets/configure-run.js"></script>
 <script src="/assets/perfetto-open.js"></script>
 <script src="/assets/sim-table.js"></script>
+<script src="/assets/cloud-run-progress.js"></script>
 <!-- composite-card.js: shared composite-card renderer (extracted from
      walkthrough.js, study-spine-reorg Task 6) — the Model tab uses
      _renderCompositeCardFull to show the SAME rich card the Modules/
@@ -1987,6 +2078,7 @@ window._seedFollowupProposal = _seedFollowupProposal;
      Model card stays stuck on "Resolving composite…". -->
 <script src="/assets/loom-embed.js"></script>
 <script src="/assets/composite-card.js"></script>
+<script src="/assets/confirm-modal.js"></script><script src="/assets/compose-build.js" onerror="/* commit and build unavailable */"></script>
 <script src="/assets/checklist-select.js"></script>
 <script src="/assets/progress-track.js"></script>
 <script src="/assets/comparison-view.js"></script>
@@ -2035,6 +2127,8 @@ window._seedFollowupProposal = _seedFollowupProposal;
     if (reproduceBtn) reproduceBtn.style.display = "none";
     var runCurrentBtn = document.getElementById("study-run-current-spec");
     if (runCurrentBtn) runCurrentBtn.style.display = "none";
+    var runHeaderBtn = document.getElementById("study-run-header");
+    if (runHeaderBtn) runHeaderBtn.style.display = "none";
     // What a reader may re-run goes to compose-api's own run page (static/rerun-link.js).
     if (window.RerunLink) window.RerunLink.mount(document.getElementById("study-published-rerun"), window._studyName);
   }

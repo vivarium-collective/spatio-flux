@@ -108,7 +108,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "ecoli dFBA": {
@@ -210,7 +212,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "cdiff dFBA": {
@@ -312,7 +316,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "pputida dFBA": {
@@ -427,7 +433,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "yeast dFBA": {
@@ -529,7 +537,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "llactis dFBA": {
@@ -644,7 +654,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "monod_kinetics": {
@@ -725,7 +737,9 @@
           "substrates": "map[concentration_delta]"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "fields": {
@@ -791,7 +805,9 @@
           "results": "node"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "results": {}

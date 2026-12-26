@@ -166,6 +166,15 @@
       : "/api/study-charts/" + encodeURIComponent(slug);
   }
 
+  // Read-only study history (Project A). Live: the merged timeline route.
+  // Snapshot: publish.py bakes api/study-history/<slug>.json carrying the
+  // timeline PLUS versions/diffs maps, so version/diff reads work offline.
+  function _studyHistoryUrl(slug) {
+    return cfg().mode === "snapshot"
+      ? _base() + "/api/study-history/" + encodeURIComponent(slug) + ".json"
+      : "/api/study/" + encodeURIComponent(slug) + "/history";
+  }
+
   // publish.py bakes each study's native figure gallery to
   // /api/study-native-gallery/<slug>.json — so snapshot callers must read the
   // static file (and honour the base path). Live keeps the server-side route.
@@ -177,10 +186,11 @@
       : "/api/study-native-gallery/" + encodeURIComponent(slug);
   }
 
-  function _isetUrl(id) {
-    return cfg().mode === "snapshot"
-      ? _base() + "/api/investigation/" + encodeURIComponent(id) + ".json"
-      : "/api/investigation/" + encodeURIComponent(id);
+  function _isetUrl(id, includeArchived) {
+    if (cfg().mode === "snapshot")
+      return _base() + "/api/investigation/" + encodeURIComponent(id) + ".json";
+    return "/api/investigation/" + encodeURIComponent(id)
+      + (includeArchived ? "?include_archived=1" : "");
   }
 
   function _workspaceUrl() {
@@ -195,10 +205,11 @@
       : "/api/investigation-summaries";
   }
 
-  function _investigationGraphUrl(slug) {
-    return cfg().mode === "snapshot"
-      ? _base() + "/api/investigation-graph/" + encodeURIComponent(slug) + ".json"
-      : "/api/investigation-graph?investigation=" + encodeURIComponent(slug);
+  function _investigationGraphUrl(slug, includeArchived) {
+    if (cfg().mode === "snapshot")
+      return _base() + "/api/investigation-graph/" + encodeURIComponent(slug) + ".json";
+    return "/api/investigation-graph?investigation=" + encodeURIComponent(slug)
+      + (includeArchived ? "&include_archived=1" : "");
   }
 
   function _argumentOverlayUrl(slug) {
@@ -476,13 +487,47 @@
     },
 
     /**
+     * Load the read-only study history timeline (Project A).
+     * Local mode:    GET /api/study/<slug>/history
+     * Snapshot mode: /api/study-history/<slug>.json (also carries versions/diffs).
+     * @param {string} slug - the study slug.
+     */
+    async loadStudyHistory(slug) {
+      return _get(_studyHistoryUrl(slug));
+    },
+
+    /**
+     * A tracked study file's text as of a commit. Live only — snapshot callers
+     * read the `versions` map already present in loadStudyHistory's payload.
+     * Returns null in snapshot mode.
+     */
+    async loadStudyVersion(slug, ref, path) {
+      if (cfg().mode === "snapshot") return null;
+      return _get("/api/study/" + encodeURIComponent(slug) + "/version"
+        + "?ref=" + encodeURIComponent(ref) + "&path=" + encodeURIComponent(path));
+    },
+
+    /**
+     * Unified diff of a tracked study file between two commits (b optional =
+     * working tree). Live only — snapshot callers read the `diffs` map from
+     * loadStudyHistory's payload. Returns null in snapshot mode.
+     */
+    async loadStudyDiff(slug, a, b, path) {
+      if (cfg().mode === "snapshot") return null;
+      var u = "/api/study/" + encodeURIComponent(slug) + "/diff"
+        + "?a=" + encodeURIComponent(a) + "&path=" + encodeURIComponent(path);
+      if (b) u += "&b=" + encodeURIComponent(b);
+      return _get(u);
+    },
+
+    /**
      * Load the investigation (iset) detail for the given id.
      * Local mode:    fetches GET /api/investigation/<id>
      * Snapshot mode: fetches /api/investigation/<id>.json from the static bundle
      * @param {string} id - the investigation id / slug.
      */
-    async loadInvestigation(id) {
-      return _get(_isetUrl(id));
+    async loadInvestigation(id, includeArchived) {
+      return _get(_isetUrl(id, includeArchived));
     },
 
     /**
@@ -544,8 +589,8 @@
      * investigation. Local: GET /api/investigation-graph?investigation=<slug>.
      * Snapshot: /api/investigation-graph/<slug>.json from the static bundle.
      */
-    async loadInvestigationGraph(slug) {
-      return _get(_investigationGraphUrl(slug));
+    async loadInvestigationGraph(slug, includeArchived) {
+      return _get(_investigationGraphUrl(slug, includeArchived));
     },
 
     /**

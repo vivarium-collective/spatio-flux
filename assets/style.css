@@ -251,6 +251,18 @@ img{max-width:100%}
 }
 .page{ display:none }
 .page.active{ display:block }
+/* A workspace PAGE section (Investigations, Resources, …) dragged out of the main
+   window BECOMES a dock/window panel's visible body (viv-surface.buildPagePanel).
+   It no longer carries .active (only the center router toggles that), so without
+   this it would stay display:none and the panel would render blank (a white screen).
+   Make the reparented page display as the panel body. */
+.viv-surface-page-body{ display:block !important; overflow:auto; }
+/* …and it is a FLEX child of the dock lane. A full-page section has wide intrinsic
+   content, so with the default min-width:auto it refuses to shrink and the dock lane
+   blows out to the whole page width — covering the viewport white. min-width/height:0
+   lets the dock size the panel to its allotted width and the page scrolls inside. */
+.viv-surface-page-panel, .viv-surface-page-body{ min-width:0; min-height:0; }
+.viv-surface-page-panel{ max-width:100%; }
 .page-title{ margin-top:0 }
 /* Intro/lead text spans the full content width (matching the panels + cards
  * below it) instead of wrapping early at a cramped 680px. */
@@ -1360,11 +1372,15 @@ body.viv-rail-resizing-active #viv-rail-studies-section{ contain:layout; }
    broken sliver) and is one click away from expanding back. */
 .viv-main-bar{
   position:absolute; inset:0; z-index:40;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
-  background:var(--bg); border-left:1px solid #e5e7eb; border-right:1px solid #e5e7eb;
-  color:#6b7280; cursor:pointer; user-select:none;
+  /* Hidden by default. JS flips inline display to flex only when the main surface
+     is collapsed — a bare `display:flex` here would beat the UA [hidden] rule
+     (author > UA regardless of specificity) and leave the bar always on top. */
+  display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  background:#f1f3f7; border-left:1px solid #d1d5db; border-right:1px solid #d1d5db;
+  box-shadow:inset 2px 0 0 #c7cdd6, inset -2px 0 0 #c7cdd6;
+  color:#4b5563; cursor:pointer; user-select:none; transition:background .12s, color .12s;
 }
-.viv-main-bar:hover{ background:#f3f4f6; color:#111827; }
+.viv-main-bar:hover{ background:#e5e9f0; color:#111827; }
 .viv-main-bar:focus-visible{ outline:2px solid #6366f1; outline-offset:-2px; }
 .viv-main-bar .vmb-icon{ font-size:20px; line-height:1; }
 .viv-main-bar .vmb-label{
@@ -2312,6 +2328,55 @@ body.pcard-sec-resizing{ cursor:ns-resize; user-select:none; }
 /* The card-level bar is only the pre-mount trigger. Once the loom is open it owns
    run + outputs + the graph grip, so hide the card-level bar (one control shows). */
 .pcard-composite.pcard-loom-open > .loom-card > .pcard-acc > .pcard-graph-bar{ display:none; }
+
+/* Full-WINDOW composite viewer (Registry detail): a thin, chromeless, full-height
+   mount — the loom (?view=full) owns the top bar + tabs and fills the panel. */
+.pcard-fullwindow{
+  display:flex; flex-direction:column; flex:1 1 auto;
+  height:100%; min-height:0; margin:0; padding:0;
+  border:0; border-radius:0; background:#fff; box-shadow:none;
+}
+.pcard-fullwindow > .ccard-loom-embed.pcard-loom-fullwindow{
+  flex:1 1 auto; min-height:0; display:flex; margin:0; border:0;
+}
+.pcard-fullwindow .ccard-loom-frame{
+  flex:1 1 auto; min-height:0; width:100%; height:100%;
+}
+.ccard-loom-iframe-fullwindow{
+  width:100%; height:100%; border:0; display:block;
+}
+/* Establish a DEFINITE height all the way down the ancestor chain, so the
+   full-window card's `height:100%` resolves (otherwise it computes to `auto`
+   and the iframe falls back to its ~150px intrinsic height). Mirrors the proven
+   #page-composite-explore full-bleed pattern. Scoped with :has(.pcard-fullwindow)
+   so it applies ONLY while a full-window viewer is mounted — the normal registry
+   LIST layout (no .pcard-fullwindow) is left exactly as it was. */
+.viv-content:has(.pcard-fullwindow){
+  overflow:hidden !important;
+  display:flex !important; flex-direction:column !important;
+  padding:8px 12px !important;
+}
+/* Only the ACTIVE page grows — the pages are stacked flex children of
+   .viv-content, so a bare `> .page` would un-hide the inactive ones and steal
+   the height. The chain to the card threads several block wrappers
+   (.page-fill > .panel > #registry-focus-host > .reg-cards-full.popcard-single);
+   each must become a growing flex column, and !important beats the per-id/
+   per-class rules those wrappers already carry (e.g. #registry-focus-host is
+   display:block by default). Scoped to :has(.pcard-fullwindow) → only the
+   composite full-detail state; the registry LIST layout is untouched. */
+.viv-content:has(.pcard-fullwindow) > .page.active,
+.viv-content:has(.pcard-fullwindow) > .page.active > .page-fill,
+.viv-content:has(.pcard-fullwindow) .page-fill > .panel,
+.viv-content:has(.pcard-fullwindow) #registry-focus-host,
+.viv-content:has(.pcard-fullwindow) #registry-composites-container,
+.viv-content:has(.pcard-fullwindow) .reg-cards-full,
+.viv-content:has(.pcard-fullwindow) .reg-cards-full.popcard-single{
+  flex:1 1 auto !important; min-height:0 !important;
+  display:flex !important; flex-direction:column !important;
+  max-width:none !important; width:100% !important; margin:0 !important;
+}
+/* The "◂ Back to full registry" crumb bar stays its natural height above. */
+.viv-content:has(.pcard-fullwindow) .registry-focus-bar{ flex:0 0 auto !important; }
 /* Collapse-the-bar button (⤢): only useful once the loom is open. */
 .pcard-hdr-collapse{
   border:1px solid #e5e7eb; background:#fff; color:#64748b; cursor:pointer;
@@ -3150,38 +3215,66 @@ body.pcard-splitting iframe{ pointer-events:none; }
   color: #94a3b8; margin: 0 0 6px;
 }
 .inv-brief-frameworks { margin: 0; padding-left: 18px; }
+/* Clickable study entries in the investigation Overview (replaces "At a glance"). */
+.inv-study-entry { transition: border-color .12s, box-shadow .12s, background .12s; }
+.inv-study-entry:hover { border-color: #c7d2fe !important; background: #f8fafc !important; box-shadow: 0 1px 4px rgba(15,23,42,0.06); }
+.inv-study-entry:focus-visible { outline: 2px solid #6366f1; outline-offset: 1px; }
 .inv-brief-tabs {
-  display: flex; flex-wrap: wrap; gap: 2px;
-  border-bottom: 1px solid #e2e8f0; margin: 0 0 14px;
+  display: flex; flex-wrap: wrap; gap: 1px;
+  border-bottom: 1px solid #e2e8f0; margin: 0 0 10px;
   font-family: -apple-system, "Segoe UI", sans-serif;
 }
 .inv-brief-tab {
   appearance: none; background: none; border: none; border-bottom: 2px solid transparent;
-  margin-bottom: -1px; padding: 6px 13px; font-size: 0.87em; font-weight: 600;
+  margin-bottom: -1px; padding: 4px 9px; font-size: 0.8em; font-weight: 600;
   color: #64748b; cursor: pointer; border-radius: 6px 6px 0 0;
   transition: color 0.12s, background 0.12s, border-color 0.12s;
 }
 .inv-brief-tab:hover { color: #334155; background: #f8fafc; }
 .inv-brief-tab.active { color: #2563eb; border-bottom-color: #2563eb; }
-/* Collapse-from-top control: pinned to the right end of the tab strip so the
-   Details panel can be collapsed without scrolling down to the drag-bar button. */
-.inv-brief-collapse {
-  appearance: none; margin-left: auto; align-self: center;
-  border: 1px solid #e2e8f0; background: #fff; color: #64748b; cursor: pointer;
-  font-size: 10px; line-height: 1; padding: 3px 8px; border-radius: 5px;
-}
-.inv-brief-collapse:hover { background: #e2e8f0; color: #334155; }
 /* Decisions tab — highlighted (amber) to draw attention when decisions are open. */
 .inv-brief-tab-attn { color: #b45309; }
 .inv-brief-tab-attn:hover { color: #92400e; background: #fffbeb; }
 .inv-brief-tab-attn.active { color: #b45309; border-bottom-color: #b45309; }
 .inv-brief-tab-badge {
-  display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 10px;
-  font-size: 0.78em; font-weight: 700; line-height: 1.6; vertical-align: baseline;
+  display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 10px;
+  font-size: 0.72em; font-weight: 700; line-height: 1.6; vertical-align: baseline;
   background: #e2e8f0; color: #475569;
 }
 .inv-brief-tab-badge.attn { background: #b45309; color: #fff; }
 .inv-brief-panels { font-family: -apple-system, "Segoe UI", sans-serif; }
+
+/* Figures tab — the investigation's figure gallery embedded in-window (an iframe
+   of /api/investigation/<name>/figures.html). Fixed, viewport-relative height that
+   stays under _invIntroCap() (min(72vh, 760px)) so the gallery scrolls INSIDE the
+   frame rather than forcing an outer scrollbar on the details panel. */
+.inv-figures-embed { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1 1 auto; }
+.inv-figures-embed-bar { display: flex; justify-content: flex-end; flex: 0 0 auto; }
+.inv-figures-frame {
+  width: 100%; height: min(62vh, 640px); border: 1px solid #e2e8f0;
+  border-radius: 8px; background: #fff;
+}
+:root[data-theme="dark"] .inv-figures-frame { border-color: var(--border); background: var(--panel, #1e293b); }
+/* Figures/Gallery tab fills the detail panel. _autofitInvIntro sizes
+   #investigation-intro to the window and adds .inv-intro-figures when the tab is
+   active; the panel then becomes a flex column ALL THE WAY DOWN to the iframe,
+   which grows to fill the height instead of sitting in a fixed min(62vh,640px)
+   box that clipped a tall gallery and stranded whitespace below it.
+   The chain must thread every real wrapper — the brief is mounted inside
+   #investigation-detail-description (.inv-brief-host), NOT as a direct child of
+   #investigation-intro — so these are descendant (not >) selectors; a single
+   broken link leaves the iframe un-stretched. */
+#investigation-intro.inv-intro-figures { display: flex; flex-direction: column; overflow: hidden; }
+#investigation-intro.inv-intro-figures .inv-brief-host,
+#investigation-intro.inv-intro-figures .inv-brief,
+#investigation-intro.inv-intro-figures .inv-brief-panels,
+#investigation-intro.inv-intro-figures .inv-brief-panel[data-panel="figures"],
+#investigation-intro.inv-intro-figures .inv-figures-embed {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0;
+}
+#investigation-intro.inv-intro-figures .inv-figures-frame {
+  flex: 1 1 auto; height: auto; min-height: 240px;
+}
 
 /* ── Decisions tab · Zone A — unified "Awaiting your decision" queue ───────── */
 .dec-wrap { padding: 2px 0 4px; }
@@ -4933,17 +5026,17 @@ details.res-martini[open] > summary { margin-bottom: 5px; }
    stacked) for a tighter, more type-driven bar that matches the page theme; the
    icon inherits currentColor so it tints with the active/inactive text color.
    These override the old act-cluster flex rules on .study-tabs above. */
-.study-tabs { justify-content: flex-start; align-items: stretch; gap: 2px; }
+.study-tabs { justify-content: flex-start; align-items: stretch; gap: 1px; }
 .study-tabs .study-pillar {
-  display: inline-flex; flex-direction: row; align-items: center; gap: 7px;
-  padding: 9px 15px 8px;
-  font-weight: 600; font-size: 0.82rem; letter-spacing: 0.01em;
-  color: #64748b; border-radius: 7px 7px 0 0;
+  display: inline-flex; flex-direction: row; align-items: center; gap: 5px;
+  padding: 6px 9px 5px;
+  font-weight: 600; font-size: 0.8rem; letter-spacing: 0;
+  color: #64748b; border-radius: 6px 6px 0 0;
   transition: color 0.12s ease, background-color 0.12s ease;
 }
 .study-tabs .study-pillar:hover { color: #334155; background: #f8fafc; }
 .study-tabs .study-pillar.active { color: #1e293b; font-weight: 700; }
-.study-pillar .pillar-icon { display: block; color: currentColor; width: 16px; height: 16px; flex-shrink: 0; }
+.study-pillar .pillar-icon { display: block; color: currentColor; width: 14px; height: 14px; flex-shrink: 0; }
 .study-pillar .pillar-label { display: block; line-height: 1; }
 .study-pillar.active .pillar-icon { color: #2563eb; }
 
@@ -5210,21 +5303,24 @@ details.res-martini[open] > summary { margin-bottom: 5px; }
    precede the graph in the DOM, so they appear above it. */
 #investigation-detail-view.inv-study-open:not(.inv-overview-collapsed) > #investigation-intro,
 #investigation-detail-view.inv-study-open:not(.inv-overview-collapsed) > #investigation-decision-cockpit { display: block !important; }
+/* Modular layout: the DAG has been reparented into the Graph PANEL (graph-panel.js
+   adds .inv-graph-paneled), so the center #page-investigations is purely the
+   OVERVIEW. The .inv-study-open compaction above would then blank it (it keeps only
+   the now-relocated inline graph). Keep the overview visible regardless of the
+   study-open / collapsed state — the center IS the investigation overview here. */
+#investigation-detail-view.inv-graph-paneled.inv-study-open > #investigation-intro,
+#investigation-detail-view.inv-graph-paneled.inv-study-open > #investigation-decision-cockpit { display: block !important; }
 
-/* Collapsible "Investigation overview" (inline view, NO study open): the prose
-   blocks (#investigation-intro + #investigation-decision-cockpit) are hidden by
-   default behind #inv-overview-toggle so the graph renders prominently + top-
-   aligned right after the title + toggle. The study-open state hides everything
-   but the graph anyway (rule above), so this only governs the inline view. */
-/* The toggle is a toolbar button (.aig-tb-btn) — left-most item of the inline
-   graph toolbar. A subtle fill marks it as the overview control. */
-#inv-overview-toggle { font-weight: 600; }
-#investigation-detail-view.inv-overview-collapsed > #investigation-intro,
-#investigation-detail-view.inv-overview-collapsed > #investigation-decision-cockpit { display: none; }
-/* Details panel: drag-resize (scrolls within a set height) + collapse. The handle
-   below the panel resizes it; dragging to the top collapses it to a slim bar. This
-   (plus the graph's #aig-resize-bar) replaces the header Details/Graph toggles. */
-#investigation-intro { overflow: auto; min-height: 0; }
+/* RETIRED — the investigation graph is now its own dockable View (graph-panel.js),
+   so the Details panel no longer shares the detail space with it. The brief shows
+   in FULL and the center window scrolls; the collapse / drag-resize / expand
+   affordances are gone. Hide the orphaned controls (the overview toggle moved into
+   the graph panel's toolbar; the resize handle + collapsed re-expand bar below the
+   panel) and let the brief flow at its natural height. */
+#inv-overview-toggle,
+#inv-intro-resize, .inv-intro-resize,
+#inv-intro-collapsed-bar, .inv-intro-collapsed-bar { display: none !important; }
+#investigation-intro { overflow: visible; min-height: 0; }
 .inv-intro-resize { height: 13px; margin: -6px 0 8px; cursor: ns-resize; position: relative; overflow: visible; touch-action: none; }
 .inv-intro-resize::after { content: ''; display: block; width: 46px; height: 3px; border-radius: 2px; background: #cbd5e1; margin: 5px auto; transition: background .12s; }
 .inv-intro-resize:hover::after { background: #94a3b8; }
@@ -5295,7 +5391,24 @@ details.res-martini[open] > summary { margin-bottom: 5px; }
    overview, ↓ report / notebook / figures, ▶ Run current spec, and the needs-
    attention chip) shares one neutral slate look — same size, same shape — matching
    the "▸ Investigation graph" collapsed bar. No blue. */
-.inv-header-bar { gap: 8px; flex-wrap: wrap; }
+/* The main ("Investigate") window's fixed top MENU BAR. Styled like a dock
+   window's title bar so Back · title · +Study · Edit · Shortcuts · Run read as a
+   window menu that declutters the content — but visually DISTINCT: a left accent
+   stripe and a default (non-grab) cursor signal this is the anchored main surface,
+   which, unlike the dockable panels, does not move. */
+/* Main "Investigate" window menu bar: a full-bleed toolbar flush to the top and
+   sides of the window (cancels the investigation page's 8px top / 14px side
+   padding), with a single bottom divider — a fixed menu, not a floating card. */
+.inv-header-bar {
+  gap: 8px; flex-wrap: wrap;
+  padding: 8px 14px;
+  margin: -8px -14px 12px !important;
+  background: var(--vw-surface-2, #f8fafc);
+  border: 0;
+  border-bottom: 1px solid var(--vw-border, #e5e7eb);
+  border-radius: 0;
+  cursor: default;
+}
 .inv-header-bar .btn-mini,
 .inv-row-shortcuts .btn-mini,
 .inv-header-bar .aig-na-chip {
@@ -5837,7 +5950,14 @@ button:hover > .aig-tb-blabel { color: #3730a3; }
 :root[data-theme="dark"] .viv-rail-dock-sep{ background:#2b3647; }
 .viv-rail-dock-group .viv-rail-theme-footer{ padding:0; border-top:none; display:flex; justify-content:center; }
 
-/* ── Labeled rail groups (WORKSPACE / STUDY TOOLS / EXTENSIONS) ──────────────
+/* ── Search: a standalone top action, set apart from the PERSPECTIVES group ──
+   Search is a different category (a ⌘K palette, not a perspective), so it sits
+   above the first group label with a hairline divider beneath it. */
+.viv-rail-top-actions{ padding-bottom:6px; margin-bottom:2px; border-bottom:1px solid #eceef2; }
+:root[data-theme="dark"] .viv-rail-top-actions{ border-bottom-color:#232c3d; }
+.viv-rail.viv-rail-collapsed .viv-rail-top-actions{ border-bottom:none; }
+
+/* ── Labeled rail groups (PERSPECTIVES / VIEWS / EXTENSIONS) ─────────────────
    A small uppercase header above each group so the rail reads as three zones,
    not one flat list. Hidden when the rail is collapsed to icons. */
 .viv-rail-group{ display:flex; flex-direction:column; }
@@ -5850,14 +5970,14 @@ button:hover > .aig-tb-blabel { color: #3730a3; }
 .viv-rail-group[data-empty] .viv-rail-group-head{ opacity:0.7; }
 /* EXTENSIONS head carries a [+]; lay the label and the [+] on one row. */
 .viv-rail-group-head{ display:flex; align-items:center; justify-content:space-between; }
-.viv-rail-ext-add{
+.viv-rail-ext-add, .viv-rail-head-add{
   flex:0 0 auto; width:16px; height:16px; margin-right:1px; border-radius:4px;
   display:inline-flex; align-items:center; justify-content:center;
   font-size:1.15em; line-height:1; text-decoration:none; color:inherit;
 }
-.viv-rail-ext-add:hover{ background:#e2e6ec; color:#111; }
-:root[data-theme="dark"] .viv-rail-ext-add:hover{ background:#232c3d; color:#eee; }
-.viv-rail.viv-rail-collapsed .viv-rail-ext-add{ display:none; }
+.viv-rail-ext-add:hover, .viv-rail-head-add:hover{ background:#e2e6ec; color:#111; }
+:root[data-theme="dark"] .viv-rail-ext-add:hover, :root[data-theme="dark"] .viv-rail-head-add:hover{ background:#232c3d; color:#eee; }
+.viv-rail.viv-rail-collapsed .viv-rail-ext-add, .viv-rail.viv-rail-collapsed .viv-rail-head-add{ display:none; }
 
 /* ── EXTENSIONS rows: one per plugin (status dot · name · nested launchers) ── */
 .viv-plugin-row{ display:flex; flex-direction:column; align-items:stretch; gap:1px; padding:0; }
@@ -5999,6 +6119,21 @@ button:hover > .aig-tb-blabel { color: #3730a3; }
 /* "Off" reads as muted/removed, not a placement choice — slate when active. */
 .viv-seg-btn.viv-seg-off{ color:#9aa1ab; }
 .viv-seg-btn.viv-seg-off[aria-pressed="true"]{ background:#64748b; color:#fff; }
+/* Section headers inside the Tabs customize panel: PERSPECTIVES / VIEWS / EXTENSIONS. */
+.viv-tabs-section{
+  font-size:0.68em; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+  color:#9aa1ab; margin:12px 2px 2px; padding-top:8px; border-top:1px solid #f1f3f6;
+}
+.viv-tabs-section:first-child{ margin-top:0; padding-top:0; border-top:0; }
+:root[data-theme="dark"] .viv-tabs-section{ color:#6b7687; border-top-color:#232c3a; }
+/* Delete control for a user-created perspective row. */
+.viv-tabs-del{
+  all:unset; cursor:pointer; flex:0 0 auto; font-size:0.9em; color:#b4461f;
+  padding:2px 7px; border-radius:6px;
+}
+.viv-tabs-del:hover{ background:#fbe9e2; color:#8f3416; }
+:root[data-theme="dark"] .viv-tabs-del{ color:#f0a58a; }
+:root[data-theme="dark"] .viv-tabs-del:hover{ background:#3a241c; color:#ffbca3; }
 :root[data-theme="dark"] .viv-seg-btn.viv-seg-off[aria-pressed="true"]{ background:#475569; color:#fff; }
 
 .viv-rail-customize-pop{ margin-top:8px; padding-top:8px; border-top:1px solid #ececec; }
@@ -6289,8 +6424,6 @@ button:hover > .aig-tb-blabel { color: #3730a3; }
 :root[data-theme="dark"] .inv-brief-frameworks-label{ color:var(--text-muted); }
 :root[data-theme="dark"] .inv-brief-tabs{ border-bottom-color:var(--border); }
 :root[data-theme="dark"] .inv-brief-tab{ color:var(--text-muted); }
-:root[data-theme="dark"] .inv-brief-collapse{ background:var(--panel, #1e293b); border-color:var(--border); color:var(--text-muted); }
-:root[data-theme="dark"] .inv-brief-collapse:hover{ background:var(--border); color:var(--text); }
 :root[data-theme="dark"] .inv-brief-tab:hover{ color:var(--text); background:var(--hover); }
 :root[data-theme="dark"] .inv-brief-tab.active{ color:var(--link); border-bottom-color:var(--link); }
 :root[data-theme="dark"] .inv-brief-prose{ color:var(--text); }
@@ -6745,6 +6878,33 @@ body.vp-dragging .viv-code-head{ cursor:grabbing; }
 .viv-study-title strong{ font-size:.95em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .viv-study-body{ flex:1 1 auto; min-height:0; min-width:0; overflow:hidden; position:relative; }
 .viv-study-frame{ width:100%; height:100%; border:0; display:block; }
+/* Study shown as a CENTER PAGE TAB. #page-study hosts the same single
+   #viv-study-body as the dock panel, but a .page is display:block and grows to
+   its content, so the body (flex:1) has no flex-column parent and the detail
+   iframe (.viv-study-frame{height:100%}) has no definite height to resolve
+   against — it collapses to a short box with the rest of the detail clipped
+   behind an inner scrollbar. Give the active study page the center viewport's
+   height as a flex column so the body fills it; then the list (overflow:auto,
+   height:100%) and the detail iframe both fill and scroll internally, exactly
+   like the dock placement. */
+#page-study.active{
+  height:100%; min-height:0;
+  display:flex; flex-direction:column;
+  padding:0;
+}
+#page-study.active > .viv-study-body{ flex:1 1 auto; min-height:0; }
+/* Studies as a CENTER TAB uses the SAME compact browser the dock shows
+   (#viv-rail-studies-section, relocated in by studies-panel.js' syncStudiesSurface),
+   NOT #page-studies' own full-grid browse page — so the main window matches the
+   dockable side window. Hide every native child of the page and let the relocated
+   section fill + scroll. */
+#page-studies.studies-compact{
+  height:100%; min-height:0;
+  display:flex; flex-direction:column;
+  padding:0;
+}
+#page-studies.studies-compact > :not(#viv-rail-studies-section){ display:none !important; }
+#page-studies.studies-compact > #viv-rail-studies-section{ flex:1 1 auto; min-height:0; width:100%; overflow:auto; }
 /* Collapsed strip: an obvious click/drag bar (same as the graph panel). */
 .viv-study-expand{ display:none; }
 .viv-study-panel.vp-collapsed{ flex:0 0 auto !important; }
@@ -6911,6 +7071,44 @@ body.vp-dragging .viv-studies-head{ cursor:grabbing; }
   cursor:pointer; color:#64748b; font-size:0.95em; line-height:1; padding:0;
 }
 .viv-cycle-panel.vp-collapsed .viv-cycle-expand:hover{ background:#eef2ff; color:#3730a3; }
+
+/* ── Investigation graph panel (viv-graph-panel) — the study DAG as a dockable VIEW.
+   Mirrors the sibling dock panels; its body hosts the relocated #investigation-dag-fs
+   (graph-panel.js reparents it here out of the investigation detail). */
+.viv-graph-panel{
+  --viv-graph-w:480px;
+  flex:0 0 var(--viv-graph-w); width:var(--viv-graph-w);
+  min-width:0; display:flex; flex-direction:column;
+  background:var(--panel,#fff); border-left:1px solid var(--border,#e2e6eb);
+  position:relative; overflow:hidden;
+}
+.viv-graph-panel[hidden]{ display:none !important; }
+.viv-graph-panel-inner{ display:flex; flex-direction:column; height:100%; min-height:0; }
+/* Small sub-header row naming the investigation whose graph is shown. */
+.viv-graph-subhead{ flex:0 0 auto; padding:3px 12px; font-size:11px; line-height:1.4;
+  color:var(--text-muted,#64748b); background:var(--panel,#fff);
+  border-bottom:1px solid var(--border,#e2e6eb);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.viv-graph-subhead[hidden]{ display:none !important; }
+.viv-graph-subhead .viv-graph-subhead-label{ font-weight:600; color:var(--text,#334155); }
+.viv-graph-panel.vp-collapsed .viv-graph-subhead{ display:none !important; }
+.viv-graph-body{ flex:1 1 auto; min-height:0; min-width:0; overflow:hidden; display:flex; flex-direction:column; position:relative; }
+/* The relocated graph block fills the panel body; its shell takes the remaining height. */
+.viv-graph-body > #investigation-dag-fs{ display:flex !important; flex-direction:column; flex:1 1 auto; min-height:0; }
+.viv-graph-body #investigation-dag-shell{ flex:1 1 auto; min-height:0; }
+/* Inline-only artifacts, meaningless inside the panel: the graph↔study divider and
+   the slim "Investigation graph" re-expand bar — the panel titlebar + its own resize
+   grip replace them. */
+.viv-graph-body #aig-resize-bar,
+.viv-graph-body .aig-collapsed-bar{ display:none !important; }
+/* Collapsed strip (mirror cycle). */
+.viv-graph-panel.vp-collapsed{ flex:0 0 auto !important; }
+.viv-graph-panel.vp-collapsed[data-dock="left"],
+.viv-graph-panel.vp-collapsed[data-dock="right"]{ width:16px !important; }
+.viv-graph-panel.vp-collapsed[data-dock="top"],
+.viv-graph-panel.vp-collapsed[data-dock="bottom"]{ height:16px !important; min-height:0 !important; }
+.viv-graph-panel.vp-collapsed .viv-graph-head,
+.viv-graph-panel.vp-collapsed .viv-graph-body{ display:none !important; }
 /* Body hosts the relocated study-browser section; it scrolls when the study list
    is long. The hosted section keeps its own .viv-rail-* styling. */
 .viv-studies-body{ flex:1 1 auto; min-height:0; min-width:0; overflow:auto; position:relative; display:flex; flex-direction:column; }
@@ -7442,3 +7640,90 @@ details[open] > .mdef-cfg-sum::before{ content:'▾ '; }
   color:var(--text-muted,#6b7280); font-size:0.85em;
 }
 .viv-about-pop-foot a{ color:inherit; text-decoration:underline; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Center tab strip + empty-center placeholder (center-tabs.js).
+   The main window (.viv-main) is a TAB GROUP over page-mode VIEWS: each open
+   view is a tab (look mirrors the dock .vp-tabs in chat.css); when none are open
+   the Vivarium placeholder shows how to put one there.
+   ──────────────────────────────────────────────────────────────────────────── */
+.viv-center-tabs{
+  display:flex; gap:2px; align-items:flex-end; flex:0 0 auto;
+  min-height:28px; padding:2px 10px 0; box-sizing:border-box;
+  border-bottom:1px solid var(--border,#e2e6eb); background:var(--panel,#fff);
+}
+.viv-center-tab{
+  display:inline-flex; align-items:center; gap:2px;
+  padding:4px 4px 4px 10px; border-bottom:2px solid transparent;
+  color:#6b7280; font-size:12px; cursor:pointer; white-space:nowrap;
+}
+.viv-center-tab:hover{ color:#1f2937; }
+.viv-center-tab.active{ color:#2563eb; border-bottom-color:#2563eb; font-weight:600; }
+.viv-center-tab-label{ all:unset; cursor:pointer; padding:2px 0; }
+.viv-center-tab-x{
+  all:unset; cursor:pointer; line-height:1; font-size:14px; opacity:0;
+  padding:1px 4px; border-radius:3px; color:inherit;
+}
+.viv-center-tab:hover .viv-center-tab-x,
+.viv-center-tab.active .viv-center-tab-x{ opacity:.5; }
+.viv-center-tab-x:hover{ opacity:1; background:rgba(0,0,0,.06); }
+
+/* Promoted page actions: the active center PAGE can lift its header controls up
+   beside the tabs (right-aligned), so the center strip reads as that window's menu
+   bar — the same move the Study dock makes when it promotes its actions into its
+   titlebar. The Investigation page opts in (Back / + Study / Edit / Shortcuts /
+   Run) via center-tabs.js when an investigation is open. */
+.viv-center-actions{
+  margin-left:auto; align-self:center; display:inline-flex; align-items:center;
+  gap:4px; padding-bottom:2px;
+}
+/* The Back control sits at the far LEFT of the strip (before the tabs), not pushed
+   right — a browser-style back affordance. */
+.viv-center-actions-left{ margin-left:0; margin-right:8px; }
+.viv-center-actions #ws-title,
+.viv-center-actions #ws-status{ display:none; }           /* the tab already labels it */
+.viv-center-actions .inv-header-nav{ display:inline-flex; align-items:center; gap:4px; }
+.viv-center-actions button,
+.viv-center-actions #ws-actions > *{
+  margin:0; font:inherit; font-size:11px; line-height:1; padding:3px 9px;
+  border-radius:5px; border:1px solid var(--border,#cbd5e1); background:var(--panel,#f8fafc);
+  color:#475569; cursor:pointer; white-space:nowrap;
+}
+.viv-center-actions button:hover,
+.viv-center-actions #ws-actions > *:hover{ background:#eef2f7; }
+:root[data-theme="dark"] .viv-center-actions button,
+:root[data-theme="dark"] .viv-center-actions #ws-actions > *{
+  color:#cbd5e1; border-color:var(--border,#324465); background:var(--surface,#1b2742);
+}
+
+/* Hide the placeholder by DEFAULT. Scope to the element's ID, never the bare
+   `.viv-center-empty` class: the <body> also carries the class `viv-center-empty`
+   (center-tabs toggles it as the empty-state flag), so `.viv-center-empty{display:none}`
+   would hide the BODY itself — collapsing the whole app to a blank white screen. */
+#viv-center-empty{ display:none; }
+body.viv-center-empty #viv-content > .page{ display:none !important; }
+body.viv-center-empty #viv-center-empty{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:14px; min-height:60vh; text-align:center; padding:48px 24px; color:#6b7280;
+}
+.viv-center-empty-logo{ width:76px; height:auto; opacity:.5; }
+.viv-center-empty-title{ font-size:16px; font-weight:600; color:#374151; }
+.viv-center-empty-hint{ font-size:13px; line-height:1.5; max-width:400px; }
+
+:root[data-theme="dark"] .viv-center-tabs{ background:var(--surface,#1b2742); border-bottom-color:var(--border,#324465); }
+:root[data-theme="dark"] .viv-center-tab{ color:#94a3b8; }
+:root[data-theme="dark"] .viv-center-tab:hover{ color:#e2e8f0; }
+:root[data-theme="dark"] .viv-center-tab.active{ color:#60a5fa; border-bottom-color:#60a5fa; }
+:root[data-theme="dark"] .viv-center-tab-x:hover{ background:rgba(255,255,255,.1); }
+:root[data-theme="dark"] .viv-center-empty-title{ color:#e6eef8; }
+
+/* User-created perspective rows: a delete (×) that appears on hover, like a tab's. */
+.viv-rail-perspective-user{ position:relative; }
+.viv-rail-perspective-del{
+  all:unset; cursor:pointer; margin-left:auto; padding:0 5px; border-radius:4px;
+  font-size:14px; line-height:1; opacity:0; color:inherit; flex:0 0 auto;
+}
+.viv-rail-perspective-user:hover .viv-rail-perspective-del{ opacity:.5; }
+.viv-rail-perspective-del:hover{ opacity:1; background:rgba(0,0,0,.08); }
+.viv-rail.viv-rail-collapsed .viv-rail-perspective-del{ display:none; }
+:root[data-theme="dark"] .viv-rail-perspective-del:hover{ background:rgba(255,255,255,.12); }

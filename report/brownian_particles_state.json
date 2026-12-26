@@ -71,7 +71,9 @@
           "particles": "map[particle]"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "enforce_boundaries": {
@@ -141,7 +143,9 @@
           "particles": "map[particle]"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "emitter": {
@@ -191,7 +195,9 @@
           "results": "node"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "results": {}

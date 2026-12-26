@@ -577,7 +577,9 @@
           }
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "emitter": {
@@ -627,7 +629,9 @@
           "results": "node"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "results": {}

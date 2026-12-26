@@ -120,7 +120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[1,0]": {
@@ -243,7 +245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[2,0]": {
@@ -366,7 +370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[3,0]": {
@@ -489,7 +495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[4,0]": {
@@ -612,7 +620,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[5,0]": {
@@ -735,7 +745,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[6,0]": {
@@ -858,7 +870,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[7,0]": {
@@ -981,7 +995,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[8,0]": {
@@ -1104,7 +1120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[9,0]": {
@@ -1227,7 +1245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[0,1]": {
@@ -1350,7 +1370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[1,1]": {
@@ -1473,7 +1495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[2,1]": {
@@ -1596,7 +1620,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[3,1]": {
@@ -1719,7 +1745,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[4,1]": {
@@ -1842,7 +1870,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[5,1]": {
@@ -1965,7 +1995,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[6,1]": {
@@ -2088,7 +2120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[7,1]": {
@@ -2211,7 +2245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[8,1]": {
@@ -2334,7 +2370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[9,1]": {
@@ -2457,7 +2495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[0,2]": {
@@ -2580,7 +2620,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[1,2]": {
@@ -2703,7 +2745,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[2,2]": {
@@ -2826,7 +2870,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[3,2]": {
@@ -2949,7 +2995,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[4,2]": {
@@ -3072,7 +3120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[5,2]": {
@@ -3195,7 +3245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[6,2]": {
@@ -3318,7 +3370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[7,2]": {
@@ -3441,7 +3495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[8,2]": {
@@ -3564,7 +3620,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[9,2]": {
@@ -3687,7 +3745,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[0,3]": {
@@ -3810,7 +3870,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[1,3]": {
@@ -3933,7 +3995,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[2,3]": {
@@ -4056,7 +4120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[3,3]": {
@@ -4179,7 +4245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[4,3]": {
@@ -4302,7 +4370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[5,3]": {
@@ -4425,7 +4495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[6,3]": {
@@ -4548,7 +4620,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[7,3]": {
@@ -4671,7 +4745,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[8,3]": {
@@ -4794,7 +4870,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[9,3]": {
@@ -4917,7 +4995,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[0,4]": {
@@ -5040,7 +5120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[1,4]": {
@@ -5163,7 +5245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[2,4]": {
@@ -5286,7 +5370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[3,4]": {
@@ -5409,7 +5495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[4,4]": {
@@ -5532,7 +5620,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[5,4]": {
@@ -5655,7 +5745,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[6,4]": {
@@ -5778,7 +5870,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[7,4]": {
@@ -5901,7 +5995,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[8,4]": {
@@ -6024,7 +6120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[9,4]": {
@@ -6147,7 +6245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[0,5]": {
@@ -6270,7 +6370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[1,5]": {
@@ -6393,7 +6495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[2,5]": {
@@ -6516,7 +6620,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[3,5]": {
@@ -6639,7 +6745,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[4,5]": {
@@ -6762,7 +6870,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[5,5]": {
@@ -6885,7 +6995,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[6,5]": {
@@ -7008,7 +7120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[7,5]": {
@@ -7131,7 +7245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[8,5]": {
@@ -7254,7 +7370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[9,5]": {
@@ -7377,7 +7495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[0,6]": {
@@ -7500,7 +7620,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[1,6]": {
@@ -7623,7 +7745,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[2,6]": {
@@ -7746,7 +7870,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[3,6]": {
@@ -7869,7 +7995,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[4,6]": {
@@ -7992,7 +8120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[5,6]": {
@@ -8115,7 +8245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[6,6]": {
@@ -8238,7 +8370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[7,6]": {
@@ -8361,7 +8495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[8,6]": {
@@ -8484,7 +8620,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[9,6]": {
@@ -8607,7 +8745,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[0,7]": {
@@ -8730,7 +8870,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[1,7]": {
@@ -8853,7 +8995,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[2,7]": {
@@ -8976,7 +9120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[3,7]": {
@@ -9099,7 +9245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[4,7]": {
@@ -9222,7 +9370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[5,7]": {
@@ -9345,7 +9495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[6,7]": {
@@ -9468,7 +9620,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[7,7]": {
@@ -9591,7 +9745,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[8,7]": {
@@ -9714,7 +9870,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[9,7]": {
@@ -9837,7 +9995,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[0,8]": {
@@ -9960,7 +10120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[1,8]": {
@@ -10083,7 +10245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[2,8]": {
@@ -10206,7 +10370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[3,8]": {
@@ -10329,7 +10495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[4,8]": {
@@ -10452,7 +10620,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[5,8]": {
@@ -10575,7 +10745,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[6,8]": {
@@ -10698,7 +10870,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[7,8]": {
@@ -10821,7 +10995,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[8,8]": {
@@ -10944,7 +11120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[9,8]": {
@@ -11067,7 +11245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[0,9]": {
@@ -11190,7 +11370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[1,9]": {
@@ -11313,7 +11495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[2,9]": {
@@ -11436,7 +11620,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[3,9]": {
@@ -11559,7 +11745,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[4,9]": {
@@ -11682,7 +11870,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[5,9]": {
@@ -11805,7 +11995,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[6,9]": {
@@ -11928,7 +12120,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[7,9]": {
@@ -12051,7 +12245,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[8,9]": {
@@ -12174,7 +12370,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "dFBA[9,9]": {
@@ -12297,7 +12495,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "fields": {
@@ -12764,7 +12964,9 @@
           }
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "emitter": {
@@ -12814,7 +13016,9 @@
           "results": "node"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "results": {}

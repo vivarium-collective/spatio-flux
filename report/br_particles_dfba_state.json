@@ -90,7 +90,9 @@
               "biomass": "mass_delta"
             }
           },
-          "amendments": []
+          "amendments": [],
+          "cost": {},
+          "coupling": {}
         }
       },
       "id": "rAp_jC-q",
@@ -409,7 +411,9 @@
           "particles": "map[particle]"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "enforce_boundaries": {
@@ -479,7 +483,9 @@
           "particles": "map[particle]"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "particle_exchange": {
@@ -564,7 +570,9 @@
           }
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "particle_division": {
@@ -616,7 +624,9 @@
           "particles": "map[particle]"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "emitter": {
@@ -670,7 +680,9 @@
           "results": "node"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "results": {}

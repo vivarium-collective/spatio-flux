@@ -90,7 +90,9 @@
               "biomass": "mass_delta"
             }
           },
-          "amendments": []
+          "amendments": [],
+          "cost": {},
+          "coupling": {}
         }
       },
       "shape": "circle",
@@ -203,7 +205,9 @@
               "biomass": "mass_delta"
             }
           },
-          "amendments": []
+          "amendments": [],
+          "cost": {},
+          "coupling": {}
         }
       },
       "shape": "circle",
@@ -316,7 +320,9 @@
               "biomass": "mass_delta"
             }
           },
-          "amendments": []
+          "amendments": [],
+          "cost": {},
+          "coupling": {}
         }
       },
       "shape": "circle",
@@ -429,7 +435,9 @@
               "biomass": "mass_delta"
             }
           },
-          "amendments": []
+          "amendments": [],
+          "cost": {},
+          "coupling": {}
         }
       },
       "shape": "circle",
@@ -542,7 +550,9 @@
               "biomass": "mass_delta"
             }
           },
-          "amendments": []
+          "amendments": [],
+          "cost": {},
+          "coupling": {}
         }
       },
       "shape": "circle",
@@ -655,7 +665,9 @@
               "biomass": "mass_delta"
             }
           },
-          "amendments": []
+          "amendments": [],
+          "cost": {},
+          "coupling": {}
         }
       },
       "shape": "circle",
@@ -768,7 +780,9 @@
               "biomass": "mass_delta"
             }
           },
-          "amendments": []
+          "amendments": [],
+          "cost": {},
+          "coupling": {}
         }
       },
       "shape": "circle",
@@ -881,7 +895,9 @@
               "biomass": "mass_delta"
             }
           },
-          "amendments": []
+          "amendments": [],
+          "cost": {},
+          "coupling": {}
         }
       },
       "shape": "circle",
@@ -2330,7 +2346,9 @@
           }
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "spatial_kinetics": {
@@ -2445,7 +2463,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,1]": {
@@ -2559,7 +2579,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,2]": {
@@ -2673,7 +2695,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,3]": {
@@ -2787,7 +2811,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,4]": {
@@ -2901,7 +2927,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,5]": {
@@ -3015,7 +3043,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,6]": {
@@ -3129,7 +3159,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,7]": {
@@ -3243,7 +3275,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,8]": {
@@ -3357,7 +3391,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,9]": {
@@ -3471,7 +3507,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,10]": {
@@ -3585,7 +3623,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,11]": {
@@ -3699,7 +3739,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,12]": {
@@ -3813,7 +3855,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,13]": {
@@ -3927,7 +3971,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,14]": {
@@ -4041,7 +4087,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,15]": {
@@ -4155,7 +4203,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,16]": {
@@ -4269,7 +4319,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,17]": {
@@ -4383,7 +4435,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,18]": {
@@ -4497,7 +4551,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[0,19]": {
@@ -4611,7 +4667,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,0]": {
@@ -4725,7 +4783,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,1]": {
@@ -4839,7 +4899,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,2]": {
@@ -4953,7 +5015,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,3]": {
@@ -5067,7 +5131,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,4]": {
@@ -5181,7 +5247,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,5]": {
@@ -5295,7 +5363,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,6]": {
@@ -5409,7 +5479,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,7]": {
@@ -5523,7 +5595,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,8]": {
@@ -5637,7 +5711,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,9]": {
@@ -5751,7 +5827,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,10]": {
@@ -5865,7 +5943,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,11]": {
@@ -5979,7 +6059,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,12]": {
@@ -6093,7 +6175,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,13]": {
@@ -6207,7 +6291,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,14]": {
@@ -6321,7 +6407,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,15]": {
@@ -6435,7 +6523,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,16]": {
@@ -6549,7 +6639,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,17]": {
@@ -6663,7 +6755,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,18]": {
@@ -6777,7 +6871,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[1,19]": {
@@ -6891,7 +6987,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,0]": {
@@ -7005,7 +7103,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,1]": {
@@ -7119,7 +7219,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,2]": {
@@ -7233,7 +7335,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,3]": {
@@ -7347,7 +7451,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,4]": {
@@ -7461,7 +7567,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,5]": {
@@ -7575,7 +7683,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,6]": {
@@ -7689,7 +7799,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,7]": {
@@ -7803,7 +7915,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,8]": {
@@ -7917,7 +8031,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,9]": {
@@ -8031,7 +8147,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,10]": {
@@ -8145,7 +8263,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,11]": {
@@ -8259,7 +8379,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,12]": {
@@ -8373,7 +8495,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,13]": {
@@ -8487,7 +8611,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,14]": {
@@ -8601,7 +8727,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,15]": {
@@ -8715,7 +8843,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,16]": {
@@ -8829,7 +8959,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,17]": {
@@ -8943,7 +9075,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,18]": {
@@ -9057,7 +9191,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[2,19]": {
@@ -9171,7 +9307,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,0]": {
@@ -9285,7 +9423,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,1]": {
@@ -9399,7 +9539,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,2]": {
@@ -9513,7 +9655,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,3]": {
@@ -9627,7 +9771,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,4]": {
@@ -9741,7 +9887,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,5]": {
@@ -9855,7 +10003,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,6]": {
@@ -9969,7 +10119,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,7]": {
@@ -10083,7 +10235,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,8]": {
@@ -10197,7 +10351,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,9]": {
@@ -10311,7 +10467,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,10]": {
@@ -10425,7 +10583,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,11]": {
@@ -10539,7 +10699,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,12]": {
@@ -10653,7 +10815,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,13]": {
@@ -10767,7 +10931,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,14]": {
@@ -10881,7 +11047,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,15]": {
@@ -10995,7 +11163,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,16]": {
@@ -11109,7 +11279,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,17]": {
@@ -11223,7 +11395,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,18]": {
@@ -11337,7 +11511,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[3,19]": {
@@ -11451,7 +11627,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,0]": {
@@ -11565,7 +11743,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,1]": {
@@ -11679,7 +11859,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,2]": {
@@ -11793,7 +11975,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,3]": {
@@ -11907,7 +12091,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,4]": {
@@ -12021,7 +12207,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,5]": {
@@ -12135,7 +12323,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,6]": {
@@ -12249,7 +12439,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,7]": {
@@ -12363,7 +12555,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,8]": {
@@ -12477,7 +12671,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,9]": {
@@ -12591,7 +12787,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,10]": {
@@ -12705,7 +12903,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,11]": {
@@ -12819,7 +13019,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,12]": {
@@ -12933,7 +13135,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,13]": {
@@ -13047,7 +13251,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,14]": {
@@ -13161,7 +13367,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,15]": {
@@ -13275,7 +13483,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,16]": {
@@ -13389,7 +13599,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,17]": {
@@ -13503,7 +13715,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,18]": {
@@ -13617,7 +13831,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[4,19]": {
@@ -13731,7 +13947,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,0]": {
@@ -13845,7 +14063,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,1]": {
@@ -13959,7 +14179,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,2]": {
@@ -14073,7 +14295,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,3]": {
@@ -14187,7 +14411,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,4]": {
@@ -14301,7 +14527,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,5]": {
@@ -14415,7 +14643,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,6]": {
@@ -14529,7 +14759,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,7]": {
@@ -14643,7 +14875,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,8]": {
@@ -14757,7 +14991,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,9]": {
@@ -14871,7 +15107,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,10]": {
@@ -14985,7 +15223,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,11]": {
@@ -15099,7 +15339,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,12]": {
@@ -15213,7 +15455,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,13]": {
@@ -15327,7 +15571,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,14]": {
@@ -15441,7 +15687,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,15]": {
@@ -15555,7 +15803,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,16]": {
@@ -15669,7 +15919,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,17]": {
@@ -15783,7 +16035,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,18]": {
@@ -15897,7 +16151,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[5,19]": {
@@ -16011,7 +16267,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,0]": {
@@ -16125,7 +16383,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,1]": {
@@ -16239,7 +16499,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,2]": {
@@ -16353,7 +16615,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,3]": {
@@ -16467,7 +16731,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,4]": {
@@ -16581,7 +16847,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,5]": {
@@ -16695,7 +16963,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,6]": {
@@ -16809,7 +17079,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,7]": {
@@ -16923,7 +17195,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,8]": {
@@ -17037,7 +17311,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,9]": {
@@ -17151,7 +17427,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,10]": {
@@ -17265,7 +17543,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,11]": {
@@ -17379,7 +17659,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,12]": {
@@ -17493,7 +17775,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,13]": {
@@ -17607,7 +17891,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,14]": {
@@ -17721,7 +18007,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,15]": {
@@ -17835,7 +18123,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,16]": {
@@ -17949,7 +18239,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,17]": {
@@ -18063,7 +18355,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,18]": {
@@ -18177,7 +18471,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[6,19]": {
@@ -18291,7 +18587,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,0]": {
@@ -18405,7 +18703,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,1]": {
@@ -18519,7 +18819,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,2]": {
@@ -18633,7 +18935,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,3]": {
@@ -18747,7 +19051,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,4]": {
@@ -18861,7 +19167,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,5]": {
@@ -18975,7 +19283,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,6]": {
@@ -19089,7 +19399,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,7]": {
@@ -19203,7 +19515,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,8]": {
@@ -19317,7 +19631,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,9]": {
@@ -19431,7 +19747,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,10]": {
@@ -19545,7 +19863,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,11]": {
@@ -19659,7 +19979,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,12]": {
@@ -19773,7 +20095,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,13]": {
@@ -19887,7 +20211,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,14]": {
@@ -20001,7 +20327,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,15]": {
@@ -20115,7 +20443,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,16]": {
@@ -20229,7 +20559,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,17]": {
@@ -20343,7 +20675,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,18]": {
@@ -20457,7 +20791,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[7,19]": {
@@ -20571,7 +20907,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,0]": {
@@ -20685,7 +21023,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,1]": {
@@ -20799,7 +21139,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,2]": {
@@ -20913,7 +21255,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,3]": {
@@ -21027,7 +21371,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,4]": {
@@ -21141,7 +21487,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,5]": {
@@ -21255,7 +21603,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,6]": {
@@ -21369,7 +21719,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,7]": {
@@ -21483,7 +21835,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,8]": {
@@ -21597,7 +21951,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,9]": {
@@ -21711,7 +22067,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,10]": {
@@ -21825,7 +22183,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,11]": {
@@ -21939,7 +22299,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,12]": {
@@ -22053,7 +22415,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,13]": {
@@ -22167,7 +22531,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,14]": {
@@ -22281,7 +22647,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,15]": {
@@ -22395,7 +22763,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,16]": {
@@ -22509,7 +22879,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,17]": {
@@ -22623,7 +22995,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,18]": {
@@ -22737,7 +23111,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[8,19]": {
@@ -22851,7 +23227,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,0]": {
@@ -22965,7 +23343,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,1]": {
@@ -23079,7 +23459,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,2]": {
@@ -23193,7 +23575,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,3]": {
@@ -23307,7 +23691,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,4]": {
@@ -23421,7 +23807,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,5]": {
@@ -23535,7 +23923,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,6]": {
@@ -23649,7 +24039,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,7]": {
@@ -23763,7 +24155,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,8]": {
@@ -23877,7 +24271,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,9]": {
@@ -23991,7 +24387,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,10]": {
@@ -24105,7 +24503,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,11]": {
@@ -24219,7 +24619,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,12]": {
@@ -24333,7 +24735,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,13]": {
@@ -24447,7 +24851,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,14]": {
@@ -24561,7 +24967,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,15]": {
@@ -24675,7 +25083,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,16]": {
@@ -24789,7 +25199,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,17]": {
@@ -24903,7 +25315,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,18]": {
@@ -25017,7 +25431,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[9,19]": {
@@ -25131,7 +25547,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,0]": {
@@ -25245,7 +25663,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,1]": {
@@ -25359,7 +25779,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,2]": {
@@ -25473,7 +25895,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,3]": {
@@ -25587,7 +26011,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,4]": {
@@ -25701,7 +26127,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,5]": {
@@ -25815,7 +26243,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,6]": {
@@ -25929,7 +26359,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,7]": {
@@ -26043,7 +26475,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,8]": {
@@ -26157,7 +26591,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,9]": {
@@ -26271,7 +26707,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,10]": {
@@ -26385,7 +26823,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,11]": {
@@ -26499,7 +26939,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,12]": {
@@ -26613,7 +27055,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,13]": {
@@ -26727,7 +27171,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,14]": {
@@ -26841,7 +27287,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,15]": {
@@ -26955,7 +27403,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,16]": {
@@ -27069,7 +27519,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,17]": {
@@ -27183,7 +27635,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,18]": {
@@ -27297,7 +27751,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[10,19]": {
@@ -27411,7 +27867,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,0]": {
@@ -27525,7 +27983,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,1]": {
@@ -27639,7 +28099,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,2]": {
@@ -27753,7 +28215,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,3]": {
@@ -27867,7 +28331,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,4]": {
@@ -27981,7 +28447,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,5]": {
@@ -28095,7 +28563,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,6]": {
@@ -28209,7 +28679,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,7]": {
@@ -28323,7 +28795,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,8]": {
@@ -28437,7 +28911,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,9]": {
@@ -28551,7 +29027,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,10]": {
@@ -28665,7 +29143,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,11]": {
@@ -28779,7 +29259,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,12]": {
@@ -28893,7 +29375,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,13]": {
@@ -29007,7 +29491,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,14]": {
@@ -29121,7 +29607,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,15]": {
@@ -29235,7 +29723,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,16]": {
@@ -29349,7 +29839,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,17]": {
@@ -29463,7 +29955,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,18]": {
@@ -29577,7 +30071,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[11,19]": {
@@ -29691,7 +30187,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,0]": {
@@ -29805,7 +30303,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,1]": {
@@ -29919,7 +30419,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,2]": {
@@ -30033,7 +30535,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,3]": {
@@ -30147,7 +30651,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,4]": {
@@ -30261,7 +30767,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,5]": {
@@ -30375,7 +30883,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,6]": {
@@ -30489,7 +30999,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,7]": {
@@ -30603,7 +31115,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,8]": {
@@ -30717,7 +31231,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,9]": {
@@ -30831,7 +31347,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,10]": {
@@ -30945,7 +31463,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,11]": {
@@ -31059,7 +31579,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,12]": {
@@ -31173,7 +31695,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,13]": {
@@ -31287,7 +31811,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,14]": {
@@ -31401,7 +31927,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,15]": {
@@ -31515,7 +32043,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,16]": {
@@ -31629,7 +32159,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,17]": {
@@ -31743,7 +32275,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,18]": {
@@ -31857,7 +32391,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[12,19]": {
@@ -31971,7 +32507,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,0]": {
@@ -32085,7 +32623,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,1]": {
@@ -32199,7 +32739,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,2]": {
@@ -32313,7 +32855,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,3]": {
@@ -32427,7 +32971,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,4]": {
@@ -32541,7 +33087,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,5]": {
@@ -32655,7 +33203,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,6]": {
@@ -32769,7 +33319,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,7]": {
@@ -32883,7 +33435,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,8]": {
@@ -32997,7 +33551,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,9]": {
@@ -33111,7 +33667,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,10]": {
@@ -33225,7 +33783,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,11]": {
@@ -33339,7 +33899,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,12]": {
@@ -33453,7 +34015,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,13]": {
@@ -33567,7 +34131,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,14]": {
@@ -33681,7 +34247,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,15]": {
@@ -33795,7 +34363,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,16]": {
@@ -33909,7 +34479,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,17]": {
@@ -34023,7 +34595,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,18]": {
@@ -34137,7 +34711,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[13,19]": {
@@ -34251,7 +34827,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,0]": {
@@ -34365,7 +34943,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,1]": {
@@ -34479,7 +35059,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,2]": {
@@ -34593,7 +35175,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,3]": {
@@ -34707,7 +35291,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,4]": {
@@ -34821,7 +35407,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,5]": {
@@ -34935,7 +35523,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,6]": {
@@ -35049,7 +35639,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,7]": {
@@ -35163,7 +35755,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,8]": {
@@ -35277,7 +35871,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,9]": {
@@ -35391,7 +35987,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,10]": {
@@ -35505,7 +36103,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,11]": {
@@ -35619,7 +36219,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,12]": {
@@ -35733,7 +36335,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,13]": {
@@ -35847,7 +36451,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,14]": {
@@ -35961,7 +36567,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,15]": {
@@ -36075,7 +36683,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,16]": {
@@ -36189,7 +36799,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,17]": {
@@ -36303,7 +36915,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,18]": {
@@ -36417,7 +37031,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[14,19]": {
@@ -36531,7 +37147,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,0]": {
@@ -36645,7 +37263,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,1]": {
@@ -36759,7 +37379,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,2]": {
@@ -36873,7 +37495,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,3]": {
@@ -36987,7 +37611,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,4]": {
@@ -37101,7 +37727,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,5]": {
@@ -37215,7 +37843,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,6]": {
@@ -37329,7 +37959,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,7]": {
@@ -37443,7 +38075,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,8]": {
@@ -37557,7 +38191,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,9]": {
@@ -37671,7 +38307,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,10]": {
@@ -37785,7 +38423,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,11]": {
@@ -37899,7 +38539,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,12]": {
@@ -38013,7 +38655,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,13]": {
@@ -38127,7 +38771,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,14]": {
@@ -38241,7 +38887,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,15]": {
@@ -38355,7 +39003,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,16]": {
@@ -38469,7 +39119,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,17]": {
@@ -38583,7 +39235,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,18]": {
@@ -38697,7 +39351,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[15,19]": {
@@ -38811,7 +39467,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,0]": {
@@ -38925,7 +39583,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,1]": {
@@ -39039,7 +39699,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,2]": {
@@ -39153,7 +39815,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,3]": {
@@ -39267,7 +39931,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,4]": {
@@ -39381,7 +40047,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,5]": {
@@ -39495,7 +40163,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,6]": {
@@ -39609,7 +40279,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,7]": {
@@ -39723,7 +40395,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,8]": {
@@ -39837,7 +40511,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,9]": {
@@ -39951,7 +40627,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,10]": {
@@ -40065,7 +40743,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,11]": {
@@ -40179,7 +40859,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,12]": {
@@ -40293,7 +40975,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,13]": {
@@ -40407,7 +41091,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,14]": {
@@ -40521,7 +41207,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,15]": {
@@ -40635,7 +41323,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,16]": {
@@ -40749,7 +41439,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,17]": {
@@ -40863,7 +41555,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,18]": {
@@ -40977,7 +41671,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[16,19]": {
@@ -41091,7 +41787,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,0]": {
@@ -41205,7 +41903,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,1]": {
@@ -41319,7 +42019,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,2]": {
@@ -41433,7 +42135,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,3]": {
@@ -41547,7 +42251,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,4]": {
@@ -41661,7 +42367,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,5]": {
@@ -41775,7 +42483,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,6]": {
@@ -41889,7 +42599,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,7]": {
@@ -42003,7 +42715,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,8]": {
@@ -42117,7 +42831,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,9]": {
@@ -42231,7 +42947,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,10]": {
@@ -42345,7 +43063,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,11]": {
@@ -42459,7 +43179,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,12]": {
@@ -42573,7 +43295,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,13]": {
@@ -42687,7 +43411,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,14]": {
@@ -42801,7 +43527,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,15]": {
@@ -42915,7 +43643,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,16]": {
@@ -43029,7 +43759,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,17]": {
@@ -43143,7 +43875,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,18]": {
@@ -43257,7 +43991,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[17,19]": {
@@ -43371,7 +44107,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,0]": {
@@ -43485,7 +44223,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,1]": {
@@ -43599,7 +44339,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,2]": {
@@ -43713,7 +44455,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,3]": {
@@ -43827,7 +44571,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,4]": {
@@ -43941,7 +44687,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,5]": {
@@ -44055,7 +44803,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,6]": {
@@ -44169,7 +44919,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,7]": {
@@ -44283,7 +45035,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,8]": {
@@ -44397,7 +45151,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,9]": {
@@ -44511,7 +45267,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,10]": {
@@ -44625,7 +45383,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,11]": {
@@ -44739,7 +45499,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,12]": {
@@ -44853,7 +45615,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,13]": {
@@ -44967,7 +45731,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,14]": {
@@ -45081,7 +45847,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,15]": {
@@ -45195,7 +45963,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,16]": {
@@ -45309,7 +46079,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,17]": {
@@ -45423,7 +46195,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,18]": {
@@ -45537,7 +46311,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[18,19]": {
@@ -45651,7 +46427,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,0]": {
@@ -45765,7 +46543,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,1]": {
@@ -45879,7 +46659,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,2]": {
@@ -45993,7 +46775,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,3]": {
@@ -46107,7 +46891,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,4]": {
@@ -46221,7 +47007,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,5]": {
@@ -46335,7 +47123,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,6]": {
@@ -46449,7 +47239,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,7]": {
@@ -46563,7 +47355,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,8]": {
@@ -46677,7 +47471,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,9]": {
@@ -46791,7 +47587,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,10]": {
@@ -46905,7 +47703,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,11]": {
@@ -47019,7 +47819,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,12]": {
@@ -47133,7 +47935,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,13]": {
@@ -47247,7 +48051,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,14]": {
@@ -47361,7 +48167,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,15]": {
@@ -47475,7 +48283,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,16]": {
@@ -47589,7 +48399,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,17]": {
@@ -47703,7 +48515,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,18]": {
@@ -47817,7 +48631,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     },
     "monod_kinetics[19,19]": {
@@ -47931,7 +48747,9 @@
             "substrates": "map[concentration_delta]"
           }
         },
-        "amendments": []
+        "amendments": [],
+        "cost": {},
+        "coupling": {}
       }
     }
   },
@@ -48023,7 +48841,9 @@
           "particles": "map[complex_particle]"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "particle_exchange": {
@@ -48108,7 +48928,9 @@
           }
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "particle_division": {
@@ -48160,7 +48982,9 @@
           "particles": "map[particle]"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "enforce_boundaries": {
@@ -48227,7 +49051,9 @@
           "particles": "map[particle]"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "emitter": {
@@ -48281,7 +49107,9 @@
           "results": "node"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "results": {}

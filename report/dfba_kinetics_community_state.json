@@ -108,7 +108,9 @@
           "biomass": "mass_delta"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "monod_kinetics": {
@@ -189,7 +191,9 @@
           "substrates": "map[concentration_delta]"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "fields": {
@@ -245,7 +249,9 @@
           "results": "node"
         }
       },
-      "amendments": []
+      "amendments": [],
+      "cost": {},
+      "coupling": {}
     }
   },
   "results": {}

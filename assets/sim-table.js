@@ -142,6 +142,17 @@
       'style="color:#b91c1c;font-size:12px;white-space:nowrap;">⚠ <code style="font-size:11px;color:inherit;">' + esc(short) + "</code></span>";
   }
 
+  // Ran-by cell — the GitHub login of whoever launched the run (row.ran_by,
+  // from the runs_meta github_user column). Carries an html() accessor in
+  // STUDY_COLS so a workspace where no run recorded a user drops the column
+  // rather than showing a column of dashes.
+  function ranByCell(row) {
+    var u = row && row.ran_by;
+    if (!u) return '<span style="color:#9ca3af;">—</span>';
+    return '<span title="' + esc("Ran by " + u) +
+      '" style="font-size:12px;color:#374151;">' + esc(u) + "</span>";
+  }
+
   // Source cell — the repo + commit the run launched from (source provenance,
   // attached server-side by lib/simulations_index.py as `row.source_ref` from
   // the run manifest's code_version, or the inferred workspace HEAD). Shows
@@ -227,6 +238,14 @@
   //     `_launchViewer`).
   //   - everything else (embed-explorer, embed-3d, deep-links): launch_url
   //     is already the concrete page to open — a plain new-tab link.
+  // A launcher tool's chip for one run (the study's Tools column and the Runs page's Actions menu): it carries the
+  // tool's id and name, so _onToolLaunchClick can open it in the tool's own panel as well as in a new tab.
+  function _toolLaunchButton(t) {
+    var label = esc(t.label || t.id || "Tool");
+    return '<button type="button" class="action-btn js-authoring tool-launch-btn" ' +
+      'data-launch-url="' + esc(t.launch_url || "") + '" data-tool-id="' + esc(t.id || "") + '" data-tool-label="' + label + '" ' +
+      'title="Open ' + label + ' for this run: in a panel here, or in a new tab">' + label + " &#8599;</button>";
+  }
   function toolsCell(row) {
     var tools = (row && row.matched_tools) || [];
     if (!tools.length) return "";
@@ -235,8 +254,7 @@
       var label = esc(t.label || t.id || "Tool");
       var url = t.launch_url || "";
       if (t.kind === "launcher") {
-        return '<button type="button" class="action-btn js-authoring tool-launch-btn" ' +
-          'data-launch-url="' + esc(url) + '" title="Launch ' + label + '">' + label + " &#8599;</button>";
+        return _toolLaunchButton(t);
       }
       // Direct deep-link (embed-explorer, embed-3d, static viewer page). It's
       // plain markup the base-path shim never sees, so prefix the workspace-root
@@ -252,12 +270,105 @@
   // works for both the global Sim-DB tbody and the per-study renderTable()
   // mount, and so it can stopPropagation before the row's own click-to-open
   // handler fires — same pattern as `_onRerunButtonClick` below.
+  //
+  // Where the workbench can dock a panel (VivViewerPanel, from plugin-loader.js), the chip first asks where to open
+  // it: "Open in panel" (the viewer's own dock panel, the one its rail entry opens) or "Open in new tab", as the
+  // rail's viewer picker does; the run is the row's, so there is no run list. Elsewhere it opens a new tab.
+  var _toolMenu = null;
+  // The workbench's viewer panels: this page's, or, for a study page the workbench shows in a frame (same origin),
+  // the workbench's around it, where the panel then opens. Null on a page with neither (a study opened on its own).
+  function _viewerPanels() {
+    var here = window.VivViewerPanel;
+    if (here && here.available && here.available()) return here;
+    try {
+      var up = window.parent !== window && window.parent.VivViewerPanel;
+      if (up && up.available && up.available()) return up;
+    } catch (e) { /* a cross-origin parent: none */ }
+    return null;
+  }
+  function _closeToolMenu() {
+    if (!_toolMenu) return;
+    if (_toolMenu.el.parentNode) _toolMenu.el.parentNode.removeChild(_toolMenu.el);
+    document.removeEventListener("mousedown", _toolMenu.onDoc, true);
+    document.removeEventListener("keydown", _toolMenu.onKey, true);
+    _toolMenu = null;
+  }
   function _onToolLaunchClick(e) {
     var btn = e.target.closest(".tool-launch-btn");
     if (!btn) return;
     e.stopPropagation();
     var url = btn.getAttribute("data-launch-url");
     if (!url) return;
+    if (!(_viewerPanels() && btn.getAttribute("data-tool-id"))) { _launchInTab(btn, url); return; }
+    var again = _toolMenu && _toolMenu.btn === btn;
+    _closeToolMenu();
+    if (again) return;                                  // a second click on the same chip closes its menu
+    var menu = document.createElement("div");
+    menu.className = "tool-open-menu";
+    menu.setAttribute("role", "menu");
+    menu.style.cssText = "position:fixed;z-index:10000;background:var(--panel-bg,#fff);border:1px solid #d1d5db;" +
+      "border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.14);padding:4px;display:flex;flex-direction:column;min-width:150px";
+    [["panel", "Open in panel"], ["tab", "Open in new tab"]].forEach(function (m) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tool-open-menu-item";
+      b.setAttribute("role", "menuitem");
+      b.dataset.mode = m[0];
+      b.textContent = m[1];
+      b.style.cssText = "text-align:left;background:none;border:0;border-radius:6px;padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer";
+      b.addEventListener("mouseenter", function () { b.style.background = "rgba(0,0,0,.06)"; });
+      b.addEventListener("mouseleave", function () { b.style.background = "none"; });
+      b.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        _closeToolMenu();
+        if (m[0] === "tab") _launchInTab(btn, url);
+        else _launchInPanel(btn, url);
+      });
+      menu.appendChild(b);
+    });
+    document.body.appendChild(menu);
+    var r = btn.getBoundingClientRect(), mr = menu.getBoundingClientRect();
+    var vw = window.innerWidth || 1024, vh = window.innerHeight || 768;
+    menu.style.left = Math.round(Math.max(8, Math.min(r.left, vw - mr.width - 8))) + "px";
+    menu.style.top = Math.round(r.bottom + 4 + mr.height > vh - 8 ? Math.max(8, r.top - 4 - mr.height) : r.bottom + 4) + "px";
+    var onDoc = function (ev) { if (!menu.contains(ev.target) && ev.target !== btn && !btn.contains(ev.target)) _closeToolMenu(); };
+    var onKey = function (ev) { if (ev.key === "Escape") _closeToolMenu(); };
+    document.addEventListener("mousedown", onDoc, true);
+    document.addEventListener("keydown", onKey, true);
+    _toolMenu = { el: menu, btn: btn, onDoc: onDoc, onKey: onKey };
+  }
+
+  // Resolve the chip's launch url (which can start the viewer's server), then open it in the viewer's dock panel.
+  function _launchInPanel(btn, url) {
+    var origLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Opening…";
+    function _fail(msg) {
+      btn.disabled = false;
+      btn.textContent = origLabel;
+      if (typeof _showToast === "function") _showToast(msg, { danger: true }); else alert(msg);
+    }
+    fetch(url).then(function (r) {
+      return r.text().then(function (t) {
+        var d = {};
+        try { d = t ? JSON.parse(t) : {}; } catch (e2) { d = { error: "server returned " + r.status }; }
+        return { status: r.status, body: d };
+      });
+    }).then(function (res) {
+      var b = res.body || {};
+      if (!(res.status === 200 && b.url)) { _fail("Launch failed: " + (b.error || res.status)); return; }
+      btn.disabled = false;
+      btn.textContent = origLabel;
+      var viewer = { id: btn.getAttribute("data-tool-id"), title: btn.getAttribute("data-tool-label") || origLabel };
+      var u = b.url;
+      try { u = new URL(b.url, window.location.href).href; } catch (e3) { /* keep as given */ }
+      var VP = _viewerPanels();
+      if (!(VP && VP.open(viewer, u))) window.open(u, "_blank", "noopener");   // no dock after all: a tab
+    }).catch(function (err) { _fail("Launch failed: " + err); });
+  }
+
+  // Resolve the chip's launch url and open it in a new tab.
+  function _launchInTab(btn, url) {
     var origLabel = btn.textContent;
     btn.disabled = true;
     btn.textContent = "Opening…";   // the launch can start the viewer's server: say so
@@ -457,11 +568,9 @@
   function _toolActions(row) {
     var tools = (row && row.matched_tools) || [];
     return tools.filter(function (t) { return t.kind === "launcher" && t.launch_url; }).map(function (t) {
-      var label = esc(t.label || t.id || "Tool");
       return {
         group: "VIEW",
-        html: '<button type="button" class="action-btn js-authoring tool-launch-btn" ' +
-          'data-launch-url="' + esc(t.launch_url) + '" title="Launch ' + label + '">' + label + " &#8599;</button>",
+        html: _toolLaunchButton(t),
         desc: "Open this run in " + (t.label || t.id || "this tool"),
       };
     });
@@ -642,13 +751,59 @@
   // A run whose results are copied file by file (a parquet store, gigabytes) answers 202 with its progress until the
   // copy is complete: the same request is sent again, and the button shows how far it is.
   var LAND_AGAIN_MS = 1000;
+  // A thin bar after the button while a landing copies (the server's 202 carries files and bytes done); `p` null removes it.
+  function _landBar(btn, p) {
+    if (!btn || !btn.parentNode) return;
+    var bar = btn.parentNode.querySelector(".land-bar");
+    if (!p) { if (bar) bar.remove(); return; }
+    if (!window.CloudRunProgress) return;
+    var lp = window.CloudRunProgress.landing(p);
+    if (!bar) {
+      bar = document.createElement("span");
+      bar.className = "land-bar";
+      bar.setAttribute("role", "progressbar");
+      bar.style.cssText = "display:inline-block;width:90px;height:6px;margin-left:6px;border-radius:3px;" +
+        "background:#e5e7eb;overflow:hidden;vertical-align:middle";
+      bar.innerHTML = '<span style="display:block;height:100%;width:0;background:#2563eb;transition:width .4s"></span>';
+      btn.insertAdjacentElement("afterend", bar);
+    }
+    bar.firstChild.style.width = lp.pct + "%";
+    bar.setAttribute("aria-valuenow", String(lp.pct));
+    bar.title = (p.bytes || p.files) ? lp.text : "copying the results from the cluster";
+  }
+
+  // The time since the click, ticking every second beside the button: the server answers a landing request only after
+  // it has copied for ~20-30 s, so without this nothing on the page moves until the first answer. `on` false stops it.
+  function _landClock(btn, on) {
+    if (!btn) return;
+    if (!on && btn._landStop) { btn._landStop(); btn._landStop = null; }   // stopped even when a redraw detached the button
+    if (!btn.parentNode) return;
+    var clock = btn.parentNode.querySelector(".land-clock");
+    if (!on) {
+      if (clock) clock.remove();
+      return;
+    }
+    if (btn._landStop || !window.CloudRunProgress) return;
+    clock = document.createElement("span");
+    clock.className = "land-clock";
+    clock.style.cssText = "margin-left:6px;font-size:12px;color:#6b7280";
+    btn.insertAdjacentElement("afterend", clock);
+    btn._landStop = window.CloudRunProgress.tickElapsed(clock, 0);
+  }
+
   function _landVivaRun(studySlug, vivaRunId, btn, label) {
     if (!studySlug || !vivaRunId) return;
     var orig = label || (btn ? btn.textContent : "");
-    if (btn) { btn.disabled = true; btn.textContent = "… landing"; btn.title = ""; }
+    if (btn) {
+      btn.disabled = true; btn.textContent = "… landing"; btn.title = "";
+      _landClock(btn, true);
+      if (btn.parentNode && !btn.parentNode.querySelector(".land-bar")) _landBar(btn, {});   // the track is there from the click
+    }
     // Never a blocking dialog (this file has no toast to fall back on): success refreshes the table, where the
     // landed run replaces its pending row; a refusal stays on the button, with the reason as its tooltip.
     function _refused(reason) {
+      _landClock(btn, false);
+      _landBar(btn, null);
       if (btn) { btn.disabled = false; btn.textContent = "⚠ Not landed"; btn.title = reason; }
       if (window.console) console.warn("Land " + vivaRunId + ": " + reason);
     }
@@ -666,11 +821,15 @@
           btn.textContent = "… " + ((p.bytes_done || 0) / 1e9).toFixed(1) + " of " +
             ((p.bytes || 0) / 1e9).toFixed(1) + " GB";
           btn.title = (p.files_done || 0) + " of " + (p.files || 0) + " files copied";
+          _landBar(btn, p);
         }
         setTimeout(function () { _landVivaRun(studySlug, vivaRunId, btn, orig); }, LAND_AGAIN_MS);
         return;
       }
+      _landClock(btn, false);
+      _landBar(btn, null);
       if (btn) { btn.disabled = false; btn.textContent = orig || "⬇ Land results"; btn.title = ""; }
+      if (typeof window._clearCloudRunLine === "function") window._clearCloudRunLine();
       if (typeof window._initSimulations === "function") window._initSimulations(true);
       if (typeof window._loadStudySims === "function") window._loadStudySims(true);
     }).catch(function (err) { _refused("network error — " + err); });
@@ -1016,6 +1175,7 @@
       '">' + esc(runLabel) + "</code>", "overflow:hidden;");
     if (keep("composite")) cells += td(composite(row), "overflow:hidden;");
     if (keep("source")) cells += td(sourceCell(row), "overflow:hidden;");
+    if (keep("ranby")) cells += td(ranByCell(row), "overflow:hidden;");
     if (keep("config")) cells += td(config(row), "overflow:hidden;max-width:320px;");
     if (keep("location")) cells += td(location(row), "overflow:hidden;");
     if (keep("origin")) cells += td(originPill(row));
@@ -1044,6 +1204,9 @@
     // Source (repo@commit) — carries an html() accessor so an all-"—" column
     // (a workspace with no resolvable checkout) is dropped like Location/Emitter.
     { label: "Source", key: "source", id: "source", html: function (row) { return sourceCell(row); } },
+    // Ran by (github login) — html() accessor so an all-"—" column (no run
+    // recorded a user) is dropped like Source/Location/Emitter.
+    { label: "Ran by", key: "ranby", id: "ranby", html: function (row) { return ranByCell(row); } },
     { label: "Config", key: "config", id: "config" },
     // `html` = the same render fn used for the cell. dropEmptyColumns() only
     // considers columns that carry one (see below) — Location/Emitter render
@@ -1230,7 +1393,7 @@
   window.SimTable = {
     esc: esc, statusChip: statusChip, statusMeta: statusMeta, normalizeStatus: normalizeStatus, emitterPill: emitterPill, originPill: originPill,
     originLabel: originLabel, fmtTime: fmtTime, location: location, study: study,
-    investigation: investigation, composite: composite, sourceCell: sourceCell, toolsCell: toolsCell,
+    investigation: investigation, composite: composite, sourceCell: sourceCell, ranByCell: ranByCell, toolsCell: toolsCell,
     renderRow: renderRow, renderTable: renderTable, dropEmptyColumns: dropEmptyColumns,
     rowWhere: _rowWhere, whereQuery: _whereQuery, actionList: _actionList,
     globalActions: _globalActions,
