@@ -198,24 +198,6 @@ def resolve(current: Float, update: MassDelta, path=()):
 # Apply methods: state update semantics
 # ---------------------------------------------------------------------
 
-# @apply.dispatch
-# def apply(schema: Position, state, update, path):
-#     if state is None:
-#         state = (0.0, 0.0)
-#
-#     dx, dy = update
-#     x, y = state
-#     x = float(x) + float(dx)
-#     y = float(y) + float(dy)
-#
-#     # If schema has bounds like schema.bounds = (xmax, ymax)
-#     if getattr(schema, "bounds", None) is not None:
-#         xmax, ymax = schema.bounds
-#         x = min(max(x, 0.0), float(xmax))
-#         y = min(max(y, 0.0), float(ymax))
-#
-#     return (x, y), []
-
 
 @apply.dispatch
 def apply(schema: SetFloat, state, update, path):
