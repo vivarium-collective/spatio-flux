@@ -135,13 +135,6 @@ def run_composite_document(
     if 'particles' in plot_state and plot_state['particles']:
         particle_ids = list(plot_state['particles'].keys())
 
-    n_bins = ()
-    if 'fields' in plot_state:
-        for value in plot_state['fields'].values():
-            if isinstance(value, np.ndarray):
-                if value.ndim == 2:
-                    n_bins =  value.shape  # (n, m)
-
     # spatio-flux-specific plot settings
     plot_settings = build_plot_settings(particle_ids=particle_ids)
     plot_settings.update(dict(
