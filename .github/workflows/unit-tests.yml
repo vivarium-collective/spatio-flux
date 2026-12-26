@@ -55,7 +55,7 @@ jobs:
         # is caught before merge. Mirror the deploy's modern-stack install so the
         # gate tests exactly what will deploy.
         run: |
-          uv pip install --upgrade "pbg-superpowers>=0.16" "bigraph-schema>=1.4.3"
+          uv pip install --upgrade "viva-superpowers>=0.23.0" "bigraph-schema>=1.4.3"
           uv pip install --reinstall-package vivarium-workbench \
             "vivarium-workbench @ git+https://github.com/vivarium-collective/vivarium-workbench.git@main"
           source .venv/bin/activate
