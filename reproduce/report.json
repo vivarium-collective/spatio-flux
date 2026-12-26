@@ -1,8 +1,8 @@
 {
   "workspace": "spatio-flux",
-  "date": "2026-12-21T14:32:01.021451+00:00",
+  "date": "2026-12-26T21:48:35.436271+00:00",
   "env": {
-    "workspace_commit": "504402cc39a35e5021b2d88ba6e7c774a066f6f6",
+    "workspace_commit": "fb6cd74fc31765d35e107b83298c1750911ff904",
     "dirty": true,
     "branch": "main",
     "sim_packages": {
@@ -11,29 +11,29 @@
         "git_sha": "7f7ae7a065f67cec4e07f3c538d9419ef94f83a0"
       },
       "bigraph-schema": {
-        "version": "1.9.1",
+        "version": "1.13.0",
         "git_sha": null
       },
       "viva-discovery-engine": {
-        "version": "0.9.10",
+        "version": "0.9.11",
         "git_sha": null
       },
       "vivarium-workbench": {
-        "version": "0.6.37",
-        "git_sha": "c1163d48eed37638308c0579d8577996cbd65d4c"
+        "version": "0.6.44",
+        "git_sha": "411e82c19f92d8cefeb674f52087b5bc74b0a686"
       },
       "viva-emitters": {
         "version": "0.4.8",
         "git_sha": null
       },
       "viva-superpowers": {
-        "version": "0.38.2",
-        "git_sha": "12a184bfbc88aed73f6e437011923e688a672bdc"
+        "version": "0.38.4",
+        "git_sha": "146f7c71827504a1b1cdfccb719284d012347680"
       }
     },
     "lockfile_hash": "f435896daf8979f0",
     "python": "3.12.9",
-    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
     "cache_fingerprint": null
   },
   "summary": {
@@ -64,7 +64,7 @@
         "PARTIAL": 0
       },
       "run_id": "monod_kinetics-reproduce",
-      "run_age_seconds": 7945539.313641071,
+      "run_age_seconds": 8403639.763396263,
       "env_recorded": null,
       "env_fresh": null,
       "env_drift": false,
@@ -86,7 +86,7 @@
         "PARTIAL": 0
       },
       "run_id": "brownian_particles-reproduce",
-      "run_age_seconds": 7945635.677803278,
+      "run_age_seconds": 8403800.3106215,
       "env_recorded": null,
       "env_fresh": null,
       "env_drift": false,
@@ -108,7 +108,7 @@
         "PARTIAL": 0
       },
       "run_id": "newtonian_particles-reproduce",
-      "run_age_seconds": 7945645.806595564,
+      "run_age_seconds": 8403818.438144207,
       "env_recorded": null,
       "env_fresh": null,
       "env_drift": false,
@@ -130,7 +130,7 @@
         "PARTIAL": 0
       },
       "run_id": "diffusion_process-reproduce",
-      "run_age_seconds": 7945676.983618498,
+      "run_age_seconds": 8403870.947093964,
       "env_recorded": null,
       "env_fresh": null,
       "env_drift": false,
