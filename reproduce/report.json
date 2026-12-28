@@ -1,6 +1,6 @@
 {
   "workspace": "spatio-flux",
-  "date": "2026-12-26T21:48:35.436271+00:00",
+  "date": "2026-12-28T15:48:30.386042+00:00",
   "env": {
     "workspace_commit": "fb6cd74fc31765d35e107b83298c1750911ff904",
     "dirty": true,
@@ -11,7 +11,7 @@
         "git_sha": "7f7ae7a065f67cec4e07f3c538d9419ef94f83a0"
       },
       "bigraph-schema": {
-        "version": "1.13.0",
+        "version": "1.15.0",
         "git_sha": null
       },
       "viva-discovery-engine": {
@@ -20,7 +20,7 @@
       },
       "vivarium-workbench": {
         "version": "0.6.44",
-        "git_sha": "411e82c19f92d8cefeb674f52087b5bc74b0a686"
+        "git_sha": "463517bce4f323e01e381fd4e889eb0520a766f0"
       },
       "viva-emitters": {
         "version": "0.4.8",
@@ -28,12 +28,12 @@
       },
       "viva-superpowers": {
         "version": "0.38.4",
-        "git_sha": "146f7c71827504a1b1cdfccb719284d012347680"
+        "git_sha": "eda4c4247bf192b45b854c91f2f46b8dd30684e7"
       }
     },
     "lockfile_hash": "f435896daf8979f0",
     "python": "3.12.9",
-    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
     "cache_fingerprint": null
   },
   "summary": {
@@ -64,7 +64,7 @@
         "PARTIAL": 0
       },
       "run_id": "monod_kinetics-reproduce",
-      "run_age_seconds": 8403639.763396263,
+      "run_age_seconds": 8554927.456658363,
       "env_recorded": null,
       "env_fresh": null,
       "env_drift": false,
@@ -86,7 +86,7 @@
         "PARTIAL": 0
       },
       "run_id": "brownian_particles-reproduce",
-      "run_age_seconds": 8403800.3106215,
+      "run_age_seconds": 8555023.870667696,
       "env_recorded": null,
       "env_fresh": null,
       "env_drift": false,
@@ -108,7 +108,7 @@
         "PARTIAL": 0
       },
       "run_id": "newtonian_particles-reproduce",
-      "run_age_seconds": 8403818.438144207,
+      "run_age_seconds": 8555034.198515415,
       "env_recorded": null,
       "env_fresh": null,
       "env_drift": false,
@@ -130,7 +130,7 @@
         "PARTIAL": 0
       },
       "run_id": "diffusion_process-reproduce",
-      "run_age_seconds": 8403870.947093964,
+      "run_age_seconds": 8555066.052863598,
       "env_recorded": null,
       "env_fresh": null,
       "env_drift": false,
